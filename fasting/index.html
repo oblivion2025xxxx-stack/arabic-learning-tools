@@ -1,0 +1,3322 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مرجع الصيام المتقطع</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+
+<style>
+/* Layout: محور رأسي واحد — شريط ساعات الصيام هو العمود الفقري للصفحة، والأقسام تتعاقب تحته بعرض قراءة واحد.
+   اللون يحمل معنى: البارد = مرحلة الشبع ومخزون الجليكوجين، الجمري = مرحلة حرق الدهون بعد الساعة 16. */
+:root{
+  direction: rtl;
+  /* اللون يحمل معنى: البنفسجي = الخطة والأدوات، البرتقالي = حرق الدهون بعد الساعة 16، الوردي = الصيام المطوّل. */
+  --bg:#FFF6EA;
+  --surface:#FFFFFF;
+  --surface-2:#FCEBD5;
+  --fg:#2B1A3F;
+  --muted:#756583;
+  --line:#F1DEC5;
+  --line-strong:#DCC09A;
+  --cool:#6537D6;
+  --cool-soft:#ECE4FF;
+  --chip-on:#FFFFFF;
+  --ember:#C5411A;
+  --ember-soft:#FFE3D4;
+  --deep:#AE2470;
+  --deep-soft:#FBE0EE;
+  --warn:#B3261E;
+  --warn-soft:#FBE1DE;
+  --ok:#1C7F50;
+  --ok-soft:#DDF3E6;
+  --hero-a:#5B2FD0;
+  --hero-b:#C2307A;
+  --font-display:'Baloo Bhaijaan 2','Tajawal','Segoe UI',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Arabic','Tajawal','Segoe UI',system-ui,sans-serif;
+  --r:20px;
+  --r-s:12px;
+  --shadow:0 1px 2px rgba(43,26,63,.05), 0 10px 26px -16px rgba(91,47,208,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+  --bg:#140E22;
+  --surface:#1E1632;
+  --surface-2:#2A2045;
+  --fg:#F4EEFF;
+  --muted:#AC9FC6;
+  --line:#33274F;
+  --line-strong:#4A3A70;
+  --cool:#AD91FF;
+  --cool-soft:#2B1F52;
+  --chip-on:#140E22;
+  --ember:#FF9A6B;
+  --ember-soft:#43200F;
+  --deep:#FF8CC6;
+  --deep-soft:#431A32;
+  --warn:#FF9084;
+  --warn-soft:#441813;
+  --ok:#6FDBA5;
+  --ok-soft:#133325;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.75);
+  color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140E22;
+  --surface:#1E1632;
+  --surface-2:#2A2045;
+  --fg:#F4EEFF;
+  --muted:#AC9FC6;
+  --line:#33274F;
+  --line-strong:#4A3A70;
+  --cool:#AD91FF;
+  --cool-soft:#2B1F52;
+  --chip-on:#140E22;
+  --ember:#FF9A6B;
+  --ember-soft:#43200F;
+  --deep:#FF8CC6;
+  --deep-soft:#431A32;
+  --warn:#FF9084;
+  --warn-soft:#441813;
+  --ok:#6FDBA5;
+  --ok-soft:#133325;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -14px rgba(0,0,0,.75);
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.75;
+  direction:rtl;
+  text-align:right;
+  margin:0;
+  -webkit-text-size-adjust:100%;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  z-index:40;background:var(--surface);
+}
+.wrap{
+  max-width:820px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:1.65rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.28rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--cool)}
+:focus-visible{outline:2px solid var(--cool);outline-offset:2px;border-radius:4px}
+
+/* ====== HEADER ====== */
+.topbar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:9px;min-width:0;flex:1}
+.brand b{font-family:var(--font-display);font-weight:700;font-size:1.02rem;white-space:nowrap}
+.brand span{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{
+  background:var(--surface-2);border:1px solid var(--line);color:var(--fg);
+  border-radius:999px;width:36px;height:36px;display:grid;place-items:center;
+  cursor:pointer;font-size:.95rem;flex:none;font-family:var(--font-body);
+}
+.iconbtn:hover{border-color:var(--line-strong)}
+
+.navscroll{overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line);background:var(--surface)}
+.navscroll::-webkit-scrollbar{height:0}
+.nav{display:flex;gap:6px;padding-block:9px;min-width:min-content}
+.nav button{
+  font-family:var(--font-body);font-size:.8rem;font-weight:500;
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.nav button:hover{color:var(--fg);background:var(--surface-2)}
+.nav button[aria-current="true"]{background:var(--fg);color:var(--surface);border-color:var(--fg)}
+
+/* ====== SECTIONS ====== */
+section{padding-block:34px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+section:last-of-type{border-bottom:0}
+.eyebrow{
+  font-size:.68rem;font-weight:600;letter-spacing:.14em;color:var(--muted);
+  text-transform:uppercase;display:block;margin-bottom:6px;font-family:var(--font-body);
+}
+.lede{color:var(--muted);margin-top:8px;max-width:62ch}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-s{display:flex;flex-direction:column;gap:10px}
+.mt{margin-top:18px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+input[type="number"],input[type="text"],input[type="time"],input[type="date"],input[type="datetime-local"],select,textarea{
+  width:100%;font-family:var(--font-body);font-size:.95rem;
+  background:var(--bg);color:var(--fg);
+  border:1px solid var(--line-strong);border-radius:var(--r-s);
+  padding:9px 11px;min-width:0;
+  font-variant-numeric:tabular-nums;
+}
+textarea{line-height:1.6;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cool);outline-offset:1px;border-color:var(--cool)}
+.field{min-width:0}
+.hint{font-size:.74rem;color:var(--muted);margin-top:5px;line-height:1.55}
+
+.btn{
+  font-family:var(--font-body);font-size:.86rem;font-weight:600;
+  background:var(--fg);color:var(--surface);border:1px solid var(--fg);
+  padding:9px 16px;border-radius:var(--r-s);cursor:pointer;
+}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--surface-2);opacity:1}
+.btn.danger{background:transparent;color:var(--warn);border-color:var(--warn)}
+.btn.sm{padding:6px 11px;font-size:.78rem}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ====== TIMER ====== */
+.timerwrap{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:520px){.timerwrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:1px}
+.ring-txt .big{font-family:var(--font-display);font-size:1.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.ring-txt .sub{font-size:.68rem;color:var(--muted);letter-spacing:.06em}
+.timerinfo{min-width:0;width:100%}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin-top:12px}
+.stat{background:var(--surface-2);border-radius:var(--r-s);padding:9px 11px;min-width:0}
+.stat dt{font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.stat dd{margin:2px 0 0;font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.phasepill{
+  display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;
+  padding:4px 11px;border-radius:999px;border:1px solid currentColor;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.p-cool{color:var(--cool);background:var(--cool-soft)}
+.p-ember{color:var(--ember);background:var(--ember-soft)}
+.p-deep{color:var(--deep);background:var(--deep-soft)}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-family:var(--font-body);font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--fg);
+  padding:5px 11px;border-radius:999px;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--cool);border-color:var(--cool);color:var(--chip-on)}
+
+/* ====== HOUR LIST ====== */
+.hourlist{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.hour{
+  display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start;
+  padding:11px 13px;border-bottom:1px solid var(--line);
+  border-right:3px solid var(--line);background:var(--surface);
+}
+.hour:last-child{border-bottom:0}
+.hour.milestone{background:var(--surface-2)}
+.hour.c-cool{border-right-color:var(--cool)}
+.hour.c-ember{border-right-color:var(--ember)}
+.hour.c-deep{border-right-color:var(--deep)}
+.hour.now{outline:2px solid var(--cool);outline-offset:-2px}
+.hour-h{font-family:var(--font-display);font-weight:700;font-size:1.06rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.hour-h small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:.05em;font-family:var(--font-body)}
+.hour-b{min-width:0}
+.hour-b .t{font-weight:600;font-size:.88rem;line-height:1.5}
+.hour-b .d{font-size:.81rem;color:var(--muted);line-height:1.6;margin-top:2px}
+.hour-f{text-align:left;font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:600;white-space:nowrap;color:var(--ember)}
+.hour-f small{display:block;font-size:.62rem;color:var(--muted);font-weight:500}
+@media (max-width:460px){
+  .hour{grid-template-columns:52px 1fr;gap:9px}
+  .hour-f{grid-column:2;text-align:right;margin-top:2px}
+}
+
+.src{
+  display:inline-block;font-size:.66rem;font-weight:600;padding:1px 7px;border-radius:999px;
+  margin-inline-start:6px;vertical-align:1px;white-space:nowrap;
+}
+.src-ok{background:var(--ok-soft);color:var(--ok)}
+.src-check{background:var(--warn-soft);color:var(--warn)}
+
+/* ====== RESULT BOXES ====== */
+.result{background:var(--surface-2);border-radius:var(--r-s);padding:13px;margin-top:13px;border-right:3px solid var(--cool)}
+.result.ember{border-right-color:var(--ember)}
+.result .big{font-family:var(--font-display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.result .lbl{font-size:.73rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.steps{font-size:.8rem;color:var(--muted);margin-top:9px;line-height:1.85;font-variant-numeric:tabular-nums}
+.steps code{background:var(--bg);padding:1px 6px;border-radius:4px;font-size:.95em;font-family:ui-monospace,'SF Mono',Menlo,monospace;direction:ltr;display:inline-block}
+
+.eq{
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;direction:ltr;text-align:left;
+  background:var(--surface-2);border-radius:var(--r-s);padding:11px 13px;font-size:.93rem;
+  font-weight:600;line-height:1.9;overflow-wrap:break-word;
+}
+.sechead{
+  font-size:1.05rem;padding-bottom:7px;border-bottom:2px solid var(--line-strong);
+  margin-top:26px;
+}
+.stepline{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  padding:5px 0;border-bottom:1px dashed var(--line);
+}
+.stepline:last-child{border-bottom:0}
+.stepn{
+  flex:none;width:19px;height:19px;border-radius:50%;background:var(--cool);color:var(--chip-on);
+  font-size:.68rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+  align-self:center;
+}
+.stepline code{
+  direction:ltr;unicode-bidi:isolate;text-align:left;
+  background:var(--bg);padding:2px 8px;border-radius:5px;
+  font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.84rem;font-weight:600;
+  color:var(--fg);white-space:nowrap;
+  display:inline-block;max-width:100%;overflow-x:auto;vertical-align:bottom;
+}
+.steptxt{font-size:.8rem;color:var(--muted);min-width:0}
+
+.note{border-radius:var(--r-s);padding:11px 13px;font-size:.82rem;line-height:1.7;border-right:3px solid}
+.note.warn{background:var(--warn-soft);color:var(--fg);border-right-color:var(--warn)}
+.note.info{background:var(--cool-soft);color:var(--fg);border-right-color:var(--cool)}
+.note b{color:var(--warn)}
+.note.info b{color:var(--cool)}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:0}
+details+details{margin-top:8px}
+summary{
+  cursor:pointer;padding:11px 13px;font-weight:600;font-size:.89rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-weight:700;font-size:1.1rem;flex:none}
+details[open] summary::after{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line)}
+.dbody{padding:13px;font-size:.87rem;line-height:1.8}
+.dbody p+p{margin-top:9px}
+.dbody ul{margin:8px 0 0;padding-inline-start:20px}
+.dbody li{margin-bottom:5px}
+
+/* ====== TABLE ====== */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.81rem;min-width:620px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:var(--surface-2);font-weight:600;font-size:.72rem;color:var(--muted);letter-spacing:.04em;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+td.wrapcell{white-space:normal;min-width:150px}
+.empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:.85rem}
+
+.badge{display:inline-block;font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:999px}
+.badge.done{background:var(--ok-soft);color:var(--ok)}
+.badge.part{background:var(--warn-soft);color:var(--warn)}
+.badge.long{background:var(--deep-soft);color:var(--deep)}
+
+/* ====== STREAK ====== */
+.streakgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:330px}
+.sq{display:block;aspect-ratio:1;border-radius:4px;background:var(--surface-2);border:1px solid var(--line)}
+.sq.on1{background:var(--ember);border-color:var(--ember)}
+.sq.on2{background:var(--deep);border-color:var(--deep)}
+.sq.today{outline:2px solid var(--cool);outline-offset:1px}
+.streaklegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.73rem;color:var(--muted);align-items:center}
+.streaklegend span{display:inline-flex;align-items:center;gap:6px}
+.streaklegend i.sq{width:11px;height:11px;aspect-ratio:auto;flex:none}
+.flame{font-variant-numeric:tabular-nums}
+
+/* ====== PEAK CHART ====== */
+.pkchart{display:flex;align-items:flex-end;gap:4px;height:104px;overflow-x:auto;padding-bottom:2px}
+.pkcol{flex:1 1 22px;min-width:22px;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.pkbarwrap{flex:1;width:100%;display:flex;align-items:flex-end;border-bottom:2px solid var(--line)}
+.pkbar{width:100%;background:var(--cool);border-radius:4px 4px 0 0;min-height:0}
+.pkbar.med{background:var(--ember)}
+.pklab{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.pklab.med{color:var(--ember);font-weight:700}
+.pkaxis{font-size:.7rem;color:var(--muted);margin-top:7px}
+
+.idea{
+  background:linear-gradient(180deg,var(--cool-soft),var(--surface));
+  border:1px solid var(--line);border-radius:var(--r);padding:17px;
+}
+.idea q{font-family:var(--font-display);font-size:1.06rem;font-weight:500;line-height:1.7;display:block;quotes:"«" "»"}
+.idea .meta{font-size:.73rem;color:var(--muted);margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.tip{background:var(--surface);border:1px solid var(--line);border-right:3px solid var(--ember);border-radius:var(--r-s);padding:13px}
+.tip .cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--ember);text-transform:uppercase}
+.tip .txt{font-size:.9rem;line-height:1.75;margin-top:4px}
+
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.84rem}
+.kv dt{font-weight:600;color:var(--cool);white-space:nowrap}
+.kv dd{margin:0;color:var(--muted)}
+
+.lists2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.listbox{border:1px solid var(--line);border-radius:var(--r-s);padding:13px;background:var(--surface)}
+.listbox h4{font-size:.86rem;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.listbox ul{margin:0;padding-inline-start:19px;font-size:.84rem;line-height:1.85}
+.yes{color:var(--ok)}
+.no{color:var(--warn)}
+
+footer{padding-block:30px 40px;color:var(--muted);font-size:.78rem;line-height:1.8}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ====== v12: تبويبات وواجهة جديدة ====== */
+section{padding-block:22px;border-bottom:0;scroll-margin-top:120px}
+section[hidden]{display:none}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1{font-size:1.8rem} h2{font-size:1.5rem;font-weight:700} h3{font-size:1.1rem}
+.brand b{font-size:1.15rem;background:linear-gradient(90deg,var(--cool),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:var(--cool);border-color:var(--cool);color:var(--chip-on);border-radius:999px}
+.nav button[aria-current="true"]{background:var(--cool);color:var(--chip-on);border-color:var(--cool)}
+.navscroll[hidden]{display:none}
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:35;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 26px -18px rgba(43,26,63,.45)}
+.tabbar-in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:820px;margin:0 auto;
+  padding:6px max(8px, env(safe-area-inset-right,0px)) 6px max(8px, env(safe-area-inset-left,0px))}
+.tabbar button{background:none;border:0;font-family:var(--font-display);color:var(--muted);display:grid;justify-items:center;
+  gap:0;padding:6px 4px;border-radius:16px;cursor:pointer;font-size:.8rem;font-weight:700;min-width:0}
+.tabbar button .ic{font-size:1.3rem;line-height:1.25}
+.tabbar button[aria-current="true"]{background:var(--cool-soft);color:var(--cool)}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;border-radius:var(--r);padding:18px;margin-top:14px}
+.hero .lbl{font-size:.8rem;font-weight:600;opacity:.9}
+.hero .big{font-family:var(--font-display);font-size:2.3rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero .sub{font-size:.86rem;opacity:.95;margin-top:2px}
+.herogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.herogrid div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.herogrid b{display:block;font-family:var(--font-display);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.herogrid span{font-size:.7rem;opacity:.92}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier{border-radius:14px;padding:10px 8px;text-align:center;min-width:0}
+.tier b{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1.2}
+.tier span{font-size:.74rem;display:block}
+.tier.t1{background:var(--ember-soft);color:var(--ember)}
+.tier.t2{background:var(--cool-soft);color:var(--cool)}
+.tier.t3{background:var(--deep-soft);color:var(--deep)}
+table.compact{min-width:0}
+table.compact td,table.compact th{padding:7px 8px;text-align:center}
+tr.pick td{background:var(--cool-soft);font-weight:700}
+.sess{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.sess:last-child{border-bottom:0}
+.sess b{color:var(--cool)}
+.qz-q{font-family:var(--font-display);font-size:1.25rem;font-weight:700}
+.qz-score{font-size:.8rem;color:var(--muted);font-weight:600}
+</style>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <b>مرجع الصيام المتقطع</b>
+      <span>من كتاب «الصيام المتقطع» — د. رضا بخش</span>
+    </div>
+    <button class="iconbtn" id="themeBtn" title="تبديل المظهر" aria-label="تبديل المظهر">◐</button>
+  </div>
+  <div class="navscroll">
+    <nav class="wrap nav" id="nav" aria-label="أقسام الصفحة"></nav>
+  </div>
+</div>
+
+<div class="tabbar"><div class="tabbar-in" id="tabbar" role="tablist" aria-label="الأقسام الرئيسية"></div></div>
+
+<main class="wrap">
+
+<!-- ============ المؤقت ============ -->
+<section id="timer">
+  <h2>مؤقت الصيام</h2>
+  <p class="lede">يحفظ وقت البداية تلقائيًا ويستمر حتى لو أغلقت الصفحة. المرحلة تتغيّر مع الساعات حسب ما يصفه الكتاب.</p>
+
+  <div class="card mt">
+    <div class="timerwrap">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"></circle>
+          <circle id="ringFg" cx="60" cy="60" r="52" fill="none" stroke="var(--cool)" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+        </svg>
+        <div class="ring-txt">
+          <div class="big" id="tElapsed">00:00:00</div>
+          <div class="sub" id="tPct">لم يبدأ</div>
+        </div>
+      </div>
+
+      <div class="timerinfo">
+        <span class="phasepill p-cool" id="tPhase"><span class="dot"></span>لم يبدأ الصيام</span>
+        <p class="hint" id="tPhaseNote" style="margin-top:8px">اضغط «ابدأ من الآن» أو أدخل وقت بداية سابق.</p>
+        <dl class="statrow">
+          <div class="stat"><dt>الهدف</dt><dd id="tGoal">16 ساعة</dd></div>
+          <div class="stat"><dt>المتبقي</dt><dd id="tLeft">—</dd></div>
+          <div class="stat"><dt>يكتمل في</dt><dd id="tEnd">—</dd></div>
+          <div class="stat"><dt>دهون — نموذج الكتاب</dt><dd id="tFat">0 غ</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt">
+      <label for="goalChips">الهدف بالساعات</label>
+      <div class="chips" id="goalChips" role="group" aria-label="اختيار هدف الصيام"></div>
+    </div>
+
+    <div class="grid2 mt">
+      <div class="field">
+        <label for="startAt">وقت بداية الصيام</label>
+        <input type="datetime-local" id="startAt">
+      </div>
+      <div class="field">
+        <label for="goalCustom">هدف مخصص (ساعة)</label>
+        <input type="number" id="goalCustom" min="22" max="72" step="1" value="22">
+      </div>
+    </div>
+
+    <div class="btnrow mt">
+      <button class="btn" id="btnStart">ابدأ من الآن</button>
+      <button class="btn ghost" id="btnApply">تطبيق وقت البداية</button>
+      <button class="btn ghost" id="btnSaveSession">أنهِ واحفظ في السجل</button>
+      <button class="btn danger sm" id="btnReset">إعادة ضبط</button>
+    </div>
+    <div id="resetConfirm" hidden>
+      <div class="note warn mt">
+        <b>تأكيد:</b> سيُحذف المؤقت الحالي دون حفظه في السجل.
+        <div class="btnrow" style="margin-top:9px">
+          <button class="btn danger sm" id="btnResetYes">نعم، احذف</button>
+          <button class="btn ghost sm" id="btnResetNo">تراجع</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="storeWarn" hidden></p>
+  </div>
+
+  <div class="note warn mt">
+    <b>قبل أي صيام طويل:</b> المدد التي تتجاوز 24 ساعة ليست توصية في هذه الصفحة، وهي خيارات حسابية فقط.
+    إذا كنت تأخذ إنسولين أو أدوية خفض السكر أو أي دواء مزمن، أو عندك حالة طبية أو حمل، راجع طبيبك قبل البدء.
+  </div>
+</section>
+
+<!-- ============ فكرة من الكتاب ============ -->
+<section id="idea">
+  <span class="eyebrow">تتغيّر كل مرة تفتح الصفحة</span>
+  <h2>فكرة من الكتاب</h2>
+  <div class="idea mt">
+    <q id="ideaText"></q>
+    <div class="meta">
+      <span id="ideaSrc"></span>
+      <button class="btn ghost sm" id="ideaNext">فكرة أخرى</button>
+    </div>
+  </div>
+  <p class="hint mt">هذه صياغة مختصرة للفكرة بكلمات مختلفة، وليست نقلًا حرفيًا من الكتاب.</p>
+</section>
+
+<!-- ============ خط الساعات ============ -->
+<section id="hours">
+  <h2>ماذا يحدث في كل ساعة</h2>
+  <p class="lede">
+    كل ساعة من الساعة 16 فما فوق لها بطاقة توضّح ما يقوله الكتاب عنها، والدهون التقريبية المتراكمة حسب نموذج الكتاب.
+    الساعات قبل 16 معروضة كمراحل لأن الكتاب يتعامل معها كتمهيد.
+  </p>
+
+  <div class="card mt flat">
+    <h3 style="font-size:.92rem;margin-bottom:10px">قبل الساعة 16 — مرحلة التمهيد</h3>
+    <div class="hourlist" id="preList"></div>
+  </div>
+
+  <div class="card-h mt">
+    <h3>من الساعة 16 إلى الساعة 72</h3>
+    <div class="chips" id="hourFilter" role="group" aria-label="تصفية الساعات">
+      <button class="chip" data-f="all" aria-pressed="true">كل الساعات</button>
+      <button class="chip" data-f="key" aria-pressed="false">المحطات المهمة</button>
+      <button class="chip" data-f="goal" aria-pressed="false">حتى هدفي</button>
+    </div>
+  </div>
+  <div class="hourlist" id="hourList"></div>
+
+  <div class="note info mt">
+    <b>ملاحظة مهمة:</b> أرقام الدهون هنا ناتج نموذج حسابي مستخرج من معادلتَي الكتاب، وليست قياسًا لما يفقده شخص معيّن.
+    نزول الوزن في الواقع يشمل الماء والجليكوجين ومحتوى الجهاز الهضمي، وقد يشمل جزءًا من الكتلة العضلية.
+  </div>
+</section>
+
+<!-- ============ ذروة الجوع ============ -->
+<section id="hunger">
+  <span class="eyebrow">قسم خاص بك</span>
+  <h2>ذروة جوعك أنت</h2>
+  <p class="lede">
+    الكتاب يسأل القارئ مباشرة: في أي ساعة شعرت بقمة الجوع، وكيف تعاملت معها؟ (ص 30)
+    ويقول إن هذه الساعة <b>تختلف من شخص لآخر</b> بحسب تعوّده على الصيام ووزنه وطبيعة جسمه (ص 28).
+    فالساعة 10 و12 رقم «معظم الناس»، لا رقمك. سجّل هنا بضع مرات ويطلع رقمك.
+  </p>
+
+  <div class="card mt" id="peakSummary"></div>
+
+  <div class="card mt">
+    <h3>سجّل ذروة جديدة</h3>
+    <div class="grid3 mt">
+      <div class="field">
+        <label for="pkHour">ساعة الذروة — بعد كم ساعة من بداية الصيام</label>
+        <input type="number" id="pkHour" min="0" max="72" step="0.5" placeholder="مثلاً 13">
+      </div>
+      <div class="field">
+        <label for="pkCalm">متى هدأت — بعد كم ساعة (اختياري)</label>
+        <input type="number" id="pkCalm" min="0" max="72" step="0.5" placeholder="مثلاً 15">
+      </div>
+      <div class="field">
+        <label for="pkInt">شدة الجوع 1–5</label>
+        <input type="number" id="pkInt" min="1" max="5" step="1" placeholder="4">
+      </div>
+      <div class="field">
+        <label for="pkCope">كيف تعاملت معها</label>
+        <select id="pkCope">
+          <option value="">—</option>
+          <option>ماء</option>
+          <option>قهوة سادة</option>
+          <option>شاي بدون سكر</option>
+          <option>انشغلت بعمل</option>
+          <option>مشي</option>
+          <option>نوم</option>
+          <option>تحمّلت بدون شيء</option>
+          <option>كسرت الصيام</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pkDate">التاريخ</label>
+        <input type="date" id="pkDate">
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label for="pkNote">ملاحظة — وش كان مختلفًا في هذا اليوم؟</label>
+        <input type="text" id="pkNote" placeholder="نمت متأخر، العشاء كان دسمًا، يوم شغل مزدحم، ...">
+      </div>
+    </div>
+    <div class="btnrow mt">
+      <button class="btn" id="btnAddPeak">احفظ الذروة</button>
+      <button class="btn ghost sm" id="btnPeakFromTimer">خذ الساعة من المؤقت الآن</button>
+      <span class="hint" id="pkMsg" style="margin:0"></span>
+    </div>
+  </div>
+
+  <div class="card mt" id="peakChartCard" hidden>
+    <h3>توزيع ذرواتك</h3>
+    <p class="hint" style="margin-top:0">كم مرة جاءتك الذروة عند كل ساعة. العمود المعلَّم هو الوسيط.</p>
+    <div id="peakChart"></div>
+  </div>
+
+  <div class="card mt" id="peakListCard" hidden>
+    <div class="card-h"><h3>التسجيلات</h3><span class="hint" style="margin:0" id="pkCount"></span></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>التاريخ</th><th>الذروة</th><th>هدأت عند</th><th>استمرت</th><th>الشدة</th><th>التعامل</th><th>ملاحظة</th><th></th></tr></thead>
+        <tbody id="peakBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note info mt">
+    الكتاب يذكر أن الشعور بالجوع <b>لا يستمر بالتزايد إلى ما لا نهاية</b>: يصل الشخص إلى نقطة — قد تكون بين الساعة 18 و24 —
+    تختفي فيها أعراض الجوع تمامًا (ص 28). معرفة ساعتك أنت تعني أنك تعرف مسبقًا متى تمرّ الموجة، بدل أن تفاجئك.
+  </div>
+</section>
+
+<!-- ============ المعادلات ============ -->
+
+<!-- ============ خطتي (v12) ============ -->
+<section id="plan">
+  <span class="eyebrow">مستويات الدكتور — ص 135 إلى 137</span>
+  <h2>احسب خطتك</h2>
+  <p class="lede">اختر مدة صيامك ونافذة أكلك وعدد الشهور، والحاسبة تعطيك الدهون التي تحرقها بأرقام د. رضا بخش فقط.</p>
+
+  <div class="card mt">
+    <h3>معادلة الدكتور في سطر</h3>
+    <p class="hint" style="margin:2px 0 10px">قبل الساعة 16 لا يُحسب شيء. بعدها كل ساعة صيام تحرق:</p>
+    <div class="tiers">
+      <div class="tier t1"><span>من 16 إلى 24</span><b>7 غ</b><span>كل ساعة</span></div>
+      <div class="tier t2"><span>من 24 إلى 48</span><b>10 غ</b><span>كل ساعة</span></div>
+      <div class="tier t3"><span>من 48 إلى 72</span><b>12 غ</b><span>كل ساعة</span></div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h3>أرقامك</h3>
+    <label class="mt" style="margin-top:12px">مدة الصيام (ساعة)</label>
+    <div class="chips" id="plFastChips"></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="field"><label for="plFast">مدة أخرى (22 – 72)</label><input type="number" id="plFast" min="22" max="72" step="1" value="36"></div>
+      <div class="field"><label for="plWin">النافذة المفتوحة (ساعة)</label><input type="number" id="plWin" min="1" max="24" step="1" value="12"></div>
+      <div class="field"><label for="plW">وزنك الآن (كغ)</label><input type="number" id="plW" min="30" step="0.5" placeholder="اختياري"></div>
+    </div>
+    <label style="margin-top:12px">عدد الشهور</label>
+    <div class="chips" id="plMonChips"></div>
+
+    <div id="plOut"></div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>قارن بين المدد</h3><span class="src src-ok">مستويات ص 135</span></div>
+    <div class="tablewrap">
+      <table class="compact">
+        <thead><tr><th>الصيام</th><th>مرات بالأسبوع</th><th>غ بالشهر</th><th id="plCmpH">بعد 5 شهور</th></tr></thead>
+        <tbody id="plCmp"></tbody>
+      </table>
+    </div>
+    <p class="hint">كل الصفوف بنفس النافذة التي اخترتها. اضغط أي صف ليصير خطتك.</p>
+  </div>
+
+  <div class="card mt">
+    <h3>حاسبة المواعيد</h3>
+    <p class="hint" style="margin:2px 0 10px">اكتب متى تبدأ، وتطلع لك مواعيد الإفطار وبداية كل صيام في الأسبوع.</p>
+    <div class="field"><label for="plStart">بداية أول صيام</label><input type="datetime-local" id="plStart"></div>
+    <div id="plSess" class="mt"></div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>جرّب تحسبها بنفسك</h3><span class="qz-score" id="qzScore"></span></div>
+    <p class="qz-q" id="qzQ"></p>
+    <p class="hint" id="qzHint"></p>
+    <div class="grid3" style="margin-top:10px">
+      <div class="field"><label for="qzAns">جوابك بالغرام</label><input type="number" id="qzAns" inputmode="numeric"></div>
+    </div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn" id="qzCheck">تحقق</button>
+      <button class="btn ghost" id="qzNext">سؤال جديد</button>
+    </div>
+    <div id="qzOut"></div>
+  </div>
+</section>
+
+<section id="eq">
+  <h2>معادلات الكتاب</h2>
+  <p class="lede">ثلاثة أشياء منفصلة لا تُخلط: معادلات المؤلف كما وردت، معادلة العجز الحراري العامة، والفرق بين الناتج الحسابي والنتيجة الفعلية.</p>
+
+  <div class="note info mt">
+    <b>بنية المعادلة.</b> كل حدّ هو <b>عدد ساعات × معدل الحرق بالغرام لكل ساعة</b>، والعدّ يبدأ من الساعة 16 —
+    قبلها الجسم ما زال على الجليكوجين. فمعادلة الـ36 ساعة = 8 ساعات (16←24) بمعدل 7، ثم 12 ساعة (24←36) بمعدل 10.
+  </div>
+
+  <h3 class="mt sechead">أ · معادلات رضا بخش</h3>
+
+  <!-- 36 ساعة -->
+  <div class="card mt">
+    <div class="card-h">
+      <h3>صيام 36 ساعة</h3>
+      <span class="src src-ok">ص 128</span>
+    </div>
+    <div class="eq" id="eq1Line"></div>
+
+    <div class="grid2 mt">
+      <div class="field"><label for="e1a">ساعات المرحلة الأولى (16 ← 24)</label><input type="number" id="e1a" value="8" step="1" min="0"></div>
+      <div class="field"><label for="e1b">معدل الحرق فيها (غ/ساعة)</label><input type="number" id="e1b" value="7" step="0.5" min="0"></div>
+      <div class="field"><label for="e1c">ساعات المرحلة الثانية (24 ← 36)</label><input type="number" id="e1c" value="12" step="1" min="0"></div>
+      <div class="field"><label for="e1d">معدل الحرق فيها (غ/ساعة)</label><input type="number" id="e1d" value="10" step="0.5" min="0"></div>
+    </div>
+
+    <div class="result ember" id="e1out"></div>
+
+    <div class="btnrow mt">
+      <button class="btn ghost sm" data-reset="1">إعادة أرقام الكتاب</button>
+      <button class="btn ghost sm" data-copy="1">نسخ المعادلة والشرح</button>
+      <span class="hint" id="e1msg" style="margin:0"></span>
+    </div>
+  </div>
+
+  <!-- 60 ساعة -->
+  <div class="card mt">
+    <div class="card-h">
+      <h3>صيام 60 ساعة</h3>
+      <span class="src src-ok">ص 128</span>
+    </div>
+    <div class="eq" id="eq2Line"></div>
+
+    <div class="grid2 mt">
+      <div class="field"><label for="e2a">ساعات المرحلة الأولى</label><input type="number" id="e2a" value="6" step="1" min="0"></div>
+      <div class="field"><label for="e2b">معدل الحرق فيها (غ/ساعة)</label><input type="number" id="e2b" value="7" step="1" min="0"></div>
+      <div class="field"><label for="e2c">معدل المرحلة الثانية (غ/ساعة)</label><input type="number" id="e2c" value="10" step="1" min="0"></div>
+      <div class="field"><label for="e2d">ساعاتها (24 ← 48)</label><input type="number" id="e2d" value="24" step="1" min="0"></div>
+      <div class="field"><label for="e2e">معدل المرحلة الثالثة (غ/ساعة)</label><input type="number" id="e2e" value="12" step="1" min="0"></div>
+      <div class="field"><label for="e2f">ساعاتها (48 ← 60)</label><input type="number" id="e2f" value="12" step="1" min="0"></div>
+    </div>
+
+    <div class="result ember" id="e2out"></div>
+
+    <div class="btnrow mt">
+      <button class="btn ghost sm" data-reset="2">إعادة أرقام الكتاب</button>
+      <button class="btn ghost sm" data-copy="2">نسخ المعادلة والشرح</button>
+      <span class="hint" id="e2msg" style="margin:0"></span>
+    </div>
+  </div>
+
+  <!-- مقارنة -->
+  <div class="card mt">
+    <h3>مقارنة المعادلتين</h3>
+    <div class="tablewrap mt">
+      <table>
+        <thead><tr><th>المعادلة</th><th>الساعات</th><th>الناتج</th><th>بالكيلوجرام</th><th>الناتج ÷ الساعة</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="cmpNote"></p>
+    <div class="note warn mt">
+      الناتجان وحدهما <b>لا يكفيان</b> لاستنتاج ما سيخسره شخص معيّن. لا يعرَّفان وزنه ولا نشاطه ولا ما أكله قبل الصيام ولا بعده.
+    </div>
+  </div>
+
+  <h3 class="mt sechead">ب · معادلة العجز الحراري</h3>
+  <div class="card mt">
+    <p style="margin-top:0">معادلة عامة <b>ليست من الكتاب</b>، مدخلاتها السعرات لا الساعات:</p>
+    <div class="eq mt">kg ≈ (daily deficit × days) ÷ 7700</div>
+    <div class="steps mt">
+      <div class="stepline"><span class="stepn">1</span><code>500 × 30 = 15,000</code><span class="steptxt">سعرة — العجز الكلي</span></div>
+      <div class="stepline"><span class="stepn">2</span><code>15,000 ÷ 7700 = 1.948</code><span class="steptxt">كجم — المكافئ النظري</span></div>
+    </div>
+    <div class="btnrow mt"><button class="btn ghost sm" id="goDeficit">افتح الحاسبة الكاملة</button></div>
+  </div>
+
+  <h3 class="mt sechead">ج · الفرق بين الحساب والواقع</h3>
+  <div class="card mt">
+    <p style="margin-top:0"><b>لا يمكن معرفة الدهون التي خسرها جسمك من عدد ساعات الصيام وحده.</b></p>
+    <div class="dbody" style="padding:0;margin-top:9px">
+      <ul>
+        <li>ما تأكله داخل نافذة الأكل يقرر توازن الطاقة، وهو المحدِّد الأكبر.</li>
+        <li>النشاط البدني يغيّر الإنفاق، ويقرر كم من النازل دهون وكم عضل.</li>
+        <li>التكيّف الأيضي يخفض الإنفاق تدريجيًا مع نزول الوزن.</li>
+        <li>الماء والجليكوجين يتحركان بالكيلوجرامات خلال أيام، ويخفيان التغير الحقيقي.</li>
+        <li>الفروق الفردية: الجينات، البكتيريا المعوية، النوم، الأدوية.</li>
+      </ul>
+      <p style="margin-top:12px">لهذا ناتج أي معادلة هنا هو <b>رقم نموذج</b>، لا قياس. الميزان والمرآة والتحاليل هي القياس.</p>
+    </div>
+  </div>
+
+  <h3 class="mt sechead">د · حاسبة أي عدد ساعات</h3>
+  <div class="note info mt">
+    المستويات الثلاثة كما نصّ عليها الكتاب في ص 135، مُطبَّقة على أي مدة بين 22 و72 ساعة —
+    وهو المدى الذي تعمل فيه أنت، وهو أيضًا المدى الذي يغطّيه الكتاب.
+    تعطي <b>176 غ</b> لـ36 ساعة و<b>2112 غ</b> لأربعة أسابيع — مطابقة لأمثلة ص 137.
+  </div>
+  <div class="card mt">
+    <div class="card-h">
+      <h3>احسب أي مدة</h3>
+      <span class="src src-ok">مستويات ص 135</span>
+    </div>
+    <div class="tablewrap mt">
+      <table id="tierTable">
+        <thead><tr><th>الشريحة</th><th>من (ساعة)</th><th>إلى (ساعة)</th><th>معدل الحرق (غ/ساعة)</th><th>ناتج الشريحة</th></tr></thead>
+        <tbody id="tierBody"></tbody>
+      </table>
+    </div>
+    <div class="grid2 mt">
+      <div class="field"><label for="modelHours">عدد ساعات الصيام (22 – 72)</label><input type="number" id="modelHours" value="36" min="0" max="72" step="1"></div>
+      <div class="field"><label for="modelReps">عدد الجلسات (للمجموع)</label><input type="number" id="modelReps" value="12" min="1" max="200" step="1"></div>
+    </div>
+    <div class="result ember" id="modelOut"></div>
+  </div>
+</section>
+
+
+<!-- ============ متى أصل لهدفي ============ -->
+<section id="goal">
+  <span class="eyebrow">الفصل الثاني — ص 126 إلى 139</span>
+  <h2>متى أصل لوزني المثالي؟</h2>
+  <p class="lede">
+    هذا سؤال يفرد له الكتاب فصلًا كاملًا. الأرقام هنا من برامجه المقترحة في ص 139، ومن سقف الخسارة الشهرية في ص 132.
+  </p>
+
+  <div class="card mt">
+    <h3>احسب مدتك</h3>
+    <div class="grid3 mt">
+      <div class="field"><label for="gW">وزنك الحالي (كجم)</label><input type="number" id="gW" value="90" step="0.5" min="30"></div>
+      <div class="field"><label for="gT">وزنك المستهدف (كجم)</label><input type="number" id="gT" value="75" step="0.5" min="30"></div>
+      <div class="field">
+        <label for="gP">برنامجك</label>
+        <select id="gP">
+          <option value="16">16:8 يوميًا</option>
+          <option value="18">18:6 يوميًا</option>
+          <option value="20">20:4 يوميًا</option>
+          <option value="22" selected>22:2 يوميًا</option>
+          <option value="36">36 ساعة × 3 أسبوعيًا</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="gOut"></div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>كم مرة في الأسبوع؟</h3><span class="src src-ok">منطق ص 137</span></div>
+    <p class="hint" style="margin-top:0">
+      الدورة الواحدة = مدة الصيام + نافذة الأكل. وعدد المرات = كم دورة كاملة تدخل في 168 ساعة.
+    </p>
+    <div class="grid3 mt">
+      <div class="field"><label for="scdFast">مدة الصيام (ساعة)</label><input type="number" id="scdFast" value="48" min="16" max="72" step="1"></div>
+      <div class="field"><label for="scdWin">نافذة الأكل (ساعة)</label><input type="number" id="scdWin" value="12" min="1" max="24" step="1"></div>
+    </div>
+    <div class="result ember" id="scdOut"></div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>اختبار مطابقة الكتاب</h3><span class="src src-ok">ص 137</span></div>
+    <p class="hint" style="margin-top:0">
+      نفس الحاسبة أعلاه، مطبَّقة على مثال الكتاب الوحيد المنشور: صيام 36 ساعة بنافذة 12 ساعة.
+      يُحسب حيًّا في كل مرة تفتح الصفحة — فلو غيّرت معدلات المستويات وانكسر الحساب، يظهر هنا فورًا.
+    </p>
+    <div class="tablewrap mt">
+      <table>
+        <thead><tr><th>ما يقوله الكتاب</th><th>رقم الكتاب</th><th>ناتج الحاسبة</th><th></th></tr></thead>
+        <tbody id="proofBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="proofNote"></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>مقارنة خياراتك بنافذة 12 ساعة</h3><span class="src src-ok">مستويات ص 135</span></div>
+    <div class="tablewrap mt">
+      <table>
+        <thead><tr><th>الصيام</th><th>الدورة</th><th>مرات/أسبوع</th><th>ساعات صيام</th><th>٪ من الأسبوع</th><th>دهون/أسبوع</th><th>شهريًا</th><th>غ لكل ساعة</th></tr></thead>
+        <tbody id="scdCmpBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="scdCmpNote"></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>البرامج المقترحة ومعدلاتها</h3><span class="src src-ok">ص 139</span></div>
+    <div class="tablewrap mt">
+      <table>
+        <thead><tr><th>البرنامج</th><th>الخسارة الشهرية</th><th>وصف الكتاب</th></tr></thead>
+        <tbody>
+          <tr><td>16:8 يوميًا</td><td>1 – 4 كجم</td><td>نتائجه بطيئة جدًا، خصوصًا بدون نشاط رياضي</td></tr>
+          <tr><td>18:6 يوميًا</td><td>2 – 5 كجم</td><td>نتائج جيدة</td></tr>
+          <tr><td>20:4 يوميًا</td><td>4 – 6 كجم</td><td>نتائج سريعة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">والقاعدة عنده: نتائج 22:2 دائمًا أفضل من 18:6، و20:4 دائمًا أفضل من 16:8، وهكذا (ص 132).</p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>السقف الواقعي</h3><span class="src src-ok">ص 132</span></div>
+    <div class="dbody" style="padding:0">
+      <p>الكتاب صريح هنا: <b>من غير الممكن وغير المنطقي خسارة 30 كيلوجرامًا في شهرين.</b>
+      طبيعة الجسم وحرق الدهون تجعل من الصعب جدًا تجاوز عتبة <b>8 إلى 10 كيلوجرامات شهريًا في أفضل الأحوال</b>.</p>
+      <p style="margin-top:9px">وتحقيق معدلات أعلى يصبح أسهل مع ممارسة الرياضة أو دمج حميات قليلة السكر أو الكيتو.</p>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h"><h3>ما الذي يسرّع النتائج ويبطئها</h3><span class="src src-ok">ص 128 – 138</span></div>
+    <div class="lists2 mt">
+      <div class="listbox">
+        <h4><span class="yes">↑</span> يسرّع</h4>
+        <ul>
+          <li>تجاوز عتبة 24 ساعة — يدخلك مستوى علاجي مختلف تمامًا (ص 133)</li>
+          <li>نسبة دهون أعلى من 30٪ في الجسم (ص 130)</li>
+          <li>العمر تحت 35 سنة (ص 129)</li>
+          <li>دمج برنامج رياضي (ص 138)</li>
+          <li>أخذ الكفاية من النوم (ص 138)</li>
+          <li>تجنّب كميات السكر الكبيرة داخل نافذة الطعام (ص 138)</li>
+          <li>كتلة عضلية أكبر ومعدل أيض أعلى (ص 128)</li>
+        </ul>
+      </div>
+      <div class="listbox">
+        <h4><span class="no">↓</span> يبطّئ</h4>
+        <ul>
+          <li>الاقتراب من النسب الصحية: 18٪ للرجال و25٪ للنساء (ص 130)</li>
+          <li>بعد سن 50، وأبطأ كثيرًا بعد 70 (ص 129)</li>
+          <li>العمل المكتبي مقارنة بالعمل الحركي اليومي (ص 130)</li>
+          <li>كسل الغدة الدرقية (ص 131)</li>
+          <li>مقاومة الإنسولين وداء السكري (ص 131)</li>
+          <li>التوتر المزمن وقلة النوم (ص 131)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint">العوامل الطبية الأربعة الأخيرة تستدعي مراجعة الطبيب لتشخيصها — الكتاب يذكرها بهذه الصيغة.</p>
+  </div>
+
+  <div class="note info mt">
+    <b>فرق مهم يوضّحه الكتاب نفسه.</b> أرقام الغرامات في قسم المعادلات هي <b>حرق الدهون الصافية</b> لشخص افتراضي (ص 138)،
+    أما نزول الميزان فقد يكون <b>أكبر</b> بسبب إدرار الجسم للبول والتخلص من الأملاح الزائدة والفضلات (ص 136).
+    ولهذا 22:2 يعطي 1.26 كجم دهون صافية شهريًا، بينما جدول البرامج يتكلم عن كيلوجرامات أكثر — الرقمان يقيسان شيئين مختلفين.
+  </div>
+</section>
+
+<!-- ============ معادلة الدهون ============ -->
+<section id="deficit">
+  <h2>معادلة الدهون من الصفر</h2>
+  <p class="lede">
+    هذا القسم مستقل تمامًا عن معادلات الكتاب. يشرح معادلة العجز الحراري خطوة بخطوة،
+    ويحسب في الاتجاهين: من العجز إلى الكيلوجرامات، ومن هدف الكيلوجرامات إلى العجز اللازم.
+  </p>
+
+  <!-- 1. الفرق بين ثلاثة أشياء -->
+  <div class="card mt">
+    <h3>ثلاثة أشياء مختلفة يخلط بينها الناس</h3>
+    <p class="hint" style="margin-top:0">
+      قبل أي حساب: الصيام 16 ساعة لا يعني تلقائيًا فقدان مقدار محدد من الدهون،
+      والصيام 36 ساعة لا يعني أن الجسم فقد كمية ثابتة. هذه ثلاث ظواهر منفصلة.
+    </p>
+    <div class="stack-s mt">
+      <div class="hour c-ember" style="border-radius:var(--r-s);border-bottom:1px solid var(--line)">
+        <div class="hour-h">1<small>أثناء</small></div>
+        <div class="hour-b">
+          <div class="t">استخدام الدهون للطاقة أثناء الصيام</div>
+          <div class="d">مساهمة الدهون في إنتاج الطاقة قد تزداد مع مرور الساعات دون طعام. <b>مقياسه:</b> ساعات. <b>لا يقول لك</b> كم كيلو نزل.</div>
+        </div>
+      </div>
+      <div class="hour c-cool" style="border-radius:var(--r-s);border-bottom:1px solid var(--line)">
+        <div class="hour-h">2<small>أسابيع</small></div>
+        <div class="hour-b">
+          <div class="t">فقدان دهون الجسم</div>
+          <div class="d">يعتمد على توازن الطاقة عبر الوقت، لا على ساعة واحدة. <b>مقياسه:</b> أسابيع وشهور، مع النشاط والتكيّف الأيضي وتركيب الجسم. <b>هذا ما تحسبه المعادلة أدناه.</b></div>
+        </div>
+      </div>
+      <div class="hour c-deep" style="border-radius:var(--r-s);border-bottom:0">
+        <div class="hour-h">3<small>أيام</small></div>
+        <div class="hour-b">
+          <div class="t">نزول الوزن على الميزان</div>
+          <div class="d">يشمل الدهون <b>والماء والجليكوجين ومحتوى الجهاز الهضمي</b> وقد يشمل الكتلة الخالية من الدهون. <b>مقياسه:</b> أيام، ويتذبذب. أقل الثلاثة دلالة، وأكثرها إغراءً بالمتابعة اليومية.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. المعادلة خطوة بخطوة -->
+  <div class="card mt">
+    <h3>المعادلة خطوة بخطوة</h3>
+    <p class="hint" style="margin-top:0">خطوتان فقط: اضرب، ثم اقسم.</p>
+    <div class="eq">العجز الكلي = العجز اليومي × عدد الأيام</div>
+    <div class="eq" style="margin-top:8px">الدهون المكافئة (كجم) = العجز الكلي ÷ 7700</div>
+    <p class="hint">
+      العدد <b>7700</b> تقدير تقريبي للسعرات المكافئة لكيلوجرام واحد من الدهون.
+      ليس قانونًا يتنبأ بدقة بما سيخسره الجسم، وتقديرات أخرى تضعه بين 7000 و 9400 حسب تركيب ما يُفقد.
+    </p>
+    <div class="mt" id="workedBox"></div>
+  </div>
+
+  <!-- 3. الحاسبة باتجاهين -->
+  <div class="card mt">
+    <div class="card-h">
+      <h3>الحاسبة</h3>
+      <div class="chips" id="defModeChips" role="group" aria-label="اتجاه الحساب">
+        <button class="chip" data-m="toKg" aria-pressed="true">من العجز ← كجم</button>
+        <button class="chip" data-m="toKcal" aria-pressed="false">من هدف كجم ← العجز</button>
+      </div>
+    </div>
+
+    <div id="defToKg">
+      <div class="grid3">
+        <div class="field"><label for="dKcal">العجز اليومي (سعرة)</label><input type="number" id="dKcal" value="500" step="50" min="0"></div>
+        <div class="field"><label for="dDays">عدد الأيام</label><input type="number" id="dDays" value="30" step="1" min="1"></div>
+        <div class="field"><label for="dAdh">نسبة الالتزام المتوقعة ٪</label><input type="number" id="dAdh" value="100" step="5" min="10" max="100"></div>
+      </div>
+    </div>
+
+    <div id="defToKcal" hidden>
+      <div class="grid3">
+        <div class="field"><label for="dGoalKg">هدف الدهون المكافئة (كجم)</label><input type="number" id="dGoalKg" value="5" step="0.5" min="0.5"></div>
+        <div class="field"><label for="dGoalDays">خلال كم يومًا</label><input type="number" id="dGoalDays" value="30" step="1" min="1"></div>
+      </div>
+    </div>
+
+    <div class="grid3 mt">
+      <div class="field"><label for="dFactor">سعرات كل كجم دهون</label><input type="number" id="dFactor" value="7700" step="100" min="1000"></div>
+      <div class="field"><label for="dWeight">وزنك الحالي (كجم) — اختياري</label><input type="number" id="dWeight" value="" step="0.5" min="0" placeholder="مثلاً 95"></div>
+    </div>
+
+    <div class="result" id="dOut"></div>
+  </div>
+
+  <!-- 4. مقارنة سيناريوهات -->
+  <div class="card mt">
+    <h3>مقارنة سيناريوهات</h3>
+    <p class="hint" style="margin-top:0">غيّر الأرقام وشوف الفرق بينها في نفس اللحظة. المدة الافتراضية 90 يومًا لأن الفرق بين العجزَين لا يظهر في أسبوع.</p>
+    <div class="grid3 mt">
+      <div class="field"><label for="sc1k">سيناريو أ — عجز يومي</label><input type="number" id="sc1k" value="300" step="50" min="0"></div>
+      <div class="field"><label for="sc2k">سيناريو ب — عجز يومي</label><input type="number" id="sc2k" value="500" step="50" min="0"></div>
+      <div class="field"><label for="sc3k">سيناريو ج — عجز يومي</label><input type="number" id="sc3k" value="750" step="50" min="0"></div>
+      <div class="field"><label for="scDays">عدد الأيام (للثلاثة)</label><input type="number" id="scDays" value="90" step="1" min="1"></div>
+    </div>
+    <div class="tablewrap mt">
+      <table id="scTable">
+        <thead><tr><th>السيناريو</th><th>العجز اليومي</th><th>الأيام</th><th>العجز الكلي</th><th>مكافئ الدهون</th><th>٪ من وزنك</th><th>أسبوعيًا</th></tr></thead>
+        <tbody id="scBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="scNote"></p>
+  </div>
+
+  <div class="note warn mt">
+    <b>حدود هذه المعادلة.</b> الرقم الناتج سقف نظري وليس توقعًا لوزنك بعد المدة:
+    الإنفاق الطاقي ينخفض مع نزول الوزن، والماء والكتلة العضلية تتغيّر، والالتزام الفعلي يختلف عن المخطط.
+    والعجز الشديد — فوق نحو 1000 سعرة يوميًا — قد يكون غير مناسب أو غير آمن، ويصعب الالتزام به،
+    ويزيد نسبة ما يُفقد من الكتلة العضلية.
+  </div>
+
+  <div class="note info mt">
+    <b>لا تخلط بين الحاسبتين.</b> هذه المعادلة تحسب من <b>توازن الطاقة</b>، ومعادلات الكتاب في القسم السابق
+    تحسب من <b>ساعات الصيام</b>. مدخلاتهما مختلفة وافتراضاتهما مختلفة، والرقمان لا يُجمعان ولا يُقارنان مباشرة.
+  </div>
+</section>
+
+<!-- ============ النوافذ ============ -->
+<section id="window">
+  <h2>نوافذ الصيام والأكل</h2>
+  <p class="lede">احسب بداية ونهاية نافذة الأكل، وتعامل مع النوافذ التي تعبر منتصف الليل.</p>
+
+  <div class="card mt">
+    <div class="chips" id="patternChips" role="group" aria-label="أنماط جاهزة"></div>
+    <div class="grid3 mt">
+      <div class="field"><label for="wFast">ساعات الصيام</label><input type="number" id="wFast" value="22" min="0" max="24" step="1"></div>
+      <div class="field"><label for="wEat">ساعات نافذة الأكل</label><input type="number" id="wEat" value="2" min="0" max="24" step="1"></div>
+      <div class="field"><label for="wStart">بداية نافذة الأكل</label><input type="time" id="wStart" value="18:00"></div>
+      <div class="field"><label for="wMeals">عدد الوجبات</label><input type="number" id="wMeals" value="2" min="1" max="8" step="1"></div>
+    </div>
+    <div class="result" id="wOut"></div>
+  </div>
+
+  <div class="card mt">
+    <h3>سجل الوجبة الأخيرة والنوم</h3>
+    <p class="hint" style="margin-top:0">الكتاب يربط توقيت آخر وجبة بالجوع وجودة النوم. سجّلهما هنا لمتابعة العلاقة.</p>
+    <div class="grid3 mt">
+      <div class="field"><label for="sLast">وقت آخر وجبة</label><input type="time" id="sLast" value="20:00"></div>
+      <div class="field"><label for="sSleep">وقت النوم</label><input type="time" id="sSleep" value="23:30"></div>
+    </div>
+    <div class="result" id="sOut"></div>
+  </div>
+</section>
+
+<!-- ============ البروتين ============ -->
+<section id="protein">
+  <h2>حاسبة البروتين</h2>
+  <p class="lede">المؤلف يذكر 1.5 غرام بروتين لكل كيلوجرام من وزن الجسم داخل نافذة الأكل للمحافظة على الكتلة العضلية.</p>
+
+  <div class="card mt">
+    <div class="eq">البروتين اليومي (غ) = الوزن (كجم) × المعدل (غ/كجم)</div>
+    <div class="grid3 mt">
+      <div class="field"><label for="pW">الوزن (كجم)</label><input type="number" id="pW" value="100" step="0.5" min="20"></div>
+      <div class="field"><label for="pR">المعدل (غ/كجم)</label><input type="number" id="pR" value="1.5" step="0.1" min="0.5" max="3"></div>
+      <div class="field"><label for="pM">عدد الوجبات</label><input type="number" id="pM" value="2" step="1" min="1" max="8"></div>
+    </div>
+    <div class="result" id="pOut"></div>
+    <div class="note warn mt">
+      معدل 1.5 غ/كجم منقول عن الكتاب وليس وصفة مناسبة للجميع. الاحتياج يختلف بالعمر والنشاط والحالة الصحية،
+      وبعض أمراض الكلى تتطلب معدلًا أقل تحت إشراف مختص.
+    </div>
+  </div>
+</section>
+
+<!-- ============ السجل ============ -->
+<section id="log">
+  <h2>سجل الصيام والوزن</h2>
+  <p class="lede">كل جلسة تُحفظ بتاريخ ووقت بدايتها ونهايتها. صدّر نسخة احتياطية بين فترة وأخرى حتى لا تفقدها.</p>
+
+  <!-- الستريك -->
+  <div class="card mt">
+    <div class="card-h">
+      <h3>الستريك</h3>
+      <span class="hint" style="margin:0">أي يوم يلمسه صيامك يُحتسب — فصيام 36 ساعة يغطي يومين</span>
+    </div>
+    <dl class="statrow" id="streakStats" style="margin-top:0"></dl>
+    <div class="mt">
+      <div class="streakgrid" id="streakGrid"></div>
+      <div class="streaklegend">
+        <span><i class="sq on2"></i> يوم من صيام يتجاوز 36 ساعة</span>
+        <span><i class="sq on1"></i> يوم مغطّى</span>
+        <span><i class="sq"></i> بدون صيام</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="grid3">
+      <div class="field"><label for="lStart">بداية الصيام (تاريخ ووقت)</label><input type="datetime-local" id="lStart"></div>
+      <div class="field"><label for="lActual">المدة الفعلية (ساعة)</label><input type="number" id="lActual" step="0.25" min="0" placeholder="36"></div>
+      <div class="field"><label for="lTarget">المدة المستهدفة</label><input type="number" id="lTarget" step="1" min="0" placeholder="36"></div>
+      <div class="field"><label for="lWeight">الوزن (كجم)</label><input type="number" id="lWeight" step="0.1" min="0" placeholder="اختياري"></div>
+      <div class="field"><label for="lHunger">الجوع 1–5</label><input type="number" id="lHunger" min="1" max="5" step="1" placeholder="3"></div>
+      <div class="field"><label for="lEnergy">الطاقة 1–5</label><input type="number" id="lEnergy" min="1" max="5" step="1" placeholder="3"></div>
+      <div class="field"><label for="lSleep">النوم (ساعة)</label><input type="number" id="lSleep" step="0.5" min="0" placeholder="7"></div>
+      <div class="field"><label for="lSport">الرياضة</label>
+        <select id="lSport"><option value="">—</option><option>مقاومة</option><option>مشي</option><option>سباحة</option><option>كارديو</option><option>راحة</option></select>
+      </div>
+      <div class="field" style="grid-column:1/-1"><label for="lNote">ملاحظات / أعراض جانبية</label><input type="text" id="lNote" placeholder="صداع خفيف، نوم متقطع، ..."></div>
+    </div>
+    <div class="btnrow mt">
+      <button class="btn" id="btnAddLog">أضف للسجل</button>
+      <button class="btn ghost sm" id="btnExportCsv">تصدير CSV</button>
+      <button class="btn ghost sm" id="btnExportJson">نسخة احتياطية JSON</button>
+      <button class="btn ghost sm" id="btnImport">استيراد نسخة</button>
+    </div>
+  </div>
+
+  <div id="ioPanel" hidden>
+    <div class="card mt">
+      <div class="card-h"><h3 id="ioTitle">تصدير</h3><button class="btn ghost sm" id="ioClose">إغلاق</button></div>
+      <label for="ioText" id="ioLabel">انسخ النص التالي واحفظه عندك</label>
+      <textarea id="ioText" rows="7" spellcheck="false" style="direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.78rem"></textarea>
+      <div class="btnrow mt">
+        <button class="btn sm" id="ioCopy">نسخ</button>
+        <button class="btn ghost sm" id="ioDownload">تنزيل كملف</button>
+        <button class="btn sm" id="ioDoImport" hidden>استورد الآن</button>
+        <span class="hint" id="ioMsg" style="margin:0"></span>
+      </div>
+      <p class="hint" id="ioHint">التنزيل يطلب تأكيدك قبل الحفظ. إذا ما ظهر، استخدم «نسخ» والصق النص في ملاحظة.</p>
+    </div>
+  </div>
+
+  <div class="tablewrap mt">
+    <table>
+      <thead><tr>
+        <th>البداية</th><th>النهاية</th><th>فعلي</th><th>هدف</th><th>الحالة</th><th>الأيام</th><th>الوزن</th>
+        <th>دهون — نموذج الكتاب</th><th>جوع</th><th>طاقة</th><th>نوم</th><th>رياضة</th><th>ملاحظات</th><th></th>
+      </tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="logEmpty">لا توجد جلسات بعد. أضف أول جلسة من النموذج أعلاه.</div>
+  <div class="statrow mt" id="logStats"></div>
+</section>
+
+<!-- ============ النصائح ============ -->
+<section id="tips">
+  <h2>نصائح دائمة</h2>
+  <p class="lede">من الكتاب ومن حساب د. رضا بخش. تتبدّل مع كل فتح، وتقدر تستعرضها كلها.</p>
+
+  <div class="stack-s mt" id="tipBox"></div>
+  <div class="btnrow mt">
+    <button class="btn ghost sm" id="tipNext">نصائح أخرى</button>
+    <button class="btn ghost sm" id="tipAll">اعرض كل النصائح</button>
+  </div>
+  <div class="stack-s mt" id="tipAllBox" hidden></div>
+</section>
+
+<!-- ============ المسموح والممنوع ============ -->
+<section id="rules">
+  <h2>أثناء ساعات الصيام</h2>
+  <p class="lede">هذا القسم من أوضح ما في الكتاب، ومنقول من الصفحات 66 إلى 70.</p>
+
+  <div class="lists2 mt">
+    <div class="listbox">
+      <h4><span class="yes">✓</span> مسموح</h4>
+      <ul>
+        <li>الماء</li>
+        <li>الشاي والقهوة بدون أي سكر أو حليب</li>
+        <li>مسكنات خفيفة للألم (بشرط ألا تتعارض مع النظام)</li>
+        <li>مكمّل الكرياتين بمفرده مع الماء</li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4><span class="no">✕</span> ممنوع</h4>
+      <ul>
+        <li>كل أنواع الطعام: الفواكه، الخضروات، السلطات، المكسرات، الألبان</li>
+        <li>العلك المحلّى</li>
+        <li>بودرة البروتين وأي منتج فيه سكريات أو ألياف نباتية</li>
+        <li>المكملات التي تحتوي أحماضًا أمينية أو مستخلصات نباتية</li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4><span class="no">✕</span> أدوية تتعارض مع الصيام</h4>
+      <ul>
+        <li>الإنسولين بأنواعه — يُنصح دائمًا بتجنّب أخذه وقت الصيام المنفّذ إلا تحت إشراف طبي مباشر</li>
+        <li>مجموعة السلفونيل يوريا: Glibenclamide، Gliclazide، Glimepiride</li>
+        <li>أدوية السعال السكرية</li>
+        <li>مسكنات NSAID مثل البروفين والفولتارين والنابروكسين — يُفضّل بعد الطعام</li>
+        <li>المكملات الغذائية مثل بودرة البروتين ومشتقات الأحماض الأمينية</li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4><span class="yes">✓</span> أدوية مسموحة أثناء الصيام</h4>
+      <ul>
+        <li>المسكنات مثل البنادول</li>
+        <li>الفيتامينات ومكملات الحديد</li>
+        <li>المضادات الحيوية</li>
+        <li>أدوية الضغط</li>
+        <li>أدوية السكري غير الخافضة للسكر بشكل مباشر</li>
+        <li>الأدوية المضادة للالتهاب والعلاجات الكيماوية</li>
+        <li>أي دواء لا يحتوي مواد غذائية أو ألياف نباتية</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note warn mt">
+    <b>هذا ليس إذنًا بتعديل أدويتك.</b> الكتاب نفسه يشترط الإشراف الطبي مع أدوية السكر والإنسولين.
+    لا توقف دواءً ولا تغيّر جرعة بناءً على هذه الصفحة.
+  </div>
+
+  <details class="mt">
+    <summary>المحليات الصناعية — ماذا يقول الكتاب؟ <span class="src src-ok">ص 66</span></summary>
+    <div class="dbody">
+      <ul>
+        <li>استخدامها محل خلاف.</li>
+        <li>محتواها من السعرات شبه معدوم، وتأثيرها على الإنسولين غالبًا ضعيف.</li>
+        <li>أكثر المحليات توافقًا مع الصيام هو <b>الستيفيا</b>.</li>
+        <li>بعض الدراسات تشير إلى أن «الأسبارتام» قد يرفع الإنسولين لدى نسبة ضئيلة من الناس، وهي حالات نادرة لا يمكن تعميمها.</li>
+        <li>يُنصح بتجنّب جميع المحليات الصناعية والمشروبات الغازية الدايت <b>في حال ثبات الوزن</b>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>التدخين والصيام <span class="src src-ok">ص 66</span></summary>
+    <div class="dbody">
+      <p>يذكر الكتاب أن التدخين — رغم أضراره الصحية الكبيرة — لا يتعارض تقنيًا مع الصيام المتقطع لأنه لا يدخل عبر الجهاز الهضمي ولا يؤثر في إفراز الإنسولين. هذا توصيف لعلاقته بالصيام فقط، وليس تخفيفًا من ضرره.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ المكملات ============ -->
+<section id="supps">
+  <span class="eyebrow">من حساب د. رضا بخش على X</span>
+  <h2>مكملات تساعد الصيام</h2>
+  <p class="lede">
+    الكتاب يمنع المكملات <b>داخل</b> ساعات الصيام. هذا القسم مختلف: مكملات يذكرها الدكتور في حسابه
+    لأنها تساعد الصيام على إنزال الوزن، وتُؤخذ عادة داخل نافذة الأكل.
+  </p>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>أوميغا 3</h3>
+      <span class="src src-ok">تغريدة بتاريخ 2025</span>
+    </div>
+    <dl class="statrow" style="margin-top:0">
+      <div class="stat"><dt>الجرعة</dt><dd class="flame">2000–3000 ملغ</dd></div>
+    </dl>
+    <div class="dbody" style="padding:0;margin-top:12px">
+      <p><b>الفوائد كما يذكرها:</b></p>
+      <ul>
+        <li>رفع معدل الأيض</li>
+        <li>زيادة حساسية الإنسولين</li>
+        <li>تقليل الشهية</li>
+        <li>تحفيز أكسدة الدهون</li>
+        <li>تقليل معدل الالتهاب</li>
+      </ul>
+      <p style="margin-top:10px">ويصفه بأنه <b>مكمّل</b> بالمعنى الحرفي: يساعد الصيام في نزول الوزن، ويمكن الاستغناء عنه. الفائدة الحقيقية من الصيام نفسه.</p>
+    </div>
+    <p class="hint"><a href="https://x.com/bakhsh_reda/status/1938709289939435922" target="_blank" rel="noopener">التغريدة الأصلية ↗</a></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>البربرين — Berberine</h3>
+      <span class="src src-ok">تغريدة بتاريخ 2025</span>
+    </div>
+    <div class="dbody" style="padding:0">
+      <ul>
+        <li>مركّب نباتي مستخلص من نباتات جذرية أو توتية مثل الكركم وعنب أوريقون.</li>
+        <li>أثبت فوائد علاجية في دراسات كثيرة خلال العشرين سنة الأخيرة.</li>
+        <li>بعض الباحثين اعتبروه «أوزمبيك طبيعي» لأثره على سكر الدم والوزن.</li>
+      </ul>
+    </div>
+    <div class="note warn mt">
+      البربرين يخفض سكر الدم فعليًا — وهذا سبب تشبيهه بالأوزمبيك. إذا كنت تأخذ أي دواء سكر أو ضغط، راجع طبيبك قبله.
+      ولم أتمكن من قراءة نصّ التغريدة كاملًا، فافتحها لتشوف جوابه عن أخذه داخل ساعات الصيام تحديدًا.
+    </div>
+    <p class="hint"><a href="https://x.com/bakhsh_reda/status/1879103720731849067" target="_blank" rel="noopener">التغريدة الأصلية ↗</a></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>الأملاح والفيتامينات</h3>
+      <span class="src src-ok">تجربة صيام 42 يومًا</span>
+    </div>
+    <div class="dbody" style="padding:0">
+      <p>في <b>الصيام المطوّل</b>، تعويض الأملاح والفيتامينات مهم جدًا <b>من اليوم الثالث</b>.</p>
+      <p>ويذكر في التغريدة نفسها أن الإنسان في الصيام المطوّل يعيش تقريبًا على <b>0.333 كجم من دهونه يوميًا</b> يستهلكها الجسم للطاقة.</p>
+    </div>
+    <p class="hint"><a href="https://x.com/bakhsh_reda/status/1882884914560815169" target="_blank" rel="noopener">التغريدة الأصلية ↗</a></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>المسموح خلال ساعات الصيام</h3>
+      <span class="src src-ok">تغريدة المسموح والممنوع</span>
+    </div>
+    <div class="dbody" style="padding:0">
+      <p>يوسّع ما في الكتاب قليلًا:</p>
+      <ul>
+        <li>الماء، والشاي، والقهوة — بدون أي إضافة سكر أو حليب أو عسل.</li>
+        <li>الشاي الأخضر، وشاي الأعشاب مثل اليانسون أو البابونج.</li>
+        <li>منكهات مثل بودرة القرفة أو الزنجبيل أو النعناع.</li>
+      </ul>
+    </div>
+    <p class="hint"><a href="https://x.com/bakhsh_reda/status/1757081897618858027" target="_blank" rel="noopener">التغريدة الأصلية ↗</a></p>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>جدول الصيام الذي يقترحه</h3>
+      <span class="src src-ok">تغريدة مترجمة</span>
+    </div>
+    <div class="tablewrap mt">
+      <table>
+        <thead><tr><th>المدة</th><th>التكرار</th><th>الهدف</th></tr></thead>
+        <tbody>
+          <tr><td>صيام ماء 3 أيام</td><td>مرتين في السنة</td><td>التخلص من الخلايا الهرمة (Senescent cells)</td></tr>
+          <tr><td>48 ساعة</td><td>كل ثلاثة أشهر</td><td>دعم الصحة النفسية والمزاج</td></tr>
+          <tr><td>36 ساعة</td><td>مرة كل شهر</td><td>إذا توقف نزول الوزن</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint"><a href="https://x.com/bakhsh_reda/status/2078713403074560287" target="_blank" rel="noopener">التغريدة الأصلية ↗</a></p>
+  </div>
+
+  <div class="note info mt">
+    <b>وقاعدة الساعات عنده صريحة:</b> «12 ساعة أو 14 أو حتى 15 لا تُعتبر صيامًا. فوائد الصيام المتقطع في علاج السمنة
+    والأمراض المزمنة تبدأ بالوصول إلى 16 ساعة أو أكثر». وإذا أردت إنزال وزنك، تمدّد الساعات إلى 18 أو 20 أو 22 يوميًا.
+  </div>
+</section>
+
+<!-- ============ الهرمونات ============ -->
+<section id="hormones">
+  <h2>الهرمونات</h2>
+  <p class="lede">الإنسولين هو محور الكتاب كله، والبقية تدور حوله.</p>
+  <div class="stack-s mt" id="hormoneBox"></div>
+</section>
+
+<!-- ============ الالتهام الذاتي ============ -->
+<section id="autophagy">
+  <h2>الالتهام الذاتي (Autophagy)</h2>
+  <p class="lede">آلية خلوية تفكّك المكونات التالفة وتعيد تدويرها، مرتبطة بالليسوسومات.</p>
+
+  <div class="card mt">
+    <h3>ما يقوله الكتاب</h3>
+    <div class="dbody" style="padding:0;margin-top:9px">
+      <ul>
+        <li>الالتهام الذاتي يفكّك المكونات التالفة أو غير الضرورية داخل الخلية ويعيد استخدامها.</li>
+        <li>العملية مرتبطة بالليسوسومات — كريستيان دو دوف في سياق اكتشافها، ويوشينوري أوسومي في أبحاث الالتهام الذاتي.</li>
+        <li>الكتاب يربط اضطراب هذه الآلية ببعض الأمراض، منها التنكس العصبي والسكري.</li>
+        <li>الكتاب يربط الصيام بتعزيز هذه العملية.</li>
+        <li>البروتين قد ينشّط مسار mTOR ويؤثر في الالتهام الذاتي.</li>
+        <li>النشاط البدني الخفيف له دور مذكور.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="card-h">
+      <h3>التسلسل الزمني للالتهام الذاتي</h3>
+    </div>
+    <div id="autoBars"></div>
+    <p class="hint">تصوّر توضيحي لتسلسل المؤلف.</p>
+  </div>
+
+  <div class="note warn mt">
+    <b>ما لا يمكن قوله:</b> لا توجد ساعة محددة مثبتة في البشر لبداية الالتهام الذاتي أو بلوغه الذروة؛ قياسه في أنسجة الإنسان معقّد.
+    ولا يوجد ما يسمح بتقديم صيام 48 أو 72 ساعة كعلاج للسرطان أو الزهايمر أو باركنسون، ولا كتوصية عامة لكل شخص.
+  </div>
+</section>
+
+<!-- ============ الفوائد والأمراض ============ -->
+<section id="health">
+  <h2>الفوائد الصحية والأمراض</h2>
+  <p class="lede">كل موضوع فيه: ما ذكره المؤلف، والآلية، وقوة الأدلة، والتنبيه الطبي.</p>
+  <div class="stack-s mt" id="healthBox"></div>
+</section>
+
+<!-- ============ المحافظة على الوزن ============ -->
+<section id="maintain">
+  <h2>المحافظة على الوزن بعد النزول</h2>
+  <div class="card mt">
+    <div class="dbody" style="padding:0">
+      <ul>
+        <li>قِس الوزن أسبوعيًا، واعتمد على المتوسط لا على قراءة واحدة. (الكتاب يفرد قسمًا لـ«أفضل وقت لقياس الوزن» ص 121)</li>
+        <li>ثبّت توقيت الوجبات وساعات الصيام بدل تغييرها كل أسبوع.</li>
+        <li>النشاط البدني هو ما يحمي الكتلة العضلية — الصيام وحده ينزّل الوزن لكنه لا يحميها.</li>
+        <li>راقب النوم: توقيت آخر وجبة يؤثر فيه.</li>
+        <li>فرّق بين الجوع الحقيقي والأكل العاطفي — الكتاب يذكر أن ممارسة الصيام نفسها تساعد على هذا التمييز (ص 71).</li>
+        <li>اختر عادات تقدر تستمر عليها سنة، لا شهرًا.</li>
+      </ul>
+      <p style="margin-top:12px">المؤلف يوصي بفك الصيام أو إدخال فترة أكل اعتيادية مرة كل أسبوع، والمحافظة على صيام من المستوى الثاني مرة في الشهر لمدة 42 ساعة.</p>
+      <p><b>تنبيه:</b> اللبتين والجريلين وحساسية الإنسولين ليست وحدها المسؤولة عن المحافظة على الوزن. البيئة والعادات والنوم والنشاط عوامل بنفس الأهمية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ القاموس ============ -->
+<section id="glossary">
+  <h2>قاموس المصطلحات</h2>
+  <div class="card mt flat">
+    <dl class="kv" id="glossBox"></dl>
+  </div>
+</section>
+
+<!-- ============ الضوابط ============ -->
+<section id="safety">
+  <h2>الضوابط العلمية</h2>
+  <div class="card mt">
+    <div class="dbody" style="padding:0">
+      <ul>
+        <li>كل ما في هذه الصفحة تعليمي، وليس تشخيصًا ولا وصفة علاجية.</li>
+        <li>الوسم بجانب كل معلومة يدلّك على مصدرها: رقم الصفحة في الكتاب، أو حساب د. رضا بخش على X.</li>
+        <li>الحاسبات كلها تقريبية وتعرض افتراضاتها. لا تعاملها كقياس.</li>
+        <li>نزول الوزن ≠ فقدان الدهون. الأول يشمل الماء والجليكوجين ومحتوى الجهاز الهضمي وربما جزءًا من العضل.</li>
+        <li>مدد الصيام الطويلة خيارات حسابية في هذه الصفحة، وليست توصية بتنفيذها.</li>
+        <li>مع السكري أو أدوية خفض السكر أو الإنسولين: خطر هبوط السكر حقيقي، ويحتاج إشراف طبيب وتعديل أدوية عند الحاجة.</li>
+        <li>الحمل والتخطيط له، واضطرابات الأكل، وأمراض الكلى والكبد، والأعمار الصغيرة: الصيام المطوّل قد لا يناسبها.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note info mt">
+    <b>عن النقل من الكتاب:</b> كل ما في هذه الصفحة صياغة مختصرة بكلمات مختلفة، وليست نقلًا حرفيًا لفقرات الكتاب.
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>مرجع شخصي من كتاب «الصيام المتقطع» ومن حساب د. رضا بخش على X.</p>
+  <p id="footStore" style="margin-top:6px"></p>
+</footer>
+</main>
+
+<script>
+"use strict";
+
+/* ============================================================
+   التخزين
+   ============================================================ */
+var KEY = "ifref_v1";
+var storeOK = true;
+function load(){
+  try{ var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : {}; }
+  catch(e){ storeOK = false; return {}; }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }
+  catch(e){ storeOK = false; flagStore(); }
+}
+var DB = load();
+if(!DB.log) DB.log = [];
+if(!DB.peaks) DB.peaks = [];
+/* v12: المستويات ثابتة على أرقام الكتاب (ص 135) */
+DB.tiers = [{from:0,to:16,rate:0},{from:16,to:24,rate:7},{from:24,to:48,rate:10},{from:48,to:72,rate:12}];
+if(typeof DB.goal !== "number") DB.goal = 22;
+
+function flagStore(){
+  var w = document.getElementById("storeWarn");
+  var f = document.getElementById("footStore");
+  if(storeOK){
+    if(f) f.textContent = "بياناتك محفوظة في هذا المتصفح فقط. صدّر نسخة احتياطية بين فترة وأخرى.";
+    return;
+  }
+  if(w){ w.hidden=false; w.textContent="تعذّر الحفظ في هذا المتصفح (وضع خاص أو تخزين محجوب). المؤقت والسجل سيعملان لكن لن يبقيا بعد إغلاق الصفحة."; }
+  if(f) f.textContent = "تنبيه: الحفظ المحلي غير متاح في هذه الجلسة.";
+}
+
+/* ============================================================
+   أدوات
+   ============================================================ */
+var AR = function(n){ return Number(n).toLocaleString("en-US",{maximumFractionDigits:2}); };
+var AR0 = function(n){ return Math.round(Number(n)).toLocaleString("en-US"); };
+/* للكيلوجرامات: ثلاث خانات حتى لا يضيع 0.176 في التقريب */
+var AR3 = function(n){ return Number(n).toLocaleString("en-US",{maximumFractionDigits:3}); };
+function num(id, dflt){
+  var el = document.getElementById(id);
+  if(!el) return dflt;
+  var v = parseFloat(el.value);
+  return isFinite(v) ? v : dflt;
+}
+function pad(n){ return String(n).padStart(2,"0"); }
+function fmtClock(ms){
+  if(ms < 0) ms = 0;
+  var s = Math.floor(ms/1000);
+  return pad(Math.floor(s/3600)) + ":" + pad(Math.floor(s%3600/60)) + ":" + pad(s%60);
+}
+function fmtDateTime(d){
+  try{
+    return d.toLocaleString("ar-SA-u-ca-gregory-nu-latn",{weekday:"short",hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"});
+  }catch(e){ return d.toLocaleString(); }
+}
+function toLocalInput(d){
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function hhmm(mins){
+  mins = ((mins % 1440) + 1440) % 1440;
+  return pad(Math.floor(mins/60)) + ":" + pad(mins%60);
+}
+function parseHM(v){
+  var p = String(v||"").split(":");
+  var h = parseInt(p[0],10), m = parseInt(p[1],10);
+  if(!isFinite(h) || !isFinite(m)) return null;
+  return h*60+m;
+}
+
+/* نموذج الدهون التراكمي */
+function fatAt(h){
+  var g = 0;
+  for(var i=0;i<DB.tiers.length;i++){
+    var t = DB.tiers[i];
+    var ov = Math.min(h, t.to) - t.from;
+    if(ov > 0) g += ov * t.rate;
+  }
+  return g;
+}
+function phaseOf(h){
+  if(h < 16)  return {k:"cool", name:"مرحلة التمهيد", note:"الإنسولين ينخفض تدريجيًا، والجسم ما زال يعتمد على الجليكوجين."};
+  if(h < 24)  return {k:"ember",name:"نقطة التحول", note:"الكتاب يصف هذه المرحلة بأنها تحوّل مهم جدًا: الرسالة للكبد صارت واضحة، واستهلاك الدهون المخزنة يزداد."};
+  if(h < 48)  return {k:"deep", name:"صيام مطوّل", note:"مدة تتجاوز اليوم الكامل. احتياطات الجفاف والأملاح والدوخة تصبح أهم."};
+  return {k:"deep", name:"صيام مطوّل جدًا", note:"مدة طويلة جدًا. لا تُعرض هنا كتوصية، والمخاطر ترتفع بوضوح."};
+}
+
+/* ============================================================
+   البيانات — الساعات
+   ============================================================ */
+var PRE = [
+  {r:"0–4",  t:"الهضم والامتصاص", d:"بعد تناول أي وجبة يرتفع الإنسولين ويستمر مرتفعًا عادة من 4 إلى 6 ساعات ليتم امتصاص الطعام والاستفادة منه.", s:"ص 49", ok:true},
+  {r:"4–8",  t:"الإنسولين ما زال مرتفعًا", d:"أي وجبة أخرى خلال هذه الفترة — حتى لو صغيرة — ترفع الإنسولين من جديد وتمنع الجسم من سحب الدهون المخزنة، لأن دوره الأساسي هو البناء والتخزين.", s:"ص 49", ok:true},
+  {r:"8–10", t:"بداية الانخفاض", d:"بعد مضي 8 إلى 10 ساعات من آخر طعام، يبدأ مستوى الإنسولين بالانخفاض، ويشعر معظم الناس بالجوع.", s:"ص 49", ok:true},
+  {r:"10–12",t:"ذروة الجوع عند الكثيرين", d:"الإحساس بالجوع يتزايد بعد الساعة الثامنة، وقد يزيد في الساعة الثانية عشرة على هيئة ألم خفيف في أعلى البطن. هذا الشعور لا يستمر بالتزايد إلى ما لا نهاية.", s:"ص 28", ok:true},
+  {r:"12–16",t:"الكبد يبدأ العمل", d:"الإنسولين ينخفض بشكل أكبر، وترتفع الإشارات للكبد لتكسير الجليكوجين، وقد يبدأ الجسم باستهلاك كميات ضئيلة من الدهون المخزونة.", s:"ص 50", ok:true}
+];
+
+/* ملاحظات خاصة لساعات بعينها */
+var HOUR_NOTES = {
+  16:{t:"الرسالة للكبد تصبح واضحة", d:"بعد تجاوز 16 ساعة تكون الرسالة للكبد أوضح: حان وقت استخدام الدهون المخزنة. وهنا يبدأ عادة استحداث الجلوكوز (Gluconeogenesis) بعد أن يكون مخزون الجليكوجين قد نضب تمامًا.", s:"ص 50 + ص 56", ok:true, key:true},
+  17:{t:"بداية مرحلة التحول", d:"المرحلة من 16 إلى 24 ساعة يصفها الكتاب بأنها تحوّل مهم جدًا خلال الصيام، لأنها تستهلك الكثير من الدهون المخزنة.", s:"ص 56", ok:true},
+  18:{t:"الجوع يبدأ بالتلاشي", d:"يصل الشخص عادة إلى نقطة — قد تكون بين الساعة 18 و24 — تختفي فيها كل أعراض الجوع، ويشعر بقدرة عجيبة على الاستمرار دون طعام، نتيجة اعتياد الجسم على حرق الدهون المخزونة.", s:"ص 28–29", ok:true, key:true},
+  20:{t:"استنزاف أوسع للمخزون", d:"استمرار نفس المرحلة: الكتاب يعتبرها فعّالة في خفض الوزن وتسريع عملية حرق الدهون.", s:"ص 56", ok:true},
+  22:{t:"فائدة مضاعفة — 22:2", d:"الكتاب يذكر صراحة أن تعريض الجسم لفترات صيام متواصلة تمتد إلى 22 ساعة مع تجنّب السكريات يعطي فائدة مضاعفة: حرق الدهون والسعرات الحرارية في آنٍ واحد. وهو أساس نمط 22:2.", s:"ص 56", ok:true, key:true},
+  24:{t:"اكتمال مرحلة التحول", d:"الكتاب يقول إن هذه المرحلة تستمر إلى 24 ساعة أو أكثر. ومن هنا تبدأ مدد الصيام المطوّل التي تحتاج احتياطات إضافية.", s:"ص 56", ok:true, key:true},
+  26:{t:"الالتهام الذاتي يتوسّع", d:"نشاط الالتهام الذاتي يزداد ويتسع في المدى من 24 إلى 48 ساعة.", s:"د. رضا بخش", ok:false},
+  36:{t:"مستوى صيام كامل", d:"مدة ترد في برامج الكتاب (36 ساعة مرتين أسبوعيًا، ومرة شهريًا إذا توقف نزول الوزن). المعادلة الأولى محسوبة على هذه المدة وتعطي 176 غرامًا.", s:"ص 128", ok:false, key:true},
+  42:{t:"صيام المستوى الثاني", d:"المؤلف يوصي بالمحافظة على صيام من هذا المستوى مرة في الشهر لمدة 42 ساعة.", s:"د. رضا بخش", ok:false, key:true},
+  48:{t:"عتبة اليومين", d:"من هنا يصف الكتاب نشاط الالتهام الذاتي بأنه عميق. وهنا أيضًا ترتفع بوضوح مخاطر الجفاف واضطراب الأملاح والدوخة والتداخلات الدوائية.", s:"د. رضا بخش", ok:false, key:true},
+  60:{t:"مثال المعادلة الثانية", d:"المعادلة الثانية في الكتاب محسوبة على هذه المدة وتعطي 426 غرامًا.", s:"ص 128", ok:false, key:true},
+  72:{t:"أقصى مدة مذكورة", d:"ثلاثة أيام كاملة. هذه مدة قصوى ترد في بروتوكولات الكتاب، ولا تُقدَّم هنا كتوصية طبية لأي شخص.", s:"د. رضا بخش", ok:false, key:true}
+};
+
+function hourEntry(h){
+  var ph = phaseOf(h);
+  var n = HOUR_NOTES[h];
+  if(n) return {h:h, ph:ph, t:n.t, d:n.d, s:n.s, ok:n.ok, key:!!n.key};
+  var t, d, s, ok;
+  if(h < 24){ t="استمرار نقطة التحول"; d="ضمن المدى 16–24: الجسم يستهلك جزءًا من الدهون المخزنة، وأعراض الجوع في طريقها للتلاشي."; s="ص 56"; ok=true; }
+  else if(h < 48){ t="صيام مطوّل"; d="ضمن المدى 24–48: نشاط أوسع للالتهام الذاتي، مع ارتفاع أهمية الماء والأملاح."; s="د. رضا بخش"; ok=false; }
+  else { t="صيام مطوّل جدًا"; d="ضمن المدى 48–72: نشاط عميق. تعويض الأملاح والفيتامينات مهم جدًا من اليوم الثالث."; s="د. رضا بخش"; ok=false; }
+  return {h:h, ph:ph, t:t, d:d, s:s, ok:ok, key:false};
+}
+
+/* ============================================================
+   أفكار الكتاب (صياغة مختصرة، ليست نقلًا حرفيًا)
+   ============================================================ */
+var IDEAS = [
+  {t:"كلمة السر في الصيام المتقطع هي هرمون الإنسولين — وكل برامج الصيام تهدف إلى بلوغ عدد ساعات تُخفض فيه مستواه.", s:"ص 43", ok:true},
+  {t:"الإنسولين هو المفتاح المنظّم لتخزين الدهون: حين يرتفع، يوقف الجسم عمليات تكسير الدهون كلها.", s:"ص 48", ok:true},
+  {t:"بعد تجاوز الساعة 16، تصبح الرسالة للكبد واضحة: حان وقت استخدام الدهون المخزنة.", s:"ص 50", ok:true},
+  {t:"أحد أهم أسباب عدم حرق الدهون هو الارتفاع المزمن للإنسولين، وسببه الأساسي تناول الطعام بشكل متكرر دون فواصل كافية.", s:"ص 50", ok:true},
+  {t:"الجوع شعور مؤقت يستخدمه الجسم لتنبيهك، وإذا تعايشت معه ألغاه الجسم واتجه إلى مخزون الدهون.", s:"ص 30", ok:true},
+  {t:"الشعور بالجوع لا يستمر بالتزايد إلى ما لا نهاية — يصل الشخص إلى نقطة تختفي فيها أعراض الجوع تمامًا.", s:"ص 28", ok:true},
+  {t:"مخزون الدهون في الجسم مستودع احتياطي للطاقة، يستخدمه الجسم لتغطية حاجته في فترات الجوع أو ندرة الطعام.", s:"ص 27", ok:true},
+  {t:"الصيام المتقطع لا يشترط نوعًا محددًا من الطعام ولا منتجات خاصة — وهذا ما يجعله من أسهل الأنظمة على متبعيه.", s:"ص 41", ok:true},
+  {t:"أنظمة الصيام المتقطع لا تفرض أغذية معيّنة ولا تقيّد الكميات؛ تعديل الهرمونات وزيادة حساسية الشبع كفيل بأن يوقفك عن الأكل طبيعيًا وبكميات أقل.", s:"ص 52", ok:true},
+  {t:"الصيام المتقطع نادرًا ما يسبب انخفاض سكر الدم في الجسم السليم؛ الاستثناء الوحيد من يأخذ أدوية خافضة للسكر أو الإنسولين.", s:"ص 54", ok:true},
+  {t:"الجسم يحافظ على سكر الدم ضمن الحدود الطبيعية أثناء الصيام عبر استحداث الجلوكوز من الدهون والأحماض الأمينية.", s:"ص 55", ok:true},
+  {t:"الصيام إلى 22 ساعة مع تجنّب السكريات يعطي فائدة مضاعفة: حرق الدهون والسعرات في آنٍ واحد.", s:"ص 56", ok:true},
+  {t:"قدرة الكبد على التحول من تخزين الدهون إلى حرقها قدرة طبيعية موجودة في الجسم، لكنها لا تُفعَّل أبدًا في بيئة الوفرة الغذائية.", s:"ص 56", ok:true},
+  {t:"ممارسة الصيام تساعد على التمييز بين الجوع الحقيقي والدوافع العاطفية للأكل — كثير من وجباتنا للتسلية أو التنفيس أو المجاملة.", s:"ص 71", ok:true},
+  {t:"الجسم مجهّز بآليات حيوية تمكّنه من البقاء أسابيع طويلة دون طعام، ما دام الماء موجودًا.", s:"ص 35", ok:true},
+  {t:"الإنسان كسيارة رياضية بقدرات خارقة لم يستخدمها صاحبها لسنوات — والإهمال يؤدي مع الوقت إلى تلف بعض الوظائف المتميزة.", s:"ص 35", ok:true},
+  {t:"الأمراض الناتجة عن الإفراط في الطعام زادت معدلاتها بوضوح خلال الخمسين سنة الماضية، ببساطة بسبب الاستمرار في الأكل على مدار اليوم.", s:"ص 12", ok:true},
+  {t:"أكثر الوجبات رفعًا للإنسولين هي الأطعمة المصنّعة بالسكر المضاف: الحلويات والمخبوزات والمشروبات السكرية.", s:"ص 48", ok:true},
+  {t:"حتى وجبة صغيرة في منتصف الصيام ترفع الإنسولين من جديد وتمنع الجسم من سحب الدهون المخزنة.", s:"ص 49", ok:true},
+  {t:"بدون تطبيق عملي، يتحوّل أي كلام عن الصيام إلى وثيقة أدبية لا فائدة منها.", s:"ص 32", ok:true}
+];
+
+/* ============================================================
+   النصائح
+   ============================================================ */
+var TIPS = [
+  {c:"الإنسولين", t:"الهدف الحقيقي ليس الجوع، بل عدد ساعات ينخفض فيها الإنسولين. أي قضمة في منتصف الصيام تلغي الساعات التي قبلها."},
+  {c:"السكر", t:"قلّل السكر المضاف أولًا قبل أن تفكر في تقليل الكربوهيدرات كلها. الأثر أسرع والالتزام أسهل."},
+  {c:"الكربوهيدرات", t:"تقليل الكربوهيدرات ليس شرطًا لنجاح الصيام المتقطع. اعتبره أداة تساعدك على الالتزام وتقليل السعرات، لا قاعدة إلزامية."},
+  {c:"نافذة الأكل", t:"لا تعوّض ساعات الصيام بوجبة ضخمة. الهدف من النافذة أن تأكل باعتدال، لا أن تضغط يومًا كاملًا في ساعتين."},
+  {c:"البروتين", t:"البروتين الكافي هو ما يحمي عضلك أثناء النزول. المؤلف يذكر 1.5 غ لكل كجم داخل نافذة الأكل."},
+  {c:"الرياضة", t:"الصيام ينزّل الوزن، لكن المقاومة هي ما يحدد كم منه دهون وكم منه عضل. المؤلف يذكر أربع مرات أسبوعيًا."},
+  {c:"الماء", t:"معظم ما نسميه جوعًا في الساعات الأولى عطش. الماء والشاي والقهوة بدون سكر مسموحة طوال الصيام."},
+  {c:"الجوع", t:"اعرف ساعة ذروة جوعك. الكتاب نفسه يطلب منك تسجيلها — لأنها غالبًا تمر خلال ساعة ثم تهدأ."},
+  {c:"الأعراض", t:"الصداع والتوتر في الأيام الأولى أعراض انسحابية طبيعية عند المبتدئين، وتختفي عادة خلال ساعات قليلة."},
+  {c:"المحليات", t:"الستيفيا أكثر المحليات توافقًا مع الصيام حسب الكتاب. لكن إذا ثبت وزنك، أوقف المحليات والدايت كلها وشوف الفرق."},
+  {c:"المكملات", t:"بودرة البروتين والأحماض الأمينية تكسر الصيام. الكرياتين وحده مع الماء مستثنى."},
+  {c:"قياس الوزن", t:"اعتمد على متوسط أسبوعي لا على قراءة واحدة. الوزن اليومي يتذبذب بالماء والملح والنوم."},
+  {c:"آخر وجبة", t:"سجّل وقت آخر وجبة ووقت النوم. العلاقة بينهما تفسّر كثيرًا من الجوع الليلي وتقطّع النوم."},
+  {c:"النوم", t:"الجريلين واللبتين يتأثران بالنوم. ليلة سيئة تجعل يوم الصيام التالي أصعب بكثير."},
+  {c:"الأدوية", t:"إذا كنت على دواء سكر أو إنسولين، لا تبدأ ولا تطوّل الصيام إلا بعد ترتيب الجرعات مع طبيبك."},
+  {c:"المسكنات", t:"مسكنات NSAID مثل البروفين والفولتارين تهيّج المعدة على الريق. البنادول خيار لا يشترط الطعام."},
+  {c:"البداية", t:"ابدأ من 12:12 ثم 14:10 ثم 16:8. القفز مباشرة إلى 20:4 هو أسرع طريق للانقطاع."},
+  {c:"الاستمرارية", t:"برنامج تقدر تكمله سنة أفضل من برنامج مثالي تتركه بعد شهر. اختر المدة التي تستطيع تكرارها."},
+  {c:"الثبات", t:"ثبات الوزن مرحلة طبيعية في أي رحلة نزول — الكتاب يفرد لها قسمًا كاملًا. راجع النافذة والسعرات قبل أن تزيد الساعات."},
+  {c:"الواقعية", t:"أرقام الدهون في الحاسبات سقف نظري. الميزان سينزل أسرع في البداية بسبب الماء، وأبطأ لاحقًا — وهذا طبيعي."}
+];
+
+/* ============================================================
+   الهرمونات
+   ============================================================ */
+var HORMONES = [
+  {n:"الإنسولين — Insulin", ok:true, s:"ص 43–52",
+   b:["يُفرز من خلايا «بيتا» في البنكرياس، وهو أكثر الهرمونات تأثيرًا في تحديد مصدر الطاقة المستخدم في الجسم.",
+      "يرتفع بمجرد تناول أي وجبة سكرية، ولو كانت تمرة أو قطعة فاكهة أو مكسرات.",
+      "حين يرتفع، يُرسل إشارة مباشرة للكبد لتخزين السكر، ويوقف جميع عمليات تكسير الدهون. ولهذا يوصف بأنه هرمون بنائي (Anabolic).",
+      "يستمر ارتفاعه عادة من 4 إلى 6 ساعات بعد الوجبة، ويبدأ بالانخفاض بعد 8 إلى 10 ساعات.",
+      "الارتفاع المزمن (Hyperinsulinemia) هو — حسب الكتاب — أهم أسباب عدم حرق الدهون."],
+   w:"تحسّن حساسية الإنسولين يختلف من شخص لآخر، والصيام لا يغني عن العلاج الطبي ولا عن متابعة الطبيب."},
+  {n:"الأدرينالين — Adrenaline", ok:false, s:"د. رضا بخش",
+   b:["ارتفاعه خلال الصيام قد يدعم تعبئة مخزون الطاقة.","يساعد على تكسير الجليكوجين.","قد يزيد مساهمة الدهون في إنتاج الطاقة."],
+   w:"لا يمكن القول إن الأدرينالين يحرق مقدارًا ثابتًا من الدهون كل ساعة."},
+  {n:"هرمون النمو — Growth Hormone", ok:false, s:"د. رضا بخش",
+   b:["سجّلت عن الكتاب ارتفاعًا بنسبة 1300–2000٪ بعد 24 ساعة من الصيام.","وفي موضع آخر نسبة 500٪ في سياق الخصوبة والحيوانات المنوية."],
+   w:"إفراز هرمون النمو نبضي ويتغيّر بعوامل كثيرة. ارتفاعه لا يعني أن حرق الدهون أو بناء العضل يرتفع بالنسبة نفسها، ولا يمكن استنتاج بناء العضلات من ارتفاعه وحده. والرقم يصف قفزة الهرمون نفسه لا قفزة في حرق الدهون."},
+  {n:"اللبتين — Leptin", ok:false, s:"ص 155 «حساسية الليبتين»",
+   b:["هرمون مرتبط بمخزون الطاقة وإشارات الشبع.",
+      "من يوم إلى 7 أيام: انخفاض الإنسولين قد يحسّن استجابة الدماغ لإشارة اللبتين، بينما تبقى مستوياته مرتفعة.",
+      "بعد 2–4 أسابيع: انخفاض في مستوياته مع تحسّن حساسية الدماغ له وانخفاض الالتهاب.",
+      "بعد عدة أشهر: الاستجابة قد تتحسن أكثر مع خسارة الدهون، مما يساعد على الشبع والمحافظة على الوزن."],
+   w:"هذه مراحل كما وصفها المؤلف، وليست جدولًا هرمونيًا ثابتًا ينطبق على كل شخص."},
+  {n:"الجريلين — Ghrelin", ok:false, s:"د. رضا بخش",
+   b:["مرتبط بالجوع.","تتغيّر مستوياته بحسب وقت اليوم ومواعيد الأكل والنوم.","المؤلف يذكر أن الصيام قد يساعد على خفض الجوع وتنظيم الشهية."],
+   w:"انخفاض الجريلين لا يحدث دائمًا ولا لدى جميع الأشخاص."},
+  {n:"هرمون الذكورة والخصوبة", ok:false, s:"ص 187",
+   b:["قد يحدث انخفاض مؤقت لهرمون الذكورة أثناء الصيام، وارتفاع بعد تناول الطعام.",
+      "نزول الوزن قد يحسّن الحالة الهرمونية لدى بعض الرجال.",
+      "سجّلت أن خسارة كيلوجرام واحد تقابل ارتفاعًا بنسبة 0.6٪، وأن خسارة 10٪ من الوزن قد ترتبط بارتفاع 30–50٪.",
+      "تحسّن الخصوبة لدى الرجال والنساء وتكيّس المبايض في سياق تحسّن الأيض وحساسية الإنسولين."],
+   w:"الصيام المطوّل قد لا يناسب حالات الحمل أو التخطيط له."}
+];
+
+/* ============================================================
+   الأمراض
+   ============================================================ */
+var HEALTH = [
+  {n:"السكري من النوع الثاني", s:"ص 168",
+   said:"خفض الوزن بنسبة 10٪ قد يحسّن السكري أو يزيله لدى نسبة من المرضى. سجّلت تحسنًا أو زوالًا لدى 50٪، وإيقاف العلاج لدى 30٪ آخرين. وبرامج مذكورة: 22:2 يوميًا لأربعة أسابيع، أو 36 ساعة مرتين أسبوعيًا.",
+   mech:"تحسّن حساسية الإنسولين وانخفاض مستواه المزمن، مع نزول الوزن.",
+   ev:"أدلة بشرية قوية على أن نزول الوزن يحسّن السكري من النوع الثاني.",
+   warn:"الصيام مع الإنسولين أو أدوية خفض السكر قد يسبب هبوطًا خطيرًا في السكر. هذه البروتوكولات ليست علاجًا ذاتيًا ولا بديلًا عن الطبيب."},
+  {n:"ارتفاع ضغط الدم", s:"ص 174",
+   said:"خسارة كيلوجرام واحد قد تخفض الضغط الانقباضي 1–2 ملم زئبق والانبساطي 0.5–1 ملم زئبق. ومثال لشخص كان ضغطه 160 وخسر 20 كجم فأصبح 130.",
+   mech:"نزول الوزن وتحسّن حساسية الإنسولين وانخفاض الالتهاب.",
+   ev:"العلاقة بين نزول الوزن وانخفاض الضغط معروفة عمومًا، لكن المعامل الرقمي والمثال يحتاجان مراجعة المصدر.",
+   warn:"لا توقف دواء ضغط ولا تعدّل جرعته بناءً على نزول الوزن دون طبيبك."},
+  {n:"متلازمة الأيض والكوليسترول", s:"ص 176",
+   said:"تحسّن محتمل في حساسية الإنسولين وضغط الدم والدهون الثلاثية وHDL، خاصة مع دمج البرنامج بالنشاط البدني.",
+   mech:"تحسّن الصحة الأيضية العامة مع نزول الدهون الحشوية.",
+   ev:"الاتجاه العام مدعوم، لكن حجم التحسّن يعتمد على الشخص والنظام الغذائي والوزن والعلاج.",
+   warn:"المتابعة بالتحاليل هي الفيصل، لا الإحساس العام."},
+  {n:"انقطاع النفس الانسدادي أثناء النوم", s:"ص 178",
+   said:"تراكم الدهون حول الرقبة والمجرى الهوائي يساهم في الانسداد، وفقدان 10٪ من الوزن قد يحسّن الحالة بشكل ملحوظ. وردت برامج 22:2 أو 20:4 في سياق شهر.",
+   mech:"تقليل الدهون المحيطة بالمجرى الهوائي.",
+   ev:"العلاقة بين الوزن وشدة الحالة معروفة، لكن مقدار التحسّن يختلف كثيرًا.",
+   warn:"لا تستغني عن جهاز CPAP ولا عن العلاج الطبي بناءً على نزول الوزن دون إعادة تقييم عند طبيبك."},
+  {n:"الكبد الدهني", s:"ص 180",
+   said:"خسارة 10٪ من الوزن قد تحسّن الكبد الدهني، مع ادعاء أن الكبد قد يتعافى من تراكم الدهون خلال نحو شهرين.",
+   mech:"الكبد هو أول مكان يُخزَّن فيه الفائض الدهني، ونزول الوزن يعكس هذا التراكم.",
+   ev:"تحسّن الكبد الدهني مع نزول الوزن مدعوم جيدًا. سرعة التعافي تختلف من شخص لآخر.",
+   warn:"التقييم يكون بالتحاليل والتصوير، لا بالتقدير."},
+  {n:"خشونة المفاصل", s:"ص 184",
+   said:"كل كيلوجرام من الوزن قد يضيف ضغطًا يعادل نحو أربعة كيلوجرامات على بعض المفاصل أثناء الحركة. والمؤلف يذكر دور الالتهام الذاتي في التخلص من المكونات التالفة أو المرتبطة بالالتهاب.",
+   mech:"تخفيف الحمل الميكانيكي على المفصل.",
+   ev:"تخفيف الضغط الميكانيكي مفهوم واضح. أما الالتهام الذاتي كعلاج لبنية المفصل فغير مثبت.",
+   warn:"لا تخلط بين تخفيف الضغط بسبب نزول الوزن وبين إصلاح الغضروف."},
+  {n:"الخصوبة وتكيّس المبايض", s:"ص 187",
+   said:"تحسّن مقاومة الإنسولين قد يساعد بعض النساء المصابات بتكيّس المبايض، وتحسّن الصحة الأيضية قد يفيد بعض حالات اضطراب الهرمونات لدى الرجال.",
+   mech:"تحسّن حساسية الإنسولين والصحة الأيضية.",
+   ev:"الارتباط بين مقاومة الإنسولين وتكيّس المبايض معروف، لكن الاستجابة للصيام تحديدًا تختلف.",
+   warn:"الصيام المطوّل قد لا يكون مناسبًا في الحمل أو التخطيط له، أو مع اضطرابات الأكل."},
+  {n:"الحالة النفسية والتركيز", s:"ص 189",
+   said:"تذبذب سكر الدم قد يؤثر على الطاقة والتركيز. والكتاب يذكر عامل التغذية العصبية المشتق من الدماغ (BDNF) ويربطه بنمو الخلايا العصبية والتواصل بينها.",
+   mech:"استقرار مصدر الطاقة وارتفاع مفترض في BDNF.",
+   ev:"الأدلة البشرية على تأثير الصيام في المزاج والتركيز محدودة ومتباينة.",
+   warn:"الصيام ليس علاجًا للاكتئاب أو القلق، وارتفاع BDNF ليس نتيجة مضمونة لدى كل شخص."},
+  {n:"السرطان والأورام", s:"ص 193",
+   said:"السمنة ومقاومة الإنسولين قد تؤثران في البيئة الأيضية المرتبطة ببعض السرطانات، والصيام قد يضع الخلايا السليمة في حالة انخفاض نشاط أيضي بينما تستجيب الخلايا السرطانية بصورة مختلفة.",
+   mech:"الالتهاب والإجهاد التأكسدي والمناعة والبيئة الأيضية.",
+   ev:"معظم هذا من أبحاث مبكرة أو على الحيوان. لا توجد قاعدة سريرية تسمح بالاستنتاج العملي.",
+   warn:"لا يوجد ما يسمح باستبدال علاج السرطان بالصيام. مرضى السرطان معرّضون لسوء التغذية وفقدان العضلات، وأي تغيير غذائي يُناقش مع فريق الأورام."},
+  {n:"الشيخوخة والأمراض العصبية", s:"ص 199–206",
+   said:"ربط المؤلف الالتهام الذاتي بإزالة البروتينات والمكونات التالفة، وذكر علاقة اضطراب الآلية بأمراض مثل باركنسون والزهايمر، وربط الصيام الطويل بالوقاية من الشيخوخة وتصلّب الشرايين.",
+   mech:"إعادة تدوير المكونات الخلوية التالفة.",
+   ev:"دور الالتهام الذاتي البيولوجي معروف. أما أن الصيام الطويل يمنع هذه الأمراض فغير مثبت.",
+   warn:"افصل بين الآلية البيولوجية وبين الادعاء بالوقاية أو العلاج."},
+  {n:"البشرة وملامح الوجه", s:"ص 206–211",
+   said:"ناقش الكتاب مظهر البشرة والتصبّغات والبقع الداكنة والالتهاب المزمن، وربط زيادة دهون الجسم ببعض التغيرات في ملامح الوجه، وأشار إلى أن فقدان الوزن قد يجعل الملامح أوضح.",
+   mech:"انخفاض الالتهاب المزمن وتغيّر توزيع الدهون.",
+   ev:"محدودة. أغلبها ملاحظات وصفية.",
+   warn:"الصيام لا يزيل التجاعيد أو التصبّغات ولا يغني عن العناية الطبية بالبشرة."}
+];
+
+var GLOSS = [
+  ["Intermittent Fasting","الصيام المتقطع — تنظيم أوقات الأكل في نافذة محددة مقابل ساعات امتناع."],
+  ["Insulin","الإنسولين — هرمون من البنكرياس ينظّم تخزين السكر والدهون."],
+  ["Insulin Sensitivity","حساسية الإنسولين — مدى استجابة الخلايا له؛ كلما زادت احتاج الجسم كمية أقل."],
+  ["Insulin Resistance","مقاومة الإنسولين — ضعف استجابة الخلايا، فيرتفع مستواه في الدم."],
+  ["Hyperinsulinemia","الارتفاع المزمن للإنسولين — ما يعتبره الكتاب السبب الأهم لعدم حرق الدهون."],
+  ["Anabolic","هرمون بنائي — يوجّه الجسم إلى البناء والتخزين بدل التكسير."],
+  ["Glycogen","الجليكوجين — صورة تخزين السكر في الكبد والعضلات، المصدر السريع للطاقة."],
+  ["Gluconeogenesis","استحداث الجلوكوز — إنتاج السكر داخليًا من الدهون والأحماض الأمينية للحفاظ على سكر الدم."],
+  ["Ketones","الكيتونات — أجسام ينتجها الكبد من الدهون وتُستخدم وقودًا للجسم والدماغ."],
+  ["Autophagy","الالتهام الذاتي — تفكيك المكونات الخلوية التالفة وإعادة تدويرها."],
+  ["Lysosomes","الليسوسومات — عضيّات داخل الخلية تقوم بعملية التفكيك."],
+  ["mTOR","مسار تنظيمي مرتبط بالنمو وتوفّر المغذيات؛ البروتين قد ينشّطه."],
+  ["AMPK","مسار استشعار الطاقة داخل الخلية، ينشط عند انخفاضها."],
+  ["BDNF","عامل التغذية العصبية المشتق من الدماغ، مرتبط بنمو الخلايا العصبية."],
+  ["Leptin","اللبتين — هرمون مرتبط بمخزون الطاقة وإشارات الشبع."],
+  ["Ghrelin","الجريلين — هرمون مرتبط بالجوع."],
+  ["Growth Hormone","هرمون النمو — إفرازه نبضي ويتأثر بالنوم والصيام والتمرين."],
+  ["Glycation","الغلكزة — ارتباط السكر بالبروتينات، ويُربط بتغيرات في الأنسجة والبشرة."],
+  ["HDL","البروتين الدهني مرتفع الكثافة — أحد مؤشرات دهون الدم."],
+  ["Triglycerides","الدهون الثلاثية — صورة تخزين الدهون في الدم والأنسجة."]
+];
+
+/* ============================================================
+   البناء — القوائم الثابتة
+   ============================================================ */
+var TABS = [
+  {id:"timer", ic:"⏱️", label:"المؤقت", groups:[{l:"", s:["timer","idea"]}]},
+  {id:"calc",  ic:"🧮", label:"الحاسبة", groups:[{l:"خطتي", s:["plan"]},{l:"برامج الكتاب", s:["goal"]},{l:"معادلة السعرات", s:["deficit"]}]},
+  {id:"log",   ic:"📒", label:"السجل", groups:[{l:"جدول الصيام", s:["log"]},{l:"ذروة الجوع", s:["hunger"]},{l:"الوجبة والنوم", s:["window"]}]},
+  {id:"ref",   ic:"📚", label:"المرجع", groups:[
+    {l:"ساعات الصيام", s:["hours"]},{l:"النصائح", s:["tips"]},{l:"مسموح وممنوع", s:["rules"]},{l:"المكملات", s:["supps"]},
+    {l:"البروتين", s:["protein"]},{l:"الهرمونات", s:["hormones"]},{l:"الالتهام الذاتي", s:["autophagy"]},{l:"الأمراض", s:["health"]},
+    {l:"المحافظة", s:["maintain"]},{l:"القاموس", s:["glossary"]},{l:"الضوابط", s:["safety"]}]}
+];
+if(!DB.ui || typeof DB.ui !== "object") DB.ui = {tab:"timer", grp:{}};
+if(!DB.ui.grp) DB.ui.grp = {};
+function showTab(tabId, gi, keepScroll){
+  var tab = TABS.filter(function(t){ return t.id === tabId; })[0] || TABS[0];
+  if(typeof gi !== "number") gi = DB.ui.grp[tab.id] || 0;
+  if(gi < 0 || gi >= tab.groups.length) gi = 0;
+  DB.ui.tab = tab.id; DB.ui.grp[tab.id] = gi; save();
+  var show = tab.groups[gi].s;
+  document.querySelectorAll("main > section").forEach(function(sec){
+    sec.hidden = show.indexOf(sec.id) === -1;
+  });
+  document.querySelectorAll("#tabbar button").forEach(function(b){
+    b.setAttribute("aria-current", String(b.getAttribute("data-tab") === tab.id));
+  });
+  var nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  nav.parentNode.hidden = tab.groups.length < 2;
+  tab.groups.forEach(function(g, i){
+    var b = document.createElement("button");
+    b.textContent = g.l;
+    b.setAttribute("aria-current", String(i === gi));
+    b.onclick = function(){ showTab(tab.id, i); };
+    nav.appendChild(b);
+  });
+  var cur = nav.querySelector('[aria-current="true"]');
+  if(cur && cur.scrollIntoView && tab.groups.length > 3) cur.scrollIntoView({block:"nearest", inline:"center"});
+  if(!keepScroll) window.scrollTo(0, 0);
+}
+function goSec(id){
+  for(var i=0;i<TABS.length;i++){
+    for(var j=0;j<TABS[i].groups.length;j++){
+      if(TABS[i].groups[j].s.indexOf(id) !== -1){
+        showTab(TABS[i].id, j, true);
+        var el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+        return;
+      }
+    }
+  }
+}
+(function buildTabs(){
+  var bar = document.getElementById("tabbar");
+  TABS.forEach(function(t){
+    var b = document.createElement("button");
+    b.setAttribute("data-tab", t.id);
+    b.innerHTML = '<span class="ic" aria-hidden="true">' + t.ic + '</span><span>' + t.label + '</span>';
+    b.onclick = function(){ showTab(t.id); };
+    bar.appendChild(b);
+  });
+})();
+
+/* المظهر */
+(function theme(){
+  var btn = document.getElementById("themeBtn");
+  try{ if(DB.theme) document.documentElement.setAttribute("data-theme", DB.theme); }catch(e){}
+  btn.onclick = function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    DB.theme = next; save();
+  };
+})();
+
+/* ============================================================
+   المؤقت
+   ============================================================ */
+var GOALS = [22,24,30,36,42,48,60,72];
+if(DB.goal < 22) DB.goal = 22;
+(function buildGoals(){
+  var box = document.getElementById("goalChips");
+  GOALS.forEach(function(g){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = g + " س";
+    b.setAttribute("aria-pressed", String(g === DB.goal));
+    b.onclick = function(){ setGoal(g); };
+    b.setAttribute("data-g", g);
+    box.appendChild(b);
+  });
+})();
+function setGoal(g){
+  DB.goal = g; save();
+  document.getElementById("goalCustom").value = g;
+  document.querySelectorAll("#goalChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", String(parseInt(c.getAttribute("data-g"),10) === g));
+  });
+  tick(); renderHours();
+}
+document.getElementById("goalCustom").addEventListener("input", function(){
+  var v = parseInt(this.value,10);
+  if(isFinite(v) && v >= 22 && v <= 72){ setGoal(v); }
+});
+
+document.getElementById("btnStart").onclick = function(){
+  DB.start = Date.now(); save();
+  document.getElementById("startAt").value = toLocalInput(new Date(DB.start));
+  tick();
+};
+document.getElementById("btnApply").onclick = function(){
+  var v = document.getElementById("startAt").value;
+  if(!v) return;
+  var d = new Date(v);
+  if(isNaN(d.getTime())) return;
+  if(d.getTime() > Date.now()){
+    document.getElementById("tPhaseNote").textContent = "وقت البداية في المستقبل. اختر وقتًا سابقًا.";
+    return;
+  }
+  DB.start = d.getTime(); save(); tick();
+};
+document.getElementById("btnReset").onclick = function(){ document.getElementById("resetConfirm").hidden = false; };
+document.getElementById("btnResetNo").onclick = function(){ document.getElementById("resetConfirm").hidden = true; };
+document.getElementById("btnResetYes").onclick = function(){
+  DB.start = null; save();
+  document.getElementById("resetConfirm").hidden = true;
+  document.getElementById("startAt").value = "";
+  tick(); renderHours(); renderStreak();
+};
+document.getElementById("btnSaveSession").onclick = function(){
+  if(!DB.start){ document.getElementById("tPhaseNote").textContent = "لا يوجد صيام جارٍ لحفظه."; return; }
+  var hrs = (Date.now() - DB.start) / 3600000;
+  var d = new Date(DB.start);
+  DB.log.unshift({
+    id: Date.now(),
+    start: toLocalInput(d),
+    end: toLocalInput(new Date()),
+    date: toLocalInput(d).slice(0,10),
+    actual: Math.round(hrs*100)/100,
+    target: DB.goal,
+    weight:"", hunger:"", energy:"", sleep:"", sport:"", note:"من المؤقت"
+  });
+  DB.start = null; save();
+  document.getElementById("startAt").value = "";
+  renderLog(); renderStreak(); tick(); renderHours();
+  goSec("log");
+};
+
+var RING = 2 * Math.PI * 52;
+function tick(){
+  var goal = DB.goal || 16;
+  document.getElementById("tGoal").textContent = AR0(goal) + " ساعة";
+
+  if(!DB.start){
+    document.getElementById("tElapsed").textContent = "00:00:00";
+    document.getElementById("tPct").textContent = "لم يبدأ";
+    document.getElementById("tLeft").textContent = "—";
+    document.getElementById("tEnd").textContent = "—";
+    document.getElementById("tFat").textContent = "0 غ";
+    document.getElementById("ringFg").setAttribute("stroke-dashoffset", RING);
+    var pill0 = document.getElementById("tPhase");
+    pill0.className = "phasepill p-cool";
+    pill0.innerHTML = '<span class="dot"></span>لم يبدأ الصيام';
+    document.getElementById("tPhaseNote").textContent = "اضغط «ابدأ من الآن» أو أدخل وقت بداية سابق.";
+    return;
+  }
+
+  var ms = Date.now() - DB.start;
+  var h = ms / 3600000;
+  var pct = Math.min(100, (h / goal) * 100);
+
+  document.getElementById("tElapsed").textContent = fmtClock(ms);
+  document.getElementById("tPct").textContent = (h >= goal ? "اكتمل الهدف" : AR0(pct) + "٪ من الهدف");
+  document.getElementById("tLeft").textContent = h >= goal ? "اكتمل" : fmtClock(goal*3600000 - ms);
+  document.getElementById("tEnd").textContent = fmtDateTime(new Date(DB.start + goal*3600000));
+  document.getElementById("tFat").textContent = AR0(fatAt(h)) + " غ";
+
+  var fg = document.getElementById("ringFg");
+  fg.setAttribute("stroke-dashoffset", RING * (1 - Math.min(1, pct/100)));
+
+  var ph = phaseOf(h);
+  fg.setAttribute("stroke", ph.k === "cool" ? "var(--cool)" : ph.k === "ember" ? "var(--ember)" : "var(--deep)");
+  var pill = document.getElementById("tPhase");
+  pill.className = "phasepill p-" + ph.k;
+  pill.innerHTML = '<span class="dot"></span>' + esc(ph.name) + " · الساعة " + AR0(Math.floor(h));
+
+  var hourNote = HOUR_NOTES[Math.floor(h)];
+  var noteTxt = hourNote ? hourNote.d : ph.note;
+  var pst = peakStats();
+  if(pst){
+    var toPeak = pst.med - h;
+    if(toPeak > 0 && toPeak <= 1){
+      noteTxt = "ذروة جوعك المعتادة بعد أقل من ساعة (الساعة " + AR(pst.med) + "). جهّز ماءك. " + noteTxt;
+    } else if(toPeak <= 0 && toPeak > -1.5){
+      noteTxt = "أنت داخل ساعة ذروتك المعتادة الآن. حسب تسجيلاتك تهدأ"
+              + (pst.avgDur !== null ? " بعد نحو " + AR(Math.round(pst.avgDur*10)/10) + " ساعة. " : " قريبًا. ")
+              + noteTxt;
+    } else if(toPeak < -1.5 && h < 24){
+      noteTxt = "عدّيت ذروتك المعتادة (الساعة " + AR(pst.med) + "). " + noteTxt;
+    }
+  }
+  document.getElementById("tPhaseNote").textContent = noteTxt;
+
+  var cur = document.querySelector(".hour.now");
+  if(cur) cur.classList.remove("now");
+  var next = document.querySelector('.hour[data-h="' + Math.floor(h) + '"]');
+  if(next) next.classList.add("now");
+}
+
+/* ============================================================
+   عرض الساعات
+   ============================================================ */
+function srcTag(s, ok){
+  return '<span class="src src-ok">' + esc(s) + "</span>";
+}
+function renderPre(){
+  var box = document.getElementById("preList");
+  if(!box) return;
+  var st = (typeof peakStats === "function") ? peakStats() : null;
+  box.innerHTML = PRE.map(function(p){
+    var extra = "";
+    if(st && p.r === "10–12"){
+      extra = '<div class="d" style="color:var(--ember);font-weight:600;margin-top:4px">' +
+              'ذروتك أنت: الساعة ' + AR(st.med) + ' — من ' + AR0(st.n) + ' تسجيل، لا من متوسط الناس.</div>';
+    }
+    return '<div class="hour c-cool">' +
+      '<div class="hour-h">' + esc(p.r) + '<small>ساعة</small></div>' +
+      '<div class="hour-b"><div class="t">' + esc(p.t) + srcTag(p.s, p.ok) + '</div>' +
+      '<div class="d">' + esc(p.d) + '</div>' + extra + '</div>' +
+      '<div class="hour-f">0 غ<small>دهون</small></div></div>';
+  }).join("");
+}
+
+var hourFilter = "all";
+function renderHours(){
+  var box = document.getElementById("hourList");
+  var out = [];
+  for(var h = 16; h <= 72; h++){
+    if(hourFilter === "key" && !(HOUR_NOTES[h] && HOUR_NOTES[h].key)) continue;
+    if(hourFilter === "goal" && h > (DB.goal || 16)) continue;
+    var e = hourEntry(h);
+    out.push(
+      '<div class="hour c-' + e.ph.k + (e.key ? " milestone" : "") + '" data-h="' + h + '">' +
+      '<div class="hour-h">' + AR0(h) + '<small>ساعة</small></div>' +
+      '<div class="hour-b"><div class="t">' + esc(e.t) + srcTag(e.s, e.ok) + '</div>' +
+      '<div class="d">' + esc(e.d) + '</div></div>' +
+      '<div class="hour-f">' + AR0(fatAt(h)) + ' غ<small>تراكمي</small></div></div>'
+    );
+  }
+  box.innerHTML = out.join("") || '<div class="empty">لا توجد ساعات ضمن هذا الفلتر.</div>';
+  tick();
+}
+document.querySelectorAll("#hourFilter .chip").forEach(function(c){
+  c.onclick = function(){
+    hourFilter = c.getAttribute("data-f");
+    document.querySelectorAll("#hourFilter .chip").forEach(function(x){
+      x.setAttribute("aria-pressed", String(x === c));
+    });
+    renderHours();
+  };
+});
+
+/* ============================================================
+   ذروة الجوع
+   ============================================================ */
+function times(n){
+  n = Math.round(n);
+  if(n === 1) return "مرة واحدة";
+  if(n === 2) return "مرتين";
+  if(n <= 10) return AR0(n) + " مرات";
+  return AR0(n) + " مرة";
+}
+function median(arr){
+  if(!arr.length) return null;
+  var a = arr.slice().sort(function(x,y){ return x-y; });
+  var m = Math.floor(a.length/2);
+  return a.length % 2 ? a[m] : (a[m-1]+a[m])/2;
+}
+function peakStats(){
+  var hs = DB.peaks.map(function(p){ return Number(p.hour); }).filter(isFinite);
+  if(!hs.length) return null;
+  var ints = DB.peaks.map(function(p){ return Number(p.intensity); }).filter(isFinite);
+  var durs = DB.peaks.map(function(p){
+    var c = Number(p.calm), h = Number(p.hour);
+    return (isFinite(c) && isFinite(h) && c > h) ? c - h : null;
+  }).filter(function(x){ return x !== null; });
+  var cope = {};
+  DB.peaks.forEach(function(p){ if(p.cope) cope[p.cope] = (cope[p.cope]||0)+1; });
+  var topCope = Object.keys(cope).sort(function(a,b){ return cope[b]-cope[a]; })[0] || null;
+  return {
+    n: hs.length,
+    med: median(hs),
+    min: Math.min.apply(null, hs),
+    max: Math.max.apply(null, hs),
+    avgInt: ints.length ? ints.reduce(function(s,x){return s+x;},0)/ints.length : null,
+    avgDur: durs.length ? durs.reduce(function(s,x){return s+x;},0)/durs.length : null,
+    durN: durs.length,
+    topCope: topCope,
+    copeN: topCope ? cope[topCope] : 0
+  };
+}
+function renderPeaks(){
+  var st = peakStats();
+  var box = document.getElementById("peakSummary");
+
+  if(!st){
+    box.innerHTML =
+      '<h3>ما عندك تسجيلات بعد</h3>' +
+      '<p class="hint" style="margin-top:6px">سجّل ذروتك 3 مرات على الأقل ويبدأ الرقم يستقر. ' +
+      'إلى حينها، ما يقوله الكتاب هو أن الجوع يزداد بعد الساعة 8 وقد يبلغ ذروته عند كثيرين حول الساعة 12 (ص 28) — ' +
+      'وهذا متوسط غيرك، لا رقمك.</p>';
+  } else {
+    var conf = st.n < 3 ? "رقم مبدئي — سجّل أكثر" : st.n < 6 ? "يبدأ يستقر" : "رقم موثوق";
+    box.innerHTML =
+      '<div class="card-h" style="margin-bottom:10px"><h3>ذروتك أنت</h3>' +
+      '<span class="src src-ok">' + esc(conf) + '</span></div>' +
+      '<dl class="statrow" style="margin-top:0">' +
+        '<div class="stat"><dt>ذروتك عادة</dt><dd class="flame">الساعة ' + AR(st.med) + '</dd></div>' +
+        '<div class="stat"><dt>المدى المسجَّل</dt><dd class="flame">' + AR(st.min) + ' – ' + AR(st.max) + '</dd></div>' +
+        (st.avgDur !== null
+          ? '<div class="stat"><dt>تهدأ بعد</dt><dd class="flame">' + AR(Math.round(st.avgDur*10)/10) + ' ساعة</dd></div>'
+          : '<div class="stat"><dt>تهدأ بعد</dt><dd>سجّل «متى هدأت»</dd></div>') +
+        (st.avgInt !== null ? '<div class="stat"><dt>شدة متوسطة</dt><dd class="flame">' + AR(Math.round(st.avgInt*10)/10) + ' / 5</dd></div>' : '') +
+        '<div class="stat"><dt>عدد التسجيلات</dt><dd class="flame">' + AR0(st.n) + '</dd></div>' +
+      '</dl>' +
+      '<p class="hint" style="margin-top:12px">' +
+        'ذروتك عند الساعة <b>' + AR(st.med) + '</b>' +
+        (st.avgDur !== null ? '، وتهدأ عادة قرب الساعة <b>' + AR(Math.round((st.med+st.avgDur)*10)/10) + '</b>' : '') +
+        '. يعني لو هدفك ' + AR0(DB.goal) + ' ساعة، أصعب جزء عندك يمرّ قبل النهاية بوقت' +
+        (st.topCope ? '. وأكثر ما تلجأ إليه حسب تسجيلاتك: <b>' + esc(st.topCope) + '</b> (' + times(st.copeN) + ')' : '') +
+      '.</p>';
+  }
+
+  /* التوزيع */
+  var card = document.getElementById("peakChartCard");
+  if(!st){ card.hidden = true; }
+  else {
+    card.hidden = false;
+    var lo = Math.max(0, Math.floor(st.min) - 1), hi = Math.ceil(st.max) + 1;
+    var counts = {}, maxC = 1;
+    DB.peaks.forEach(function(p){
+      var h = Math.round(Number(p.hour));
+      if(!isFinite(h)) return;
+      counts[h] = (counts[h]||0) + 1;
+      if(counts[h] > maxC) maxC = counts[h];
+    });
+    var medR = Math.round(st.med);
+    var bars = [];
+    for(var h = lo; h <= hi; h++){
+      var c = counts[h] || 0;
+      var pct = Math.round(c/maxC*100);
+      bars.push(
+        '<div class="pkcol" title="الساعة ' + h + ' — ' + c + ' مرة">' +
+          '<div class="pkbarwrap"><div class="pkbar' + (h === medR ? " med" : "") +
+            '" style="height:' + (c ? Math.max(pct,8) : 0) + '%"></div></div>' +
+          '<div class="pklab' + (h === medR ? " med" : "") + '">' + h + '</div>' +
+        '</div>');
+    }
+    document.getElementById("peakChart").innerHTML =
+      '<div class="pkchart">' + bars.join("") + '</div>' +
+      '<div class="pkaxis">ساعة الصيام ←</div>';
+  }
+
+  /* الجدول */
+  var lc = document.getElementById("peakListCard");
+  if(!DB.peaks.length){ lc.hidden = true; }
+  else {
+    lc.hidden = false;
+    document.getElementById("pkCount").textContent = AR0(DB.peaks.length) + " تسجيل";
+    document.getElementById("peakBody").innerHTML = DB.peaks.map(function(p){
+      var dur = (isFinite(Number(p.calm)) && Number(p.calm) > Number(p.hour))
+                ? AR(Number(p.calm) - Number(p.hour)) + " ساعة" : "—";
+      return "<tr>" +
+        "<td>" + esc(p.date || "—") + "</td>" +
+        "<td><b>" + AR(p.hour) + "</b></td>" +
+        "<td>" + (p.calm !== "" && p.calm != null ? AR(p.calm) : "—") + "</td>" +
+        "<td>" + dur + "</td>" +
+        "<td>" + (p.intensity ? AR0(p.intensity) + "/5" : "—") + "</td>" +
+        "<td>" + esc(p.cope || "—") + "</td>" +
+        '<td class="wrapcell">' + esc(p.note || "—") + "</td>" +
+        '<td><button class="btn danger sm" data-pkdel="' + p.id + '">حذف</button></td>' +
+        "</tr>";
+    }).join("");
+    document.getElementById("peakBody").querySelectorAll("[data-pkdel]").forEach(function(b){
+      b.onclick = function(){
+        if(b.getAttribute("data-armed") === "1"){
+          var id = Number(b.getAttribute("data-pkdel"));
+          DB.peaks = DB.peaks.filter(function(x){ return x.id !== id; });
+          save(); renderPeaks(); renderPre(); return;
+        }
+        b.setAttribute("data-armed","1"); b.textContent = "أكّد";
+        setTimeout(function(){ if(b.isConnected){ b.removeAttribute("data-armed"); b.textContent = "حذف"; } }, 4000);
+      };
+    });
+  }
+  renderPre();
+}
+
+document.getElementById("btnAddPeak").onclick = function(){
+  var g = function(id){ return document.getElementById(id).value; };
+  var h = parseFloat(g("pkHour"));
+  var msg = document.getElementById("pkMsg");
+  if(!isFinite(h) || h < 0){ msg.textContent = "أدخل ساعة الذروة أولًا."; return; }
+  DB.peaks.unshift({
+    id: Date.now(),
+    date: g("pkDate") || new Date().toISOString().slice(0,10),
+    hour: h,
+    calm: g("pkCalm"),
+    intensity: g("pkInt"),
+    cope: g("pkCope"),
+    note: g("pkNote")
+  });
+  save(); renderPeaks();
+  ["pkHour","pkCalm","pkInt","pkNote"].forEach(function(id){ document.getElementById(id).value = ""; });
+  document.getElementById("pkCope").value = "";
+  msg.textContent = "تم الحفظ.";
+  setTimeout(function(){ msg.textContent = ""; }, 2500);
+};
+document.getElementById("btnPeakFromTimer").onclick = function(){
+  var msg = document.getElementById("pkMsg");
+  if(!DB.start){ msg.textContent = "ما فيه صيام جارٍ الآن."; return; }
+  var h = (Date.now() - DB.start)/3600000;
+  document.getElementById("pkHour").value = Math.round(h*2)/2;
+  document.getElementById("pkDate").value = new Date().toISOString().slice(0,10);
+  msg.textContent = "أخذت الساعة " + AR(Math.round(h*2)/2) + " — كمّل الباقي واحفظ.";
+};
+
+/* ============================================================
+   فكرة من الكتاب
+   ============================================================ */
+var lastIdea = -1;
+function showIdea(){
+  var i;
+  do{ i = Math.floor(Math.random() * IDEAS.length); } while(IDEAS.length > 1 && i === lastIdea);
+  lastIdea = i;
+  document.getElementById("ideaText").textContent = IDEAS[i].t;
+  document.getElementById("ideaSrc").innerHTML = srcTag(IDEAS[i].s, IDEAS[i].ok);
+}
+document.getElementById("ideaNext").onclick = showIdea;
+
+/* ============================================================
+   المعادلات
+   ============================================================ */
+var EQ_DEFAULTS = {e1a:8, e1b:7, e1c:12, e1d:10, e2a:6, e2b:7, e2c:10, e2d:24, e2e:12, e2f:12};
+
+function step(n, calc, txt){
+  return '<div class="stepline"><span class="stepn">' + n + '</span><code>' + calc + '</code>' +
+         (txt ? '<span class="steptxt">' + txt + '</span>' : '') + '</div>';
+}
+function grp(n){ return Number(n).toLocaleString("en-US"); }
+
+var eqLast = {1:null, 2:null};
+
+function eq1(){
+  var a = num("e1a",8), b = num("e1b",7), c = num("e1c",12), d = num("e1d",10);
+  var p1 = a*b, p2 = c*d, tot = p1+p2;
+  var kg = tot/1000, wk = tot*3, mo = wk*4;
+
+  document.getElementById("eq1Line").textContent =
+    "(" + a + " × " + b + ") + (" + c + " × " + d + ") = " + grp(tot) + " g";
+
+  document.getElementById("e1out").innerHTML =
+    '<div class="lbl">ناتج المعادلة</div>' +
+    '<div class="big">' + grp(tot) + ' غرام</div>' +
+    '<div class="steps">' +
+      step(1, a + " × " + b + " = " + grp(p1), "الحد الأول") +
+      step(2, c + " × " + d + " = " + grp(p2), "الحد الثاني") +
+      step(3, grp(p1) + " + " + grp(p2) + " = " + grp(tot), "غرامًا") +
+      step(4, grp(tot) + " ÷ 1000 = " + AR3(kg), "كجم") +
+      step(5, grp(tot) + " × 3 = " + grp(wk), "غرامًا — ثلاث جلسات أسبوعيًا") +
+      step(6, grp(wk) + " × 4 = " + grp(mo), "غرامًا = " + AR3(mo/1000) + " كجم على أربعة أسابيع") +
+    '</div>';
+
+  eqLast[1] = {
+    line: "(" + a + " × " + b + ") + (" + c + " × " + d + ") = " + tot + " g",
+    steps: [a+" × "+b+" = "+p1, c+" × "+d+" = "+p2, p1+" + "+p2+" = "+tot+" غرامًا",
+            tot+" ÷ 1000 = "+AR3(kg)+" كجم", tot+" × 3 = "+wk+" غرامًا أسبوعيًا",
+            wk+" × 4 = "+mo+" غرامًا = "+AR3(mo/1000)+" كجم"],
+    tot: tot, hours: 36
+  };
+  compare();
+}
+
+function eq2(){
+  var a=num("e2a",6), b=num("e2b",7), c=num("e2c",10), d=num("e2d",24), e=num("e2e",12), f=num("e2f",12);
+  var p1=a*b, p2=c*d, p3=e*f, tot=p1+p2+p3;
+  var kg = tot/1000;
+
+  document.getElementById("eq2Line").textContent =
+    "(" + a + " × " + b + ") + (" + c + " × " + d + ") + (" + e + " × " + f + ") = " + grp(tot) + " g";
+
+  document.getElementById("e2out").innerHTML =
+    '<div class="lbl">ناتج المعادلة</div>' +
+    '<div class="big">' + grp(tot) + ' غرام</div>' +
+    '<div class="steps">' +
+      step(1, a + " × " + b + " = " + grp(p1), "الحد الأول") +
+      step(2, c + " × " + d + " = " + grp(p2), "الحد الثاني") +
+      step(3, e + " × " + f + " = " + grp(p3), "الحد الثالث") +
+      step(4, grp(p1) + " + " + grp(p2) + " + " + grp(p3) + " = " + grp(tot), "غرامًا") +
+      step(5, grp(tot) + " ÷ 1000 = " + AR3(kg), "كجم") +
+    '</div>' +
+    '<p class="hint" style="margin-top:10px">الكتاب يصف هذا الناتج بأنه <b>حوالي 450 غرامًا، أي ما يعادل نصف كيلو تقريبًا</b> (ص 136).</p>' +
+    (Math.abs(a - 8) < 0.01 ? '' :
+      '<div class="note warn" style="margin-top:10px"><b>سهو حسابي في الكتاب.</b> المستوى الأول يمتد من 16 إلى 24 — أي <b>8 ساعات</b> لا 6 (ص 135). ' +
+      'الرقم 6 منقول من مثال 22:2 في الصفحة نفسها، حيث 22 − 16 = 6 ساعات فعلًا. ' +
+      'بالعدد الصحيح: (8 × 7) + (24 × 10) + (12 × 12) = <b>440 غرامًا</b> لا 426. ' +
+      'غيّر 6 إلى 8 في الخانة الأولى لترى الناتج المصحَّح.</div>');
+
+  eqLast[2] = {
+    line: "(" + a + " × " + b + ") + (" + c + " × " + d + ") + (" + e + " × " + f + ") = " + tot + " g",
+    steps: [a+" × "+b+" = "+p1, c+" × "+d+" = "+p2, e+" × "+f+" = "+p3,
+            p1+" + "+p2+" + "+p3+" = "+tot+" غرامًا", tot+" ÷ 1000 = "+AR3(kg)+" كجم"],
+    tot: tot, hours: 60
+  };
+  compare();
+}
+
+function compare(){
+  if(!eqLast[1] || !eqLast[2]) return;
+  var rows = [eqLast[1], eqLast[2]].map(function(q){
+    return "<tr><td>صيام " + q.hours + " ساعة</td><td>" + q.hours + "</td>" +
+      "<td><b>" + grp(q.tot) + " غ</b></td><td>" + AR3(q.tot/1000) + " كجم</td>" +
+      "<td>" + AR(Math.round(q.tot/q.hours*100)/100) + " غ</td></tr>";
+  });
+  document.getElementById("cmpBody").innerHTML = rows.join("");
+  var r1 = eqLast[1].tot/eqLast[1].hours, r2 = eqLast[2].tot/eqLast[2].hours;
+  document.getElementById("cmpNote").innerHTML =
+    "المتوسط على كامل المدة: " + AR(Math.round(r1*100)/100) + " غ/ساعة للـ36، و" +
+    AR(Math.round(r2*100)/100) + " غ/ساعة للـ60. " +
+    "الفرق طبيعي: المعدل يرتفع كلما طال الصيام — 7 غ/ساعة في المرحلة الأولى، ثم 10، ثم 12. " +
+    "فالمدد الأطول تعطي حصادًا أكبر لكل ساعة.";
+}
+
+if(!DB.eqNotes) DB.eqNotes = {};
+
+/* إعادة الافتراضي + النسخ */
+document.querySelectorAll("[data-reset]").forEach(function(btn){
+  btn.onclick = function(){
+    var which = btn.getAttribute("data-reset");
+    Object.keys(EQ_DEFAULTS).forEach(function(k){
+      if(k.indexOf("e" + which) === 0) document.getElementById(k).value = EQ_DEFAULTS[k];
+    });
+    (which === "1" ? eq1 : eq2)();
+    document.getElementById("e" + which + "msg").textContent = "رجّعت أرقام الكتاب.";
+    setTimeout(function(){ document.getElementById("e" + which + "msg").textContent = ""; }, 2500);
+  };
+});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.onclick = function(){
+    var which = btn.getAttribute("data-copy");
+    var q = eqLast[which];
+    if(!q) return;
+    var note = (DB.eqNotes["e" + which] || "").trim();
+    var txt = "معادلة صيام " + q.hours + " ساعة — كتاب «الصيام المتقطع»، د. رضا بخش\n" +
+      q.line + "\n\nالخطوات:\n" +
+      q.steps.map(function(s, i){ return (i+1) + ". " + s; }).join("\n") +
+      "\n\nالمصدر: كتاب «الصيام المتقطع» — د. رضا بخش، ص 128.";
+    var msg = document.getElementById("e" + which + "msg");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ msg.textContent = "تم النسخ."; })
+        .catch(function(){ msg.textContent = "تعذّر النسخ."; });
+    } else { msg.textContent = "النسخ غير متاح هنا."; }
+    setTimeout(function(){ msg.textContent = ""; }, 2500);
+  };
+});
+
+document.getElementById("goDeficit").onclick = function(){
+  goSec("deficit");
+};
+
+["e1a","e1b","e1c","e1d"].forEach(function(id){ document.getElementById(id).addEventListener("input", eq1); });
+["e2a","e2b","e2c","e2d","e2e","e2f"].forEach(function(id){ document.getElementById(id).addEventListener("input", eq2); });
+
+/* النموذج المستنتج */
+function renderTiers(){
+  var tb = document.getElementById("tierBody");
+  tb.innerHTML = DB.tiers.map(function(t,i){
+    var span = (t.to - t.from) * t.rate;
+    return "<tr>" +
+      "<td>" + AR0(i+1) + "</td>" +
+      '<td><input type="number" data-t="' + i + '" data-k="from" value="' + t.from + '" style="width:76px" min="0" max="120"></td>' +
+      '<td><input type="number" data-t="' + i + '" data-k="to" value="' + t.to + '" style="width:76px" min="0" max="120"></td>' +
+      '<td><input type="number" data-t="' + i + '" data-k="rate" value="' + t.rate + '" style="width:76px" min="0" step="0.5"></td>' +
+      "<td>" + AR0(span) + " غ</td></tr>";
+  }).join("");
+  tb.querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var i = parseInt(inp.getAttribute("data-t"),10);
+      var k = inp.getAttribute("data-k");
+      var v = parseFloat(inp.value);
+      if(!isFinite(v)) return;
+      DB.tiers[i][k] = v; save();
+      renderTiers(); modelCalc(); renderHours(); tick(); renderLog();
+      goalCalc(); scheduleCalc(); proofCheck(); scheduleCompare();
+    });
+  });
+}
+function modelCalc(){
+  var h = num("modelHours",36), reps = num("modelReps",12);
+  var over = h > 72;
+  if(over) h = 72;
+  var g = fatAt(h);
+  var n = 0, rows = [], subtotal = [];
+  DB.tiers.forEach(function(t, i){
+    var ov = Math.min(h, t.to) - t.from;
+    if(ov <= 0) return;
+    var v = ov * t.rate;
+    subtotal.push(v);
+    rows.push(step(++n, ov + " × " + t.rate + " = " + grp(v),
+      "الشريحة " + AR0(i+1) + " — الساعات " + t.from + "–" + Math.min(h, t.to)));
+  });
+  if(!rows.length){
+    rows.push('<div class="stepline"><span class="stepn">1</span><span class="steptxt">لا شيء قبل الساعة 16 حسب هذه الفرضية.</span></div>');
+    n = 1;
+  } else if(subtotal.length > 1){
+    rows.push(step(++n, subtotal.map(grp).join(" + ") + " = " + grp(g), "غرامًا — المجموع"));
+  }
+  rows.push(step(++n, grp(g) + " ÷ 1000 = " + AR3(g/1000), "كجم للجلسة الواحدة"));
+  rows.push(step(++n, grp(g) + " × " + AR0(reps) + " = " + grp(g*reps),
+    "غرامًا = " + AR3(g*reps/1000) + " كجم على " + AR0(reps) + " جلسة"));
+
+  document.getElementById("modelOut").innerHTML =
+    '<div class="lbl">دهون جلسة ' + AR0(h) + ' ساعة</div>' +
+    '<div class="big">' + grp(g) + ' غرام</div>' +
+    '<div class="steps">' + rows.join("") + '</div>' +
+    (over
+      ? '<div class="note warn" style="margin-top:10px"><b>مستويات الكتاب تنتهي عند 72 ساعة</b> (ص 135)، ' +
+        'وما فوقها بلا معدل منصوص عليه. حسبت لك 72 ساعة — وهي سقفك على كل حال.</div>'
+      : '');
+}
+document.getElementById("modelHours").addEventListener("input", modelCalc);
+document.getElementById("modelReps").addEventListener("input", modelCalc);
+
+/* ============================================================
+   متى أصل لهدفي — ص 126–139
+   ============================================================ */
+var PROGRAMS = {
+  "16": {name:"16:8 يوميًا",        lo:1, hi:4, desc:"نتائجه بطيئة جدًا، خصوصًا بدون نشاط رياضي", fast:16, daily:true},
+  "18": {name:"18:6 يوميًا",        lo:2, hi:5, desc:"نتائج جيدة",   fast:18, daily:true},
+  "20": {name:"20:4 يوميًا",        lo:4, hi:6, desc:"نتائج سريعة",  fast:20, daily:true},
+  "22": {name:"22:2 يوميًا",        lo:4, hi:7, desc:"أقوى البرامج اليومية — نتائجه دائمًا أفضل من 18:6", fast:22, daily:true},
+  "36": {name:"36 ساعة × 3 أسبوعيًا", lo:null, hi:null, desc:"المستوى الثاني — الرقم هنا من حساب مستويات ص 135 (دهون صافية)، وليس نطاق ميزان من الكتاب", fast:36, daily:false}
+};
+function goalCalc(){
+  var w = num("gW",95), t = num("gT",80);
+  var key = document.getElementById("gP").value;
+  var pr = PROGRAMS[key];
+  var diff = w - t;
+  var out = document.getElementById("gOut");
+
+  if(diff <= 0){
+    out.innerHTML = '<div class="lbl">هدفك</div><div class="big">وصلت</div>' +
+      '<div class="steps"><div class="stepline"><span class="steptxt">وزنك المستهدف يساوي وزنك الحالي أو أعلى منه. ' +
+      'لو هدفك المحافظة، راجع قسم المحافظة على الوزن.</span></div></div>';
+    return;
+  }
+
+  /* الدهون الصافية حسب مستويات ص 135 */
+  var pureMonthly = pr.daily
+      ? fatAt(pr.fast) * 30 / 1000
+      : fatAt(pr.fast) * 12 / 1000;
+  var lo = pr.lo, hi = pr.hi;
+  if(lo == null){ lo = hi = pureMonthly; }   /* برنامج بلا نطاق في الكتاب: نستخدم الحساب */
+  var mLo = diff / hi, mHi = diff / lo;
+  var ceilMonths = diff / 10;
+
+  out.innerHTML =
+    '<div class="lbl">المدة المتوقعة لخسارة ' + AR(diff) + ' كجم على ' + esc(pr.name) + '</div>' +
+    '<div class="big">' + (mLo === mHi ? '≈ ' + AR(Math.round(mLo*10)/10) : AR(Math.round(mLo*10)/10) + ' – ' + AR(Math.round(mHi*10)/10)) + ' شهرًا</div>' +
+    '<div class="steps">' +
+      step(1, AR(w) + " − " + AR(t) + " = " + AR(diff), "كجم المطلوب نزولها") +
+      step(2, AR(diff) + " ÷ " + AR(Math.round(hi*100)/100) + " = " + AR(Math.round(mLo*10)/10), (mLo === mHi ? "شهرًا بمعدل الدهون الصافية" : "شهرًا في أسرع الحالات")) +
+      (mLo === mHi ? '' : step(3, AR(diff) + " ÷ " + AR(Math.round(lo*100)/100) + " = " + AR(Math.round(mHi*10)/10), "شهرًا في أبطأ الحالات")) +
+      step(4, AR(Math.round(pureMonthly*100)/100) + " كجم/شهر", "دهون صافية حسب مستويات ص 135 — رقم أقل لأنه لا يشمل الماء والأملاح") +
+    '</div>' +
+    '<p class="hint" style="margin-top:10px">' + esc(pr.desc) + '.</p>' +
+    (ceilMonths > mLo
+      ? '<div class="note warn" style="margin-top:10px"><b>انتبه للسقف:</b> الكتاب يقول إن تجاوز 8–10 كجم شهريًا صعب جدًا في أفضل الأحوال (ص 132). ' +
+        'فحتى بأفضل سيناريو، ' + AR(diff) + ' كجم تحتاج <b>' + AR(Math.round(ceilMonths*10)/10) + ' شهرًا على الأقل</b>.</div>'
+      : '');
+}
+["gW","gT","gP"].forEach(function(id){ document.getElementById(id).addEventListener("input", goalCalc); });
+document.getElementById("gP").addEventListener("change", goalCalc);
+
+
+/* ============================================================
+   v12 — خطتي: حاسبة واحدة بأرقام الكتاب (ص 135–137)
+   ============================================================ */
+var PL_FASTS = [22,24,32,36,48,60,72];
+var PL_MONTHS = [1,2,3,4,5,6];
+if(!DB.plan || typeof DB.plan !== "object") DB.plan = {fast:36, win:12, months:5, w:""};
+function clampN(v, lo, hi, d){ v = parseFloat(v); if(!isFinite(v)) return d; return Math.max(lo, Math.min(hi, v)); }
+function tierParts(h){
+  var out = [];
+  DB.tiers.forEach(function(t){
+    var ov = Math.min(h, t.to) - t.from;
+    if(ov > 0 && t.rate > 0) out.push({hrs:ov, rate:t.rate});
+  });
+  return out;
+}
+function tierExpr(h){
+  var p = tierParts(h);
+  if(!p.length) return "0";
+  return p.map(function(x){ return "(" + AR(x.hrs) + " × " + x.rate + ")"; }).join(" + ");
+}
+/* نفس طريقة الكتاب: اليومي × 30 يومًا (ص 136)، والمتقطع أسبوعيًا × 4 أسابيع (ص 137) */
+function planFor(fast, win){
+  var per = fatAt(fast), cyc = fast + win, daily = (cyc === 24);
+  var tms = Math.max(1, Math.floor(168 / cyc));
+  var week = per * tms;
+  var month = daily ? per * 30 : week * 4;
+  return {per:per, cyc:cyc, daily:daily, times:tms, week:week, month:month};
+}
+function planChips(){
+  var f = DB.plan.fast, m = DB.plan.months;
+  document.querySelectorAll("#plFastChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", String(parseInt(c.getAttribute("data-v"),10) === f));
+  });
+  document.querySelectorAll("#plMonChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", String(parseInt(c.getAttribute("data-v"),10) === m));
+  });
+}
+function planCalc(){
+  var fast = DB.plan.fast, win = DB.plan.win, months = DB.plan.months;
+  var w = parseFloat(DB.plan.w);
+  var p = planFor(fast, win);
+  var totalG = p.month * months, kg = totalG / 1000;
+  var hasW = isFinite(w) && w > 0;
+  var n = 1, st = "";
+  st += step(n++, tierExpr(fast) + " = " + grp(p.per), "غرام دهون في الصيام الواحد");
+  if(p.daily){
+    st += step(n++, grp(p.per) + " × 30 = " + grp(p.month), "غرام بالشهر، لأنه صيام يومي (ص 136)");
+  }else{
+    st += step(n++, "168 ÷ (" + fast + " + " + win + ") = " + p.times, times(p.times) + " بالأسبوع");
+    st += step(n++, p.times + " × " + grp(p.per) + " = " + grp(p.week), "غرام بالأسبوع");
+    st += step(n++, grp(p.week) + " × 4 = " + grp(p.month), "غرام بالشهر (ص 137)");
+  }
+  st += step(n++, grp(p.month) + " × " + months + " = " + grp(totalG), "غرام = " + AR3(kg) + " كغ في " + months + " شهور");
+  if(hasW) st += step(n++, AR(w) + " − " + AR3(kg) + " = " + AR3(w - kg), "وزنك بعد " + months + " شهور");
+
+  var rows = "";
+  for(var i=1;i<=months;i++){
+    var k = p.month * i / 1000;
+    rows += "<tr" + (i===months?' class="pick"':"") + "><td>" + i + "</td><td>" + AR3(k) + " كغ</td>" +
+            (hasW ? "<td>" + AR(Math.round((w-k)*10)/10) + " كغ</td>" : "") + "</tr>";
+  }
+  document.getElementById("plOut").innerHTML =
+    '<div class="hero">' +
+      '<div class="lbl">صيام ' + fast + ' ساعة مع نافذة ' + win + ' · ' + months + ' شهور</div>' +
+      '<div class="big">− ' + AR(Math.round(kg*100)/100) + ' كغ دهون</div>' +
+      (hasW ? '<div class="sub">من ' + AR(w) + ' إلى <b>' + AR(Math.round((w-kg)*10)/10) + ' كغ</b></div>' : '') +
+      '<div class="herogrid">' +
+        '<div><b>' + grp(p.per) + ' غ</b><span>كل صيام</span></div>' +
+        '<div><b>' + (p.daily ? "يوميًا" : times(p.times)) + '</b><span>' + (p.daily ? "كل يوم" : "بالأسبوع") + '</span></div>' +
+        '<div><b>' + AR3(p.month/1000) + ' كغ</b><span>بالشهر</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="result ember"><div class="lbl">الحساب خطوة بخطوة</div><div class="steps">' + st + '</div></div>' +
+    '<div class="tablewrap mt"><table class="compact"><thead><tr><th>الشهر</th><th>الدهون المحروقة</th>' +
+      (hasW ? '<th>وزنك</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (fast === 60 ? '<div class="note info mt"><b>ملاحظة:</b> مثال الـ60 ساعة مطبوع في الكتاب 426 غ (ص 136)، وحسابه بمستويات ص 135 نفسها يعطي 440 غ.</div>' : '') +
+    '<p class="hint mt">هذا حساب الدهون الصافية بمستويات الدكتور. الميزان ينزل أكثر في البداية بسبب الماء والأملاح، والكتاب يحدد السقف بـ 8–10 كغ شهريًا (ص 132).</p>';
+
+  /* المقارنة */
+  document.getElementById("plCmpH").textContent = "بعد " + months + " شهور";
+  var list = PL_FASTS.slice(); if(list.indexOf(fast) === -1){ list.push(fast); list.sort(function(a,b){return a-b;}); }
+  document.getElementById("plCmp").innerHTML = list.map(function(f){
+    var q = planFor(f, win);
+    return '<tr data-f="' + f + '"' + (f===fast?' class="pick"':'') + ' style="cursor:pointer"><td>' + f + ' ساعة</td><td>' +
+      (q.daily ? "يوميًا" : q.times) + '</td><td>' + grp(q.month) + '</td><td>' + AR3(q.month*months/1000) + ' كغ</td></tr>';
+  }).join("");
+  planSessions();
+}
+function planSessions(){
+  var el = document.getElementById("plStart"), box = document.getElementById("plSess");
+  var d = el.value ? new Date(el.value) : null;
+  if(!d || isNaN(d.getTime())){ box.innerHTML = '<p class="hint">اختر وقت البداية.</p>'; return; }
+  var p = planFor(DB.plan.fast, DB.plan.win), H = 3600000, html = "";
+  var cnt = p.daily ? 3 : p.times;
+  for(var i=0;i<cnt;i++){
+    var a = new Date(d.getTime() + i * p.cyc * H);
+    var b = new Date(a.getTime() + DB.plan.fast * H);
+    html += '<div class="sess"><b>الصيام ' + (i+1) + '</b><span>يبدأ ' + esc(fmtDateTime(a)) + '</span><span>← تفطر ' + esc(fmtDateTime(b)) + '</span></div>';
+  }
+  if(p.daily) html += '<p class="hint">وهكذا كل يوم بنفس التوقيت.</p>';
+  box.innerHTML = html;
+}
+function planSet(k, v){ DB.plan[k] = v; save(); planChips(); planCalc(); }
+(function planInit(){
+  var fc = document.getElementById("plFastChips"), mc = document.getElementById("plMonChips");
+  PL_FASTS.forEach(function(f){
+    var b = document.createElement("button"); b.className = "chip"; b.type = "button";
+    b.textContent = f; b.setAttribute("data-v", f);
+    b.onclick = function(){ document.getElementById("plFast").value = f; planSet("fast", f); };
+    fc.appendChild(b);
+  });
+  PL_MONTHS.forEach(function(m){
+    var b = document.createElement("button"); b.className = "chip"; b.type = "button";
+    b.textContent = m; b.setAttribute("data-v", m);
+    b.onclick = function(){ planSet("months", m); };
+    mc.appendChild(b);
+  });
+  DB.plan.fast = clampN(DB.plan.fast, 22, 72, 36);
+  DB.plan.win = clampN(DB.plan.win, 1, 24, 12);
+  DB.plan.months = clampN(DB.plan.months, 1, 12, 5);
+  document.getElementById("plFast").value = DB.plan.fast;
+  document.getElementById("plWin").value = DB.plan.win;
+  if(DB.plan.w) document.getElementById("plW").value = DB.plan.w;
+  var now = new Date(); now.setMinutes(0,0,0);
+  document.getElementById("plStart").value = toLocalInput(now);
+  document.getElementById("plFast").addEventListener("change", function(){
+    var v = Math.round(clampN(this.value, 22, 72, 36)); this.value = v; planSet("fast", v);
+  });
+  document.getElementById("plWin").addEventListener("change", function(){
+    var v = Math.round(clampN(this.value, 1, 24, 12)); this.value = v; planSet("win", v);
+  });
+  document.getElementById("plW").addEventListener("input", function(){ DB.plan.w = this.value; save(); planCalc(); });
+  document.getElementById("plStart").addEventListener("input", planSessions);
+  document.getElementById("plCmp").addEventListener("click", function(e){
+    var tr = e.target.closest ? e.target.closest("tr[data-f]") : null;
+    if(!tr) return;
+    var f = parseInt(tr.getAttribute("data-f"),10);
+    document.getElementById("plFast").value = f; planSet("fast", f);
+  });
+})();
+
+/* جرّب بنفسك */
+var QZ_H = [22,24,30,32,36,40,48,60,72], qzCur = null;
+if(!DB.quiz || typeof DB.quiz !== "object") DB.quiz = {ok:0, n:0};
+function qzScore(){ document.getElementById("qzScore").textContent = DB.quiz.n ? "صح " + DB.quiz.ok + " من " + DB.quiz.n : ""; }
+function qzNew(){
+  var h; do{ h = QZ_H[Math.floor(Math.random()*QZ_H.length)]; }while(h === qzCur && QZ_H.length > 1);
+  qzCur = h;
+  document.getElementById("qzQ").textContent = "كم غرام دهون يحرق صيام " + h + " ساعة؟";
+  document.getElementById("qzHint").textContent = "تلميح: احسب ساعات كل مستوى بعد الساعة 16، واضربها في معدله (7 ثم 10 ثم 12) واجمع.";
+  document.getElementById("qzAns").value = "";
+  document.getElementById("qzOut").innerHTML = "";
+  qzScore();
+}
+function qzCheck(){
+  var v = parseFloat(document.getElementById("qzAns").value);
+  if(!isFinite(v)){ document.getElementById("qzOut").innerHTML = '<p class="hint">اكتب جوابك أولًا.</p>'; return; }
+  var right = fatAt(qzCur), ok = Math.abs(v - right) < 0.5;
+  DB.quiz.n++; if(ok) DB.quiz.ok++; save(); qzScore();
+  document.getElementById("qzOut").innerHTML =
+    '<div class="note ' + (ok ? 'info' : 'warn') + ' mt"><b>' + (ok ? 'صح 🎉' : 'مو صح، الجواب ' + grp(right) + ' غ') + '</b></div>' +
+    '<div class="result ember"><div class="steps">' + step(1, tierExpr(qzCur) + " = " + grp(right), "غرام") + '</div></div>';
+}
+document.getElementById("qzCheck").onclick = qzCheck;
+document.getElementById("qzNext").onclick = qzNew;
+
+/* ---------- جدولة الأسبوع ---------- */
+var WEEK_H = 168;
+function schedule(fastH, winH){
+  var cyc = fastH + winH;
+  if(cyc <= 0) return null;
+  var raw = WEEK_H / cyc;
+  var times = Math.floor(raw);
+  var fastHours = times * fastH;
+  return {
+    cycle: cyc, raw: raw, times: times,
+    fastHours: fastHours,
+    pct: fastHours / WEEK_H * 100,
+    left: WEEK_H - times * cyc,
+    perSession: fatAt(fastH),
+    week: fatAt(fastH) * times,
+    month: fatAt(fastH) * times * 4,
+    perHour: fastH > 0 ? fatAt(fastH) / fastH : 0
+  };
+}
+function scheduleCalc(){
+  var f = num("scdFast",48), w = num("scdWin",12);
+  var s = schedule(f, w);
+  var out = document.getElementById("scdOut");
+  if(!s || s.times < 1){
+    out.innerHTML = '<div class="lbl">النتيجة</div><div class="big">لا تكتمل دورة</div>' +
+      '<div class="steps"><div class="stepline"><span class="steptxt">الدورة أطول من الأسبوع. قلّل مدة الصيام أو النافذة.</span></div></div>';
+    return;
+  }
+  out.innerHTML =
+    '<div class="lbl">صيام ' + AR0(f) + ' ساعة بنافذة ' + AR0(w) + ' ساعة</div>' +
+    '<div class="big">' + times(s.times) + ' في الأسبوع</div>' +
+    '<div class="steps">' +
+      step(1, AR0(f) + " + " + AR0(w) + " = " + AR0(s.cycle), "ساعة للدورة الواحدة = " + AR(Math.round(s.cycle/24*10)/10) + " يوم") +
+      step(2, "168 ÷ " + AR0(s.cycle) + " = " + AR(Math.round(s.raw*100)/100), "دورة تدخل في الأسبوع") +
+      step(3, "⌊" + AR(Math.round(s.raw*100)/100) + "⌋ = " + AR0(s.times), "دورات كاملة — الكسر لا يُحتسب") +
+      step(4, AR0(s.times) + " × " + AR0(s.perSession) + " = " + grp(s.week), "غرامًا أسبوعيًا") +
+      step(5, grp(s.week) + " × 4 = " + grp(s.month), "غرامًا شهريًا = " + AR3(s.month/1000) + " كجم") +
+    '</div>' +
+    '<p class="hint" style="margin-top:10px">' +
+      'تصوم <b>' + AR0(s.fastHours) + ' ساعة</b> من 168، أي ' + AR0(s.pct) + '٪ من أسبوعك، ' +
+      'ويبقى لك <b>' + AR0(s.left) + ' ساعة</b> (' + AR(Math.round(s.left/24*10)/10) + ' يوم) أكل اعتيادي خارج النوافذ.' +
+    '</p>';
+}
+["scdFast","scdWin"].forEach(function(id){ document.getElementById(id).addEventListener("input", scheduleCalc); });
+
+/* ---------- اختبار المطابقة مع ص 137 ---------- */
+function proofCheck(){
+  var s = schedule(36, 12);
+  var rows = [
+    ["صيام 36 ساعة بنافذة 12 ساعة، مكرر", "3 مرات أسبوعيًا", String(s.times) + " مرات", s.times === 3],
+    ["خسارة الجلسة الواحدة", "176 غرامًا", String(s.perSession) + " غرامًا", s.perSession === 176],
+    ["3 × 176", "528 غرامًا", String(s.week) + " غرامًا", s.week === 528],
+    ["528 × 4 أسابيع", "2112 غرامًا", String(s.month) + " غرامًا", s.month === 2112]
+  ];
+  var allOk = rows.every(function(r){ return r[3]; });
+  document.getElementById("proofBody").innerHTML = rows.map(function(r){
+    return "<tr><td class=\"wrapcell\">" + esc(r[0]) + "</td><td><b>" + esc(r[1]) + "</b></td><td>" + esc(r[2]) + "</td>" +
+      '<td><span class="badge ' + (r[3] ? "done" : "part") + '">' + (r[3] ? "مطابق" : "مختلف") + "</span></td></tr>";
+  }).join("");
+  document.getElementById("proofNote").innerHTML = allOk
+    ? '<b style="color:var(--ok)">الأربعة مطابقة.</b> الحاسبة تعيد إنتاج مثال الكتاب بالضبط — لا تقريب ولا تدوير. ' +
+      'وما دامت تعطي 3 مرات حيث قال الكتاب 3، فقاعدة «168 ÷ الدورة» هي القاعدة نفسها التي بنى عليها.'
+    : '<b style="color:var(--warn)">فيه اختلاف.</b> غالبًا غيّرت معدلات المستويات في قسم المعادلات. أرجعها إلى 7 و10 و12 ليعود التطابق.';
+}
+
+/* ---------- جدول المقارنة ---------- */
+function scheduleCompare(){
+  var w = 12;
+  var rows = [22,36,42,48,60,72].map(function(f){
+    var s = schedule(f, w);
+    return {f:f, s:s};
+  });
+  var best = rows.reduce(function(a,b){ return b.s.week > a.s.week ? b : a; });
+  var mine = rows.filter(function(r){ return r.f === 36 || r.f === 48; });
+
+  document.getElementById("scdCmpBody").innerHTML = rows.map(function(r){
+    var s = r.s;
+    return "<tr" + (r.f === 48 ? ' style="background:var(--ember-soft)"' : '') + ">" +
+      "<td><b>" + AR0(r.f) + " س</b></td>" +
+      "<td>" + AR0(s.cycle) + " س</td>" +
+      "<td>" + AR0(s.times) + "</td>" +
+      "<td>" + AR0(s.fastHours) + " س</td>" +
+      "<td>" + AR0(s.pct) + "٪</td>" +
+      "<td><b>" + grp(s.week) + " غ</b></td>" +
+      "<td>" + AR3(s.month/1000) + " كجم</td>" +
+      "<td>" + AR(Math.round(s.perHour*100)/100) + "</td></tr>";
+  }).join("");
+
+  var a = mine[0].s, b = mine[1].s;
+  document.getElementById("scdCmpNote").innerHTML =
+    "<b>لاحظ المفارقة:</b> صيام 48 ساعة مرتين يعطي <b>" + grp(b.week) + " غرامًا</b> أسبوعيًا بـ" + AR0(b.fastHours) + " ساعة صيام، " +
+    "بينما 36 ساعة ثلاث مرات يعطي " + grp(a.week) + " غرامًا بـ" + AR0(a.fastHours) + " ساعة. " +
+    "أي <b>" + AR0(a.fastHours - b.fastHours) + " ساعة صيام أقل و" + AR0(b.week - a.week) + " غرامًا أكثر</b>. " +
+    "السبب أن الجلسة الأطول تقضي وقتًا أكبر في المستويات ذات المعدل الأعلى — كفاءة الساعة ترتفع من " +
+    AR(Math.round(a.perHour*100)/100) + " إلى " + AR(Math.round(b.perHour*100)/100) + " غرامًا.";
+}
+
+/* ============================================================
+   معادلة الدهون — العجز الحراري
+   ============================================================ */
+function workedExamples(){
+  var f = 7700;
+  var out = [];
+  [[500,30],[1000,30]].forEach(function(c, i){
+    var tot = c[0]*c[1], kg = Math.round(tot/f*100)/100;
+    out.push('<div class="result"' + (i ? ' style="margin-top:10px"' : '') + '>' +
+      '<div class="lbl">مثال ' + AR0(i+1) + ' — عجز ' + AR0(c[0]) + ' سعرة يوميًا لمدة ' + AR0(c[1]) + ' يومًا</div>' +
+      '<div class="big">' + AR(kg) + ' كجم</div>' +
+      '<div class="steps">' +
+        'العجز الكلي: <code>' + c[0] + ' × ' + c[1] + ' = ' + AR0(tot) + '</code> سعرة<br>' +
+        'المكافئ النظري: <code>' + AR0(tot) + ' ÷ 7700 = ' + AR(kg) + '</code> كجم' +
+      '</div></div>');
+  });
+  var g = 5, days = 30, need = g*f, per = need/days;
+  out.push('<div class="result ember" style="margin-top:10px">' +
+    '<div class="lbl">مثال 3 — بالاتجاه العكسي: هدف 5 كجم خلال 30 يومًا</div>' +
+    '<div class="big">' + AR0(per) + ' سعرة يوميًا</div>' +
+    '<div class="steps">' +
+      'الطاقة المكافئة: <code>5 × 7700 = ' + AR0(need) + '</code> سعرة<br>' +
+      'العجز اليومي اللازم: <code>' + AR0(need) + ' ÷ 30 = ' + AR0(per) + '</code> سعرة/يوم<br>' +
+      '<b>هذا حساب رياضي فقط.</b> عجز بهذا الحجم كبير جدًا، وغالبًا غير مناسب ولا يُلتزم به، ونزول الوزن الفعلي لا يتبع المعادلة بدقة.' +
+    '</div></div>');
+  document.getElementById("workedBox").innerHTML = out.join("");
+}
+
+var defMode = "toKg";
+document.querySelectorAll("#defModeChips .chip").forEach(function(c){
+  c.onclick = function(){
+    defMode = c.getAttribute("data-m");
+    document.querySelectorAll("#defModeChips .chip").forEach(function(x){
+      x.setAttribute("aria-pressed", String(x === c));
+    });
+    document.getElementById("defToKg").hidden   = (defMode !== "toKg");
+    document.getElementById("defToKcal").hidden = (defMode !== "toKcal");
+    deficit();
+  };
+});
+
+function deficit(){
+  var f = num("dFactor",7700); if(f <= 0) f = 7700;
+  var w = num("dWeight",0);
+  var html;
+
+  if(defMode === "toKg"){
+    var k = num("dKcal",500), d = num("dDays",30);
+    var adh = Math.min(100, Math.max(10, num("dAdh",100)));
+    var total = k*d, eff = total*(adh/100), kg = eff/f;
+    html = '<div class="lbl">مكافئ نظري لفقدان الدهون</div>' +
+      '<div class="big">' + AR(kg) + ' كجم</div>' +
+      '<div class="steps">' +
+        '١ — العجز الكلي: <code>' + AR0(k) + ' × ' + AR0(d) + ' = ' + AR0(total) + '</code> سعرة<br>' +
+        (adh < 100 ? '٢ — بعد التزام ' + AR0(adh) + '٪: <code>' + AR0(total) + ' × ' + (adh/100) + ' = ' + AR0(eff) + '</code> سعرة<br>' : '') +
+        (adh < 100 ? '٣' : '٢') + ' — التحويل: <code>' + AR0(eff) + ' ÷ ' + AR0(f) + ' = ' + AR(kg) + '</code> كجم' +
+        (w > 0 ? '<br>نسبة من وزنك الحالي: <b>' + AR(kg/w*100) + '٪</b>' : '') +
+        '<br>بالوتيرة نفسها: <b>' + AR(kg/d*7) + ' كجم أسبوعيًا</b>' +
+      '</div>';
+  } else {
+    var goal = num("dGoalKg",5), gd = num("dGoalDays",30);
+    if(gd < 1) gd = 1;
+    var need = goal*f, per = need/gd;
+    var verdict = per > 1000 ? '<b>عجز كبير جدًا.</b> صعب الالتزام به، وقد يكون غير آمن، ويزيد نسبة ما يُفقد من العضل.'
+                : per > 750  ? 'عجز مرتفع. يحتاج تخطيطًا للبروتين والنشاط حتى لا يأتي جزء منه من العضل.'
+                : per > 300  ? 'عجز في النطاق المعتاد للتخطيط.'
+                :              'عجز بسيط. الوتيرة بطيئة لكنها عادة أسهل في الاستمرار.';
+    html = '<div class="lbl">العجز اليومي النظري اللازم</div>' +
+      '<div class="big">' + AR0(per) + ' سعرة/يوم</div>' +
+      '<div class="steps">' +
+        '١ — الطاقة المكافئة للهدف: <code>' + AR(goal) + ' × ' + AR0(f) + ' = ' + AR0(need) + '</code> سعرة<br>' +
+        '٢ — توزيعها على المدة: <code>' + AR0(need) + ' ÷ ' + AR0(gd) + ' = ' + AR0(per) + '</code> سعرة/يوم<br>' +
+        'أي <b>' + AR(goal/gd*7) + ' كجم أسبوعيًا</b>' +
+        (w > 0 ? ' · <b>' + AR(goal/w*100) + '٪</b> من وزنك الحالي' : '') +
+        '<br>' + verdict +
+      '</div>';
+  }
+  document.getElementById("dOut").innerHTML = html;
+}
+
+function scenarios(){
+  var f = num("dFactor",7700); if(f <= 0) f = 7700;
+  var w = num("dWeight",0);
+  var d = num("scDays",90); if(d < 1) d = 1;
+  var names = ["أ","ب","ج"];
+  var best = null;
+  var rows = [1,2,3].map(function(i){
+    var k = num("sc"+i+"k",0);
+    var tot = k*d, kg = tot/f;
+    if(!best || kg > best.kg) best = {n:names[i-1], kg:kg, k:k};
+    return "<tr>" +
+      "<td><b>" + names[i-1] + "</b></td>" +
+      "<td>" + AR0(k) + " سعرة</td>" +
+      "<td>" + AR0(d) + "</td>" +
+      "<td>" + AR0(tot) + " سعرة</td>" +
+      "<td><b>" + AR(kg) + " كجم</b></td>" +
+      "<td>" + (w > 0 ? AR(kg/w*100) + "٪" : "—") + "</td>" +
+      "<td>" + AR(kg/d*7) + " كجم</td>" +
+      "</tr>";
+  });
+  document.getElementById("scBody").innerHTML = rows.join("");
+  var a = num("sc1k",0)*d/f, c = num("sc3k",0)*d/f;
+  document.getElementById("scNote").innerHTML =
+    "الفرق بين السيناريو أ والسيناريو ج على مدى " + AR0(d) + " يومًا هو <b>" + AR(Math.abs(c-a)) +
+    " كجم</b> نظريًا. السيناريو الذي تلتزم به فعليًا يتفوّق على السيناريو الأفضل على الورق.";
+}
+["dKcal","dDays","dAdh","dGoalKg","dGoalDays"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", deficit);
+});
+["dFactor","dWeight"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){ deficit(); scenarios(); });
+});
+["sc1k","sc2k","sc3k","scDays"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", scenarios);
+});
+
+/* ============================================================
+   النوافذ
+   ============================================================ */
+var PATTERNS = [[12,12],[14,10],[16,8],[18,6],[20,4],[22,2]];
+(function buildPatterns(){
+  var box = document.getElementById("patternChips");
+  PATTERNS.forEach(function(p){
+    var b = document.createElement("button");
+    b.className="chip"; b.type="button"; b.textContent = p[0] + ":" + p[1];
+    b.setAttribute("aria-pressed", String(p[0]===22));
+    b.onclick = function(){
+      document.getElementById("wFast").value = p[0];
+      document.getElementById("wEat").value = p[1];
+      box.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c===b)); });
+      windowCalc();
+    };
+    box.appendChild(b);
+  });
+})();
+function windowCalc(){
+  var f = num("wFast",16), e = num("wEat",8), meals = Math.max(1, Math.round(num("wMeals",2)));
+  var st = parseHM(document.getElementById("wStart").value);
+  if(st === null){ document.getElementById("wOut").innerHTML = '<div class="lbl">أدخل وقت بداية صحيح</div>'; return; }
+
+  var sum = f + e;
+  var warn = "";
+  if(Math.abs(sum - 24) > 0.01){
+    warn = '<div class="note warn" style="margin-top:10px"><b>تنبيه:</b> مجموع الصيام والأكل = ' + AR(sum) +
+      ' ساعة وليس 24. الجدول أدناه محسوب على النافذة كما أدخلتها، فلن تتكرر دورة يومية ثابتة.</div>';
+  }
+
+  var eatEnd = st + e*60;
+  var fastEnd = eatEnd + f*60;
+  var crosses = eatEnd >= 1440;
+
+  var mealsHtml = "";
+  if(e > 0){
+    var gap = meals > 1 ? (e*60)/(meals-1) : 0;
+    var list = [];
+    for(var i=0;i<meals;i++){ list.push("الوجبة " + AR0(i+1) + ": " + hhmm(st + (meals>1 ? gap*i : e*30))); }
+    mealsHtml = '<br>توزيع مقترح — ' + list.join(" · ");
+  }
+
+  document.getElementById("wOut").innerHTML =
+    '<div class="lbl">دورتك اليومية</div>' +
+    '<div class="big" style="font-size:1.12rem">نافذة الأكل ' + hhmm(st) + ' ← ' + hhmm(eatEnd) + '</div>' +
+    '<div class="steps">' +
+      'الصيام يبدأ: <code>' + hhmm(eatEnd) + '</code> وينتهي: <code>' + hhmm(fastEnd) + '</code><br>' +
+      'مدة الأكل ' + AR(e) + ' ساعة · مدة الصيام ' + AR(f) + ' ساعة' +
+      (crosses ? '<br><b>نافذة الأكل تعبر منتصف الليل.</b>' : '') +
+      mealsHtml +
+    '</div>' + warn;
+}
+["wFast","wEat","wStart","wMeals"].forEach(function(id){ document.getElementById(id).addEventListener("input", windowCalc); });
+
+function sleepCalc(){
+  var a = parseHM(document.getElementById("sLast").value);
+  var b = parseHM(document.getElementById("sSleep").value);
+  if(a===null || b===null){ document.getElementById("sOut").innerHTML = '<div class="lbl">أدخل وقتين صحيحين</div>'; return; }
+  var gap = b - a; if(gap < 0) gap += 1440;
+  var hrs = gap/60;
+  var verdict = hrs < 2 ? "فاصل قصير — الأكل قريب جدًا من النوم، وقد يؤثر في جودة النوم."
+              : hrs < 3 ? "فاصل مقبول، ويمكن توسيعه قليلًا."
+              : "فاصل مريح بين آخر وجبة والنوم.";
+  document.getElementById("sOut").innerHTML =
+    '<div class="lbl">الفاصل بين آخر وجبة والنوم</div>' +
+    '<div class="big">' + AR(hrs) + ' ساعة</div>' +
+    '<div class="steps">' + esc(verdict) + '</div>';
+}
+["sLast","sSleep"].forEach(function(id){ document.getElementById(id).addEventListener("input", sleepCalc); });
+
+/* ============================================================
+   البروتين
+   ============================================================ */
+function proteinCalc(){
+  var w = num("pW",100), r = num("pR",1.5), m = Math.max(1, Math.round(num("pM",2)));
+  var tot = w*r, per = tot/m;
+  document.getElementById("pOut").innerHTML =
+    '<div class="lbl">البروتين اليومي</div><div class="big">' + AR(tot) + ' غرام</div>' +
+    '<div class="steps">' +
+      '<code>' + AR(w) + ' × ' + AR(r) + ' = ' + AR(tot) + '</code> غرام يوميًا<br>' +
+      'على ' + AR0(m) + ' وجبة: <b>' + AR(per) + ' غرام</b> لكل وجبة<br>' +
+      'للمقارنة — هذا يعادل تقريبًا ' + AR0(tot/25) + ' حصة بروتين بحجم 25 غرامًا (صدر دجاج متوسط ≈ 30 غ، بيضة ≈ 6 غ)' +
+    '</div>';
+}
+["pW","pR","pM"].forEach(function(id){ document.getElementById(id).addEventListener("input", proteinCalc); });
+
+/* ============================================================
+   التواريخ والستريك
+   ============================================================ */
+function dayKey(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function midnight(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+/* كل جلسة لازم يكون لها start و end كاملين */
+function migrateLog(){
+  var changed = false;
+  DB.log.forEach(function(r){
+    if(!r.start){
+      var base = r.date ? new Date(r.date + "T00:00") : new Date();
+      if(isNaN(base.getTime())) base = new Date();
+      r.start = toLocalInput(base);
+      changed = true;
+    }
+    if(!r.end){
+      var s = new Date(r.start);
+      var h = Number(r.actual);
+      r.end = toLocalInput(new Date(s.getTime() + (isFinite(h) ? h : 0)*3600000));
+      changed = true;
+    }
+    if(!r.date) r.date = String(r.start).slice(0,10);
+  });
+  if(changed) save();
+}
+
+function sessionSpan(r){
+  var s = new Date(r.start), e = new Date(r.end);
+  if(isNaN(s.getTime())) return null;
+  if(isNaN(e.getTime()) || e < s) e = s;
+  return {s:s, e:e};
+}
+function sessionDays(r){
+  var sp = sessionSpan(r);
+  if(!sp) return 0;
+  return Math.round((midnight(sp.e) - midnight(sp.s)) / 86400000) + 1;
+}
+
+/* خريطة الأيام المغطاة: 1 = مغطى، 2 = من صيام يتجاوز 36 ساعة */
+function coveredDays(includeLive){
+  var map = {};
+  function mark(s, e, level){
+    var cur = midnight(s), last = midnight(e), guard = 0;
+    while(cur <= last && guard++ < 400){
+      var k = dayKey(cur);
+      if(!map[k] || level > map[k]) map[k] = level;
+      cur = new Date(cur.getTime() + 86400000);
+    }
+  }
+  DB.log.forEach(function(r){
+    var sp = sessionSpan(r);
+    if(!sp) return;
+    mark(sp.s, sp.e, (Number(r.actual) > 36) ? 2 : 1);
+  });
+  if(includeLive && DB.start){
+    var now = Date.now();
+    mark(new Date(DB.start), new Date(now), ((now - DB.start)/3600000 > 36) ? 2 : 1);
+  }
+  return map;
+}
+
+function streakInfo(){
+  var map = coveredDays(true);
+  var keys = Object.keys(map).sort();
+  if(!keys.length) return {current:0, longest:0, total:0, long36:0, map:map};
+
+  var d = midnight(new Date());
+  if(!map[dayKey(d)]) d = new Date(d.getTime() - 86400000);
+  var current = 0, guard = 0;
+  while(map[dayKey(d)] && guard++ < 3000){
+    current++;
+    d = new Date(d.getTime() - 86400000);
+  }
+
+  var longest = 1, run = 1;
+  for(var i = 1; i < keys.length; i++){
+    var prev = new Date(keys[i-1] + "T00:00"), now2 = new Date(keys[i] + "T00:00");
+    run = (Math.round((now2 - prev)/86400000) === 1) ? run + 1 : 1;
+    if(run > longest) longest = run;
+  }
+
+  var long36 = DB.log.filter(function(r){ return Number(r.actual) > 36; }).length;
+  if(DB.start && (Date.now() - DB.start)/3600000 > 36) long36++;
+
+  return {current:current, longest:longest, total:keys.length, long36:long36, map:map};
+}
+
+function renderStreak(){
+  var st = streakInfo();
+  document.getElementById("streakStats").innerHTML =
+    '<div class="stat"><dt>الستريك الحالي</dt><dd class="flame">' + AR0(st.current) + ' يوم</dd></div>' +
+    '<div class="stat"><dt>أطول ستريك</dt><dd class="flame">' + AR0(st.longest) + ' يوم</dd></div>' +
+    '<div class="stat"><dt>إجمالي أيام الصيام</dt><dd class="flame">' + AR0(st.total) + '</dd></div>' +
+    '<div class="stat"><dt>جلسات فوق 36 ساعة</dt><dd class="flame">' + AR0(st.long36) + '</dd></div>';
+
+  var today = midnight(new Date());
+  var cells = [];
+  for(var i = 34; i >= 0; i--){
+    var d = new Date(today.getTime() - i*86400000);
+    var k = dayKey(d);
+    var lvl = st.map[k] || 0;
+    cells.push('<i class="sq' + (lvl === 2 ? " on2" : lvl === 1 ? " on1" : "") + (i === 0 ? " today" : "") +
+      '" title="' + k + (lvl ? (lvl === 2 ? " — صيام فوق 36 ساعة" : " — يوم مغطى") : " — بدون صيام") + '"></i>');
+  }
+  document.getElementById("streakGrid").innerHTML = cells.join("");
+}
+
+/* ============================================================
+   السجل
+   ============================================================ */
+function fmtStamp(v){
+  var d = new Date(v);
+  if(isNaN(d.getTime())) return "—";
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function renderLog(){
+  var tb = document.getElementById("logBody");
+  var empty = document.getElementById("logEmpty");
+  if(!DB.log.length){
+    tb.innerHTML = ""; empty.hidden = false;
+    document.getElementById("logStats").innerHTML = "";
+    return;
+  }
+  empty.hidden = true;
+  tb.innerHTML = DB.log.map(function(r){
+    var done = r.target ? (Number(r.actual) >= Number(r.target)) : true;
+    var days = sessionDays(r);
+    return "<tr>" +
+      "<td>" + fmtStamp(r.start) + "</td>" +
+      "<td>" + fmtStamp(r.end) + "</td>" +
+      "<td>" + (r.actual!=="" ? AR(r.actual) : "—") + "</td>" +
+      "<td>" + (r.target!=="" ? AR0(r.target) : "—") + "</td>" +
+      '<td><span class="badge ' + (done?"done":"part") + '">' + (done?"مكتمل":"غير مكتمل") + "</span></td>" +
+      "<td>" + (days > 1 ? '<span class="badge long">' + AR0(days) + " أيام</span>" : AR0(days)) + "</td>" +
+      "<td>" + (r.weight!=="" ? AR(r.weight) : "—") + "</td>" +
+      "<td>" + (r.actual!=="" ? AR0(fatAt(Number(r.actual))) + " غ" : "—") + "</td>" +
+      "<td>" + (r.hunger!=="" ? AR0(r.hunger) : "—") + "</td>" +
+      "<td>" + (r.energy!=="" ? AR0(r.energy) : "—") + "</td>" +
+      "<td>" + (r.sleep!=="" ? AR(r.sleep) : "—") + "</td>" +
+      "<td>" + esc(r.sport || "—") + "</td>" +
+      '<td class="wrapcell">' + esc(r.note || "—") + "</td>" +
+      '<td><button class="btn danger sm" data-del="' + r.id + '">حذف</button></td>' +
+      "</tr>";
+  }).join("");
+  tb.querySelectorAll("[data-del]").forEach(function(b){
+    b.onclick = function(){
+      if(b.getAttribute("data-armed") === "1"){
+        var id = Number(b.getAttribute("data-del"));
+        DB.log = DB.log.filter(function(x){ return x.id !== id; });
+        save(); renderLog(); renderStreak(); return;
+      }
+      b.setAttribute("data-armed","1");
+      b.textContent = "أكّد الحذف";
+      setTimeout(function(){ if(b.isConnected){ b.removeAttribute("data-armed"); b.textContent = "حذف"; } }, 4000);
+    };
+  });
+
+  var done = DB.log.filter(function(r){ return !r.target || Number(r.actual) >= Number(r.target); }).length;
+  var totalH = DB.log.reduce(function(s,r){ return s + (Number(r.actual)||0); }, 0);
+  var totalFat = DB.log.reduce(function(s,r){ return s + fatAt(Number(r.actual)||0); }, 0);
+  var weights = DB.log.filter(function(r){ return r.weight !== "" && isFinite(Number(r.weight)); });
+  var delta = weights.length >= 2
+      ? (Number(weights[0].weight) - Number(weights[weights.length-1].weight))
+      : null;
+  document.getElementById("logStats").innerHTML =
+    '<div class="stat"><dt>الجلسات</dt><dd>' + AR0(DB.log.length) + '</dd></div>' +
+    '<div class="stat"><dt>مكتملة</dt><dd>' + AR0(done) + '</dd></div>' +
+    '<div class="stat"><dt>مجموع الساعات</dt><dd>' + AR(totalH) + '</dd></div>' +
+    '<div class="stat"><dt>دهون تقريبية</dt><dd>' + AR(totalFat/1000) + ' كجم</dd></div>' +
+    (delta !== null ? '<div class="stat"><dt>فرق الوزن المسجل</dt><dd>' + AR(delta) + ' كجم</dd></div>' : '');
+}
+
+document.getElementById("btnAddLog").onclick = function(){
+  var g = function(id){ return document.getElementById(id).value; };
+  var startVal = g("lStart");
+  var s = startVal ? new Date(startVal) : new Date();
+  if(isNaN(s.getTime())) s = new Date();
+  var hrs = parseFloat(g("lActual"));
+  if(!isFinite(hrs) || hrs < 0) hrs = 0;
+  DB.log.unshift({
+    id: Date.now(),
+    start: toLocalInput(s),
+    end: toLocalInput(new Date(s.getTime() + hrs*3600000)),
+    date: toLocalInput(s).slice(0,10),
+    actual: g("lActual"), target: g("lTarget"), weight: g("lWeight"),
+    hunger: g("lHunger"), energy: g("lEnergy"), sleep: g("lSleep"),
+    sport: g("lSport"), note: g("lNote")
+  });
+  save(); renderLog(); renderStreak();
+  ["lActual","lTarget","lWeight","lHunger","lEnergy","lSleep","lNote"].forEach(function(id){
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("lStart").value = toLocalInput(new Date());
+};
+
+/* تصدير واستيراد */
+var ioMode = "export";
+function openIO(title, label, text, importMode){
+  ioMode = importMode ? "import" : "export";
+  document.getElementById("ioPanel").hidden = false;
+  document.getElementById("ioTitle").textContent = title;
+  document.getElementById("ioLabel").textContent = label;
+  document.getElementById("ioText").value = text;
+  document.getElementById("ioDoImport").hidden = !importMode;
+  document.getElementById("ioDownload").hidden = !!importMode;
+  document.getElementById("ioMsg").textContent = "";
+  document.getElementById("ioPanel").scrollIntoView({behavior:"smooth", block:"center"});
+}
+document.getElementById("ioClose").onclick = function(){ document.getElementById("ioPanel").hidden = true; };
+
+function toCSV(){
+  var head = ["بداية الصيام","نهاية الصيام","عدد الأيام المغطاة","المدة الفعلية","المدة المستهدفة",
+              "الوزن","الجوع","الطاقة","النوم","الرياضة","ملاحظات","دهون نموذج الكتاب غ"];
+  var rows = DB.log.map(function(r){
+    return [fmtStamp(r.start), fmtStamp(r.end), sessionDays(r), r.actual, r.target,
+            r.weight, r.hunger, r.energy, r.sleep, r.sport, r.note,
+            Math.round(fatAt(Number(r.actual)||0))];
+  });
+  return "﻿" + [head].concat(rows).map(function(row){
+    return row.map(function(c){
+      c = String(c==null?"":c);
+      return /[",\n]/.test(c) ? '"' + c.replace(/"/g,'""') + '"' : c;
+    }).join(",");
+  }).join("\n");
+}
+document.getElementById("btnExportCsv").onclick = function(){
+  if(!DB.log.length){ openIO("تصدير CSV","السجل فارغ","",false); return; }
+  openIO("تصدير CSV", "انسخ النص أو نزّله كملف، ثم افتحه في Excel أو Numbers", toCSV(), false);
+  document.getElementById("ioDownload").setAttribute("data-name","fasting-log.csv");
+  document.getElementById("ioDownload").setAttribute("data-type","text/csv;charset=utf-8");
+};
+document.getElementById("btnExportJson").onclick = function(){
+  openIO("نسخة احتياطية JSON", "انسخ النص كاملًا واحفظه. تقدر تستورده لاحقًا في أي نسخة من هذا الملف",
+         JSON.stringify({v:2, goal:DB.goal, tiers:DB.tiers, log:DB.log, peaks:DB.peaks}, null, 2), false);
+  document.getElementById("ioDownload").setAttribute("data-name","fasting-backup.json");
+  document.getElementById("ioDownload").setAttribute("data-type","application/json");
+};
+document.getElementById("btnImport").onclick = function(){
+  openIO("استيراد نسخة احتياطية", "الصق محتوى ملف JSON هنا ثم اضغط «استورد الآن»", "", true);
+};
+document.getElementById("ioCopy").onclick = function(){
+  var ta = document.getElementById("ioText");
+  var msg = document.getElementById("ioMsg");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(function(){ msg.textContent = "تم النسخ."; })
+      .catch(function(){ ta.select(); msg.textContent = "حدّدنا النص — انسخه يدويًا."; });
+  } else { ta.select(); msg.textContent = "حدّدنا النص — انسخه يدويًا."; }
+};
+/* حفظ الملفات: عبر منصة Claude على الرابط، وعبر المتصفح عند فتح الملف محليًا */
+var DL = null;
+if(window.claude && typeof window.claude.use === "function"){
+  try{
+    window.claude.use("downloads").then(function(api){ DL = api; }).catch(function(){ DL = null; });
+  }catch(e){ DL = null; }
+}
+var DL_ERR = {
+  declined:"ألغيت الحفظ.",
+  rate_limited:"فيه طلب حفظ مفتوح — انتظر لحظة وأعد المحاولة.",
+  too_large:"الملف أكبر من المسموح — صدّر على دفعات أو استخدم «نسخ».",
+  rejected_extension:"صيغة الملف غير مسموحة هنا — استخدم «نسخ»."
+};
+document.getElementById("ioDownload").onclick = function(){
+  var btn = this;
+  var name = btn.getAttribute("data-name") || "export.txt";
+  var type = btn.getAttribute("data-type") || "text/plain;charset=utf-8";
+  var text = document.getElementById("ioText").value;
+  var msg = document.getElementById("ioMsg");
+  if(!text){ msg.textContent = "لا يوجد شيء لتنزيله."; return; }
+
+  if(DL && typeof DL.save === "function"){
+    msg.textContent = "بانتظار تأكيدك…";
+    DL.save({filename:name, data:text}).then(function(){
+      msg.textContent = "تم الحفظ.";
+    }).catch(function(err){
+      var code = err && err.code;
+      msg.textContent = DL_ERR[code] || "تعذّر الحفظ — استخدم «نسخ».";
+    });
+    return;
+  }
+  try{
+    var blob = new Blob([text], {type:type});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    msg.textContent = "إذا لم يبدأ التنزيل، استخدم «نسخ».";
+  }catch(e){ msg.textContent = "التنزيل غير متاح هنا — استخدم «نسخ»."; }
+};
+document.getElementById("ioDoImport").onclick = function(){
+  var msg = document.getElementById("ioMsg");
+  try{
+    var o = JSON.parse(document.getElementById("ioText").value);
+    if(!o || !Array.isArray(o.log)) throw new Error("bad");
+    DB.log = o.log;
+    if(Array.isArray(o.peaks)) DB.peaks = o.peaks;
+    if(Array.isArray(o.tiers) && o.tiers.length) DB.tiers = o.tiers;
+    if(typeof o.goal === "number") DB.goal = o.goal;
+    migrateLog();
+    save(); renderLog(); renderStreak(); renderPeaks(); renderTiers(); modelCalc(); renderHours(); setGoal(DB.goal);
+    msg.textContent = "تم الاستيراد: " + AR0(DB.log.length) + " جلسة.";
+  }catch(e){ msg.textContent = "النص ليس نسخة احتياطية صالحة."; }
+};
+
+/* ============================================================
+   النصائح
+   ============================================================ */
+function tipHTML(t){
+  return '<div class="tip"><div class="cat">' + esc(t.c) + '</div><div class="txt">' + esc(t.t) + '</div></div>';
+}
+function showTips(){
+  var pool = TIPS.slice();
+  for(var i = pool.length-1; i > 0; i--){
+    var j = Math.floor(Math.random()*(i+1)); var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  document.getElementById("tipBox").innerHTML = pool.slice(0,3).map(tipHTML).join("");
+}
+document.getElementById("tipNext").onclick = showTips;
+document.getElementById("tipAll").onclick = function(){
+  var box = document.getElementById("tipAllBox");
+  if(box.hidden){
+    box.innerHTML = TIPS.map(tipHTML).join("");
+    box.hidden = false; this.textContent = "إخفاء القائمة الكاملة";
+  } else { box.hidden = true; this.textContent = "اعرض كل النصائح"; }
+};
+
+/* ============================================================
+   الهرمونات والأمراض والقاموس
+   ============================================================ */
+(function renderHormones(){
+  document.getElementById("hormoneBox").innerHTML = HORMONES.map(function(h){
+    return "<details><summary>" + esc(h.n) + srcTag(h.s, h.ok) + "</summary><div class=\"dbody\">" +
+      "<ul>" + h.b.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<div class="note warn" style="margin-top:11px">' + esc(h.w) + "</div></div></details>";
+  }).join("");
+})();
+
+(function renderHealth(){
+  document.getElementById("healthBox").innerHTML = HEALTH.map(function(d){
+    return "<details><summary>" + esc(d.n) + srcTag(d.s, false) + "</summary><div class=\"dbody\">" +
+      "<p><b>ما ذكره المؤلف:</b> " + esc(d.said) + "</p>" +
+      "<p><b>الآلية المقترحة:</b> " + esc(d.mech) + "</p>" +
+      "<p><b>قوة الأدلة:</b> " + esc(d.ev) + "</p>" +
+      '<div class="note warn" style="margin-top:11px"><b>تنبيه:</b> ' + esc(d.warn) + "</div></div></details>";
+  }).join("");
+})();
+
+(function renderGloss(){
+  document.getElementById("glossBox").innerHTML = GLOSS.map(function(g){
+    return "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>";
+  }).join("");
+})();
+
+(function renderAuto(){
+  var rows = [
+    ["قبل 16 ساعة","لا يذكر الكتاب نشاطًا يُعتد به", 4, "cool"],
+    ["16 ساعة","بداية بسيطة", 22, "ember"],
+    ["24–48 ساعة","زيادة النشاط واتساعه", 60, "ember"],
+    ["48–72 ساعة","نشاط عميق أو ذروة", 100, "deep"]
+  ];
+  document.getElementById("autoBars").innerHTML = rows.map(function(r){
+    return '<div style="display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-bottom:9px">' +
+      '<div style="font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums">' + esc(r[0]) + "</div>" +
+      '<div><div style="height:9px;border-radius:999px;background:var(--surface-2);overflow:hidden">' +
+      '<div style="height:100%;width:' + r[2] + '%;background:var(--' + r[3] + ')"></div></div>' +
+      '<div style="font-size:.76rem;color:var(--muted);margin-top:3px">' + esc(r[1]) + "</div></div></div>";
+  }).join("");
+})();
+
+/* ============================================================
+   الإقلاع
+   ============================================================ */
+(function boot(){
+  migrateLog();
+  if(DB.start) document.getElementById("startAt").value = toLocalInput(new Date(DB.start));
+  document.getElementById("lStart").value = toLocalInput(new Date());
+  document.getElementById("pkDate").value = new Date().toISOString().slice(0,10);
+  document.getElementById("goalCustom").value = DB.goal;
+  document.querySelectorAll("#goalChips .chip").forEach(function(c){
+    c.setAttribute("aria-pressed", String(parseInt(c.getAttribute("data-g"),10) === DB.goal));
+  });
+
+  renderTiers(); modelCalc();
+  eq1(); eq2(); goalCalc(); scheduleCalc(); proofCheck(); scheduleCompare();
+  workedExamples(); deficit(); scenarios();
+  planChips(); planCalc(); qzNew();
+  /* v12: بطاقات مكررة مع «خطتي» تُخفى */
+  ["gW","scdFast"].forEach(function(id){
+    var el = document.getElementById(id), c = el && el.closest ? el.closest(".card") : null;
+    if(c) c.hidden = true;
+  });
+  showTab(DB.ui.tab, undefined, true);
+  windowCalc(); sleepCalc(); proteinCalc();
+  renderHours(); renderLog(); renderStreak(); renderPeaks(); showIdea(); showTips();
+  flagStore(); tick();
+  setInterval(tick, 1000);
+  setInterval(renderStreak, 600000);
+})();
+</script>
+
+</body></html>

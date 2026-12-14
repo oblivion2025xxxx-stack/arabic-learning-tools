@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفيلا من الصفر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{/* مخطط هندسي أزرق يتحول لمبنى: خلفية كحلية بشبكة، وأوراق شغل فاتحة فوقها، عمود واحد للجوال */
+--bp:#0c2745;--bp2:#14365e;--ln:#8fbfee;--paper:#f6f9fc;--ink:#0d1f33;--mute:#5a7089;--edge:#d5e0ec;--act:#e8771c;--ok:#178a5c;--bad:#cc3f3f;--gold:#e9b949;
+--fd:'Lalezar','IBM Plex Sans Arabic',Tahoma,sans-serif;--fb:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{direction:rtl;scroll-behavior:smooth}
+body{background:var(--bp);background-image:linear-gradient(rgba(143,191,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,191,238,.07) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:15px/1.7 var(--fb);padding-bottom:48px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:600px;margin-inline:auto;padding-inline:16px}
+.sheet{background:var(--paper);border-radius:14px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.2);min-width:0}
+h2{font:400 22px/1.3 var(--fd);text-wrap:balance}.num{font-variant-numeric:tabular-nums}
+.intro{color:#33485f;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{background:var(--bp2);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.act{background:var(--act);box-shadow:0 4px 0 #a3500c}
+.btn.ghost{background:#fff;color:var(--bp2);border:1.5px solid var(--edge)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+[hidden]{display:none!important}
+#home,#stage,#boq,#data{scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bp);border-bottom:1px solid rgba(143,191,238,.25);color:#e8f1fb}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px}
+.brand{font:400 20px/1.2 var(--fd);color:#fff;text-decoration:none}
+.rank{font-size:12.5px;text-align:left;line-height:1.5}
+.rank b{color:var(--gold);font-weight:700;margin-inline-start:6px}
+.flag{font-size:11px;color:var(--ln)}
+</style>
+<header class="top"><div class="w">
+  <a class="brand" href="#home">الفيلا من الصفر</a>
+  <div class="rank"><span id="rk">مهندس متدرب</span> <b class="num" id="stars">★ ٠ من ٤٨</b><div class="flag" id="flag">يحفظ على جهازك</div></div>
+</div></header>
+
+<style>
+.scene{padding-block:14px 6px;color:#e8f1fb}
+.scene svg{display:block;width:100%;height:auto}
+.cap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
+.scene h1{font:400 30px/1.15 var(--fd);color:#fff;text-wrap:balance}
+.scene p{font-size:13.5px;color:#bcd6f0;max-width:36ch;margin-top:4px}
+.go{flex-shrink:0;background:var(--act);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;box-shadow:0 4px 0 #a3500c;text-decoration:none;display:inline-block}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a3500c}
+.ly{opacity:0;transition:opacity .9s}
+.ly.on{opacity:1}
+</style>
+<section class="scene w" id="home">
+<svg viewBox="0 0 360 216" role="img" aria-label="رسم الفيلا، يكتمل مع كل مرحلة تعتمدها">
+  <defs>
+    <pattern id="blk" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 .3H12M0 3.3H12M3 .3V3.3M9 3.3V6" stroke="#9a7648" stroke-width=".5" fill="none"/></pattern>
+    <pattern id="soil" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#8fbfee" opacity=".55"/></pattern>
+  </defs>
+  <g class="ly" data-l="15"><circle cx="322" cy="34" r="12" fill="#e9b949"/><circle cx="327" cy="30" r="10.5" fill="#0c2745"/><circle cx="292" cy="20" r="1.4" fill="#e9b949"/><circle cx="40" cy="30" r="1.3" fill="#e9b949"/><circle cx="64" cy="58" r="1" fill="#e9b949"/><circle cx="118" cy="12" r="1.1" fill="#e9b949"/></g>
+  <path d="M80 99h200v7h-200zM80 55h200v7h-200zM142 19h138v7h-138zM87 106h6v40h-6zM147 106h6v40h-6zM207 106h6v40h-6zM267 106h6v40h-6zM87 62h6v37h-6zM147 62h6v37h-6zM207 62h6v37h-6zM267 62h6v37h-6zM147 26h6v29h-6zM207 26h6v29h-6zM267 26h6v29h-6zM76 176h28v10h-28zM136 176h28v10h-28zM196 176h28v10h-28zM256 176h28v10h-28zM87 154h6v22h-6zM147 154h6v22h-6zM207 154h6v22h-6zM267 154h6v22h-6zM84 146h192v8h-192z" fill="none" stroke="#8fbfee" stroke-opacity=".38" stroke-width=".7" stroke-dasharray="2.5 2.5"/>
+  <line x1="6" y1="150" x2="354" y2="150" stroke="#8fbfee" stroke-width="1.5"/>
+  <path class="ly" data-l="1" d="M58 150L68 190H292L302 150" fill="#081c33" stroke="#8fbfee" stroke-dasharray="4 3"/>
+  <path class="ly" data-l="5" d="M58 150L68 190H292L302 150z" fill="url(#soil)"/>
+  <g class="ly" data-l="0"><path d="M90 40V198M150 40V198M210 40V198M270 40V198" stroke="#8fbfee" stroke-width=".6" stroke-dasharray="3 3" fill="none"/>
+    <g fill="#0c2745" stroke="#8fbfee"><circle cx="90" cy="205" r="7"/><circle cx="150" cy="205" r="7"/><circle cx="210" cy="205" r="7"/><circle cx="270" cy="205" r="7"/></g>
+    <g fill="#cfe3f7" font-size="8.5" text-anchor="middle" font-family="sans-serif"><text x="90" y="208">١</text><text x="150" y="208">٢</text><text x="210" y="208">٣</text><text x="270" y="208">٤</text></g></g>
+  <path class="ly" data-l="2" d="M72 186h36v4h-36zM132 186h36v4h-36zM192 186h36v4h-36zM252 186h36v4h-36z" fill="#7f93aa"/>
+  <path class="ly" data-l="3" d="M76 176h28v10h-28zM136 176h28v10h-28zM196 176h28v10h-28zM256 176h28v10h-28z" fill="#c9d3de" stroke="#0c2745" stroke-width=".6"/>
+  <path class="ly" data-l="4" d="M87 154h6v22h-6zM147 154h6v22h-6zM207 154h6v22h-6zM267 154h6v22h-6zM84 146h192v8h-192z" fill="#c9d3de" stroke="#0c2745" stroke-width=".6"/>
+  <path class="ly" data-l="5" d="M93 143h54v3h-54zM153 143h54v3h-54zM213 143h54v3h-54z" fill="#aebccb"/>
+  <path class="ly" data-l="6" d="M87 106h6v40h-6zM147 106h6v40h-6zM207 106h6v40h-6zM267 106h6v40h-6z" fill="#c9d3de" stroke="#0c2745" stroke-width=".6"/>
+  <path class="ly" data-l="7" d="M80 99h200v7h-200z" fill="#c9d3de" stroke="#0c2745" stroke-width=".6"/>
+  <path class="ly" data-l="8" d="M87 62h6v37h-6zM147 62h6v37h-6zM207 62h6v37h-6zM267 62h6v37h-6zM80 55h200v7h-200zM147 26h6v29h-6zM207 26h6v29h-6zM267 26h6v29h-6zM142 19h138v7h-138z" fill="#c9d3de" stroke="#0c2745" stroke-width=".6"/>
+  <g class="ly" data-l="9"><path id="pan" d="M93 106h54v37h-54zM153 106h54v37h-54zM213 106h54v37h-54zM93 62h54v37h-54zM153 62h54v37h-54zM213 62h54v37h-54zM153 26h54v29h-54zM213 26h54v29h-54z" fill="#d8c19c"/><path d="M93 106h54v37h-54zM153 106h54v37h-54zM213 106h54v37h-54zM93 62h54v37h-54zM153 62h54v37h-54zM213 62h54v37h-54zM153 26h54v29h-54zM213 26h54v29h-54z" fill="url(#blk)"/></g>
+  <g class="ly" data-l="10" fill="none" stroke-width="1.3"><path d="M120 106v18h16M180 62v16h-14M240 106v12M178 26v12h12" stroke="#e8771c" stroke-dasharray="2.5 2"/><path d="M228 143v-22h12M110 99v-18" stroke="#3fa0ff"/></g>
+  <path class="ly" data-l="11" d="M93 106h54v37h-54zM153 106h54v37h-54zM213 106h54v37h-54zM93 62h54v37h-54zM153 62h54v37h-54zM213 62h54v37h-54zM153 26h54v29h-54zM213 26h54v29h-54z" fill="#dfe5ea"/>
+  <g class="ly" data-l="14"><path d="M87 106h186v37h-186zM87 62h186v37h-186zM147 26h126v29h-126z" fill="#f1e4c8"/><path d="M80 99h200v7h-200zM80 55h200v7h-200zM142 19h138v7h-138z" fill="#e3d2ae"/>
+    <path d="M106 116h24v27h-24z" fill="#7a4e2b"/><g fill="#a9d4f7" stroke="#5a7089" stroke-width=".8"><path d="M165 114h30v18h-30zM225 114h30v18h-30zM105 70h30v18h-30zM165 70h30v18h-30zM225 70h30v18h-30zM166 33h28v14h-28zM226 33h28v14h-28z"/></g></g>
+  <path class="ly" data-l="12" d="M142 18.5h138M80 54.5h62" stroke="#35c9b4" stroke-width="2.2"/>
+  <path class="ly" data-l="13" d="M93 142.4h174M93 98.4h174M153 54.4h114" stroke="#e9b949" stroke-width="1.4"/>
+  <g class="ly" data-l="15"><path d="M165 114h30v18h-30zM105 70h30v18h-30zM226 33h28v14h-28z" fill="#ffe08a"/><path d="M322 150c0-22 1-34 3-46" stroke="#b9895a" stroke-width="3" fill="none"/><path d="M325 104c-10-9-20-7-26-1M325 104c9-10 20-9 26-3M325 104c-3-12-12-15-19-14M325 104c5-12 14-14 21-12" stroke="#4fbf8a" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+</svg>
+<div class="cap">
+  <div><h1 id="sT">موقع فاضي ينتظرك</h1><p id="sP">أنت مهندس الموقع عند المقاول. قرّر، احصر، وارفع طلب الفحص للاستشاري، مرحلة مرحلة.</p></div>
+  <a class="go" id="goBtn" href="#marhala-0">ابدأ</a>
+</div>
+</section>
+
+<main class="w">
+<style>
+.own{background:#fdf3dc;color:#5b430c;border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.own p{flex:1 1 200px}
+#stage{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sh small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.links{margin-top:8px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.links a,.about a{color:#1c5fa3;font-weight:600}
+.dq{border-top:1px solid var(--edge);padding-top:14px;margin-top:14px}
+h2+.dq{border-top:0;margin-top:8px;padding-top:0}
+.dq .q{font-weight:600}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:right;background:#fff;border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;line-height:1.6}
+.opt.ok{border-color:var(--ok);background:#e6f5ee}
+.opt.no{border-color:var(--bad);background:#fbeaea}
+.opt[disabled]{cursor:default;color:var(--ink);opacity:1}
+.fb{margin-top:10px;background:#eaf0f6;border-radius:10px;padding:10px 12px;font-size:14px;border-right:4px solid var(--mute)}
+.fb.ok{border-right-color:var(--ok)}
+.fb.no{border-right-color:var(--bad)}
+.fb i{font-style:normal;color:var(--bad);font-weight:600}
+.src{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:#d6e6f6;color:#174571}
+.src.pr{background:#f3e8d0;color:#6b4d12}
+.mini{background:none;border:0;color:#1c5fa3;font-weight:600;font-size:13px;padding:6px 0;margin-inline-end:14px;text-decoration:underline}
+.ai-b,.ai-r{display:none}
+.has-ai .ai-b{display:inline-block}
+.has-ai .ai-r{display:flex}
+.ai{white-space:pre-wrap;font-size:14px;margin-top:4px;color:#22384f}
+.ans{display:flex;gap:8px;margin-top:10px}
+.ans input{flex:1 1 0;width:0;min-width:0;border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;direction:ltr;text-align:right}
+.live{font-size:12.5px;color:var(--mute);margin-top:4px;min-height:1.7em}
+.steps{margin:8px 22px 0 0;font-size:14px;list-style:arabic-indic}
+textarea.note{width:100%;min-height:96px;border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical;margin-top:10px}
+.irbox{text-align:center}
+.irbox .row{justify-content:center}
+.stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);font:400 22px/1.2 var(--fd);padding:6px 16px;border-radius:8px;transform:rotate(-4deg);margin:6px 0 10px}
+.tw{overflow-x:auto}
+.bq{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;text-align:right}
+.bq td,.bq th{padding:7px 4px;border-bottom:1px solid var(--edge);vertical-align:middle}
+.bq th{font-size:12px;color:var(--mute);font-weight:600}
+.bq small{display:block;color:var(--mute)}
+.bq input{width:78px;border:1.5px solid var(--edge);border-radius:8px;padding:5px 6px;background:#fff;direction:ltr;text-align:right;font-size:14px}
+</style>
+<div class="own" id="own" hidden></div>
+<div id="stage" hidden></div>
+
+<style>
+.path{margin-top:18px}
+.path h2,.free h2{color:#fff;margin-bottom:10px}
+.pl{display:grid;gap:8px;list-style:none}
+.pl a{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:11px 14px;text-decoration:none;color:var(--ink)}
+.pl .ix{font:400 22px/1 var(--fd);color:var(--bp2);width:30px;text-align:center}
+.pl .nm{flex:1;font-weight:600}
+.pl .st{font-size:13px;color:var(--mute);white-space:nowrap}
+.pl a.done .st{color:#96700f;letter-spacing:1px}
+.pl a.lock{background:rgba(246,249,252,.1);color:#b9cfe6;pointer-events:none}
+.pl a.lock .ix{color:#7ea3c9}
+.pl a.lock .st{color:#8fb0d2}
+.pl a.now{outline:3px solid var(--act)}
+</style>
+<section class="path"><h2>مسار البناء</h2><ol class="pl" id="plist"></ol></section>
+
+<style>
+.data{margin-top:18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{border:1.5px solid var(--edge);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.pick button.on{background:var(--bp2);color:#fff;border-color:var(--bp2)}
+.plan{margin-top:12px}
+.plan svg{display:block;width:100%;height:auto;max-height:430px;background:var(--bp);border-radius:10px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin-top:8px;color:#33485f}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px;background:var(--c)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;margin-top:12px}
+.kv dt{color:var(--mute)}
+.kv dd{font-weight:600}
+</style>
+<section class="data sheet" id="data">
+  <h2>بيانات فيلتك</h2>
+  <p class="intro">هذا مخططك المختصر: دورين وملحق على نص المسطح. كل حصر في اللعبة ينحسب منه.</p>
+  <div class="pick" id="pick"></div>
+  <div class="plan" id="plan"></div>
+  <div class="lg"><span style="--c:#e9b949">ق١ ركن</span><span style="--c:#8fbfee">ق٢ طرف</span><span style="--c:#f08a5d">ق٣ وسط</span><span style="--c:#fff;">عمود ٣٠×٣٠</span></div>
+  <dl class="kv" id="kv"></dl>
+</section>
+
+<style>
+.boq{margin-top:18px}
+.tot{margin-top:12px;font-size:14.5px;display:grid;gap:4px}
+.tot b{font:400 24px/1.2 var(--fd);color:var(--bp2)}
+.warn{background:#fdf3dc;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px;color:#5b430c}
+</style>
+<section class="boq sheet" id="boq">
+  <h2>ملف الفيلا: جدول الكميات</h2>
+  <p class="intro">كل مرحلة يعتمدها الاستشاري تنزل بنودها هنا. الأسعار تدريبية، غيّرها بعروض أسعار حقيقية تجيبها بنفسك.</p>
+  <div class="tw"><table class="bq" id="boqT"></table></div>
+  <div class="tot" id="boqTot"></div>
+  <p class="warn">الحصر يغطي بنود اللعبة بس. ما فيه سور ولا خزانات ولا درج ولا تكييف ولا واجهات ولا مطبخ، فلا تعتبره تكلفة فيلا كاملة.</p>
+  <div class="row"><button class="btn" id="csv" type="button" hidden>نزّل الجدول ملف CSV لـExcel</button><button class="btn ghost" id="cp" type="button">انسخ الجدول</button></div>
+</section>
+
+<style>
+.about{margin-top:18px;font-size:13.5px;color:#33485f}
+.about ul{margin:8px 18px 0 0;display:grid;gap:4px}
+.modal{position:fixed;inset:0;background:rgba(6,20,36,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .sheet{max-width:360px;width:100%;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#081c33;color:#fff;border:1px solid var(--ln);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:60;max-width:88%;text-align:center}
+</style>
+<section class="about sheet">
+  <h2>عن اللعبة</h2>
+  <ul>
+    <li>اللعبة للتعلّم. ما تغني عن المخططات المعتمدة ولا عن مهندس مرخّص.</li>
+    <li>الوسم الأزرق معلومة من كود البناء السعودي مع رقم الجزء، والوسم البيج ممارسة هندسية ومواصفات شائعة. أرقام البنود داخل كل جزء راجعها من نسختك على sbc.gov.sa.</li>
+    <li>معلومات دورات م. محمد نواف جمعة تدخل من ملاحظاتك في كل مرحلة، وزر «اختبرني من ملاحظاتي» يحوّلها أسئلة عليك.</li>
+    <li>تقدمك وملاحظاتك تنحفظ في حسابك أنت، وما يشوفها أحد غيرك حتى لو شاركت الصفحة.</li>
+    <li>سعر الحديد والخرسانة قريب من متوسطات الهيئة العامة للإحصاء لمنتصف ٢٠٢٦، وباقي الأسعار والمدد تقديرية.</li>
+    <li>للمهندسين: كل مرحلة كائن واحد في المصفوفة ST داخل الصفحة (اسم، قرارات، حصر)، وبنودها في boqLines. إضافة مرحلة ما تحتاج تغيير في المحرك.</li>
+  </ul>
+  <p class="links" id="hubLinks"><a id="dashL" href="#home"></a><a id="compL" href="#home">البوصلة الهندسية</a></p>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="sheet"><p id="mMsg"></p><div class="row" style="justify-content:center"><button class="btn act" id="mYes" type="button">نعم</button><button class="btn ghost" id="mNo" type="button">إلغاء</button></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* نفس الملف يشتغل في مكانين: داخل «لوحة رمضان» (ويحفظ في vvilla)، أو صفحة مستقلة للمشاركة (كل شخص له حفظه الخاص) */
+var HUB=!!window.RBSync,HUBURL='';
+var DASH=HUB?'../eng.html':HUBURL,COMPASS=HUB?'compass.html':'';
+var NS='villa',COL='vvilla',BUCKETS=['core','notes'];
+function ext(u){return /^https:/.test(u)?' target="_blank" rel="noopener"':''}
+
+/* ===== أدوات ===== */
+var AR='٠١٢٣٤٥٦٧٨٩';
+function dg(s){return String(s).replace(/\d/g,function(d){return AR[d]})}
+function nf(x,d){if(d==null)d=2;var s=Number(x).toFixed(d);if(d>0)s=s.replace(/\.?0+$/,'');var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'٬');return dg(p.join('٫'))}
+var N=nf;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dayW(n){var r=n%100;return n===1?'يوم واحد':n===2?'يومين':dg(n)+(r>=3&&r<=10?' أيام':' يوم')}
+function cntW(n,one,many){var r=n%100;return N(n,0)+' '+(r>=3&&r<=10?many:one)}
+function spanW(n){return n===2?'بحرين':N(n,0)+' بحور'}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function calcExpr(src){
+  var s=String(src).replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/٬/g,'').replace(/[×xX]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/\s+/g,''),p;
+  do{p=s;s=s.replace(/(\d+),(\d{3})(?!\d)/,function(_,a,b){return a==='0'?a+'.'+b:a+b})}while(s!==p);
+  s=s.replace(/[٫،,]/g,'.');
+  if(!s||!/^[0-9.+\-*\/()]+$/.test(s))return NaN;var i=0;
+  function num(){var a=i;while(i<s.length&&/[0-9.]/.test(s[i]))i++;var t=s.slice(a,i);return /^(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN}
+  function fac(){if(s[i]==='-'){i++;return -fac()}if(s[i]==='+'){i++;return fac()}if(s[i]==='('){i++;var v=sum();if(s[i]!==')')return NaN;i++;return v}return num()}
+  function mul(){var v=fac();while(i<s.length&&(s[i]==='*'||s[i]==='/')){var o=s[i++],r=fac();v=o==='*'?v*r:v/r}return v}
+  function sum(){var v=mul();while(i<s.length&&(s[i]==='+'||s[i]==='-')){var o=s[i++],r=mul();v=o==='+'?v+r:v-r}return v}
+  var out=sum();return i===s.length?out:NaN}
+function perm(n,seed){var a=[],i,x=seed*9301+49297;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){x=(x*9301+49297)%233280;var j=Math.floor(x/233280*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ===== الحفظ: كل معلومة لحالها مع وقتها، والأحدث يبقى ===== */
+var A={},PEND={},DB=null,UID=null,DL=null,AI=null,pushing=false,syncT=null,fails=0;
+function lsG(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function loadLocal(){A={};[''].concat(BUCKETS.map(function(b){return ':'+b})).forEach(function(x){try{var o=JSON.parse(lsG(NS+':A'+x)||'{}')||{};for(var k in o){var c=o[k];if(c&&typeof c.t==='number'&&(!A[k]||c.t>A[k].t))A[k]=c}}catch(e){}});try{PEND=JSON.parse(lsG(NS+':P')||'{}')||{}}catch(e){PEND={}}}
+function saveLocal(){var by={},k;BUCKETS.forEach(function(b){by[b]={}});for(k in A)by[bucketOf(k)][k]=A[k];for(var b in by)lsS(NS+':A:'+b,JSON.stringify(by[b]));lsS(NS+':P',JSON.stringify(PEND))}
+function bucketOf(k){return /^nq?~/.test(k)?'notes':'core'}
+function aHas(k){var a=A[k];return !!(a&&a.v!==''&&a.v!=null)}
+function aGet(k,d){return aHas(k)?A[k].v:d}
+function aNum(k){var v=Number(aGet(k,0));return isFinite(v)?v:0}
+function aSet(k,v){if(v===true)v=1;if(v===false||v==null)v='';var c=A[k];if(c?c.v===v:v==='')return;var t=Date.now();if(c&&t<=c.t)t=c.t+1;A[k]={v:v,t:t};PEND[k]=1;saveLocal();flag('wait');clearTimeout(syncT);syncT=setTimeout(push,900)}
+function mergeAtom(k,c){if(!c||typeof c.t!=='number')return false;var v=c.v==null?'':c.v;if(typeof v!=='string'&&typeof v!=='number')return false;var cur=A[k];if(!cur||c.t>cur.t){A[k]={v:v,t:c.t};delete PEND[k];return true}return false}
+function snap(s){if(!s)return null;var ex=typeof s.exists==='function'?s.exists():s.exists;if(ex===false)return null;var d=typeof s.data==='function'?s.data():s.data;return d&&typeof d==='object'?d:null}
+function ref(b){return DB.doc(HUB?COL+'/'+b:'data/users/'+UID+'/'+b)}
+function withT(p){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no({code:'unavailable'})},12000)})])}
+function deadCode(e){var c=e&&e.code;return c==='invalid_argument'||c==='quota_exceeded'||c==='revoked'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='transform_error'}
+async function pullBucket(b){var d=snap(await withT(ref(b).get())),ch=false;if(d&&d.a)for(var k in d.a)if(bucketOf(k)===b&&mergeAtom(k,d.a[k]))ch=true;return ch}
+async function push(){
+  if(!DB||pushing)return;var bs={},k;for(k in PEND){if(A[k])bs[bucketOf(k)]=1;else delete PEND[k]}
+  var list=Object.keys(bs);if(!list.length){flag('ok');return}
+  pushing=true;var ch=false,fail=false,dead=false;
+  for(var i=0;i<list.length;i++){var b=list[i];try{
+    if(await pullBucket(b))ch=true;var all={},sent=[];
+    for(k in A)if(bucketOf(k)===b)all[k]=A[k];
+    for(k in PEND)if(bucketOf(k)===b&&A[k])sent.push([k,A[k].t]);
+    await withT(ref(b).set({a:all,u:Date.now()}));
+    sent.forEach(function(x){if(A[x[0]]&&A[x[0]].t===x[1])delete PEND[x[0]]})
+  }catch(e){fail=true;if(deadCode(e))dead=true}}
+  pushing=false;saveLocal();if(ch)render();
+  if(dead){DB=null;flag('off');return}
+  if(fail){fails++;if(fails>5){flag('off');return}flag('err');clearTimeout(syncT);syncT=setTimeout(push,6000*fails)}
+  else{fails=0;if(Object.keys(PEND).length){clearTimeout(syncT);syncT=setTimeout(push,400)}else flag('ok')}}
+async function pullAll(){if(!DB||pushing)return;var ch=false;try{for(var i=0;i<BUCKETS.length;i++)if(await pullBucket(BUCKETS[i]))ch=true;saveLocal();if(ch){render();if(OPEN<0)route()}if(Object.keys(PEND).length)push();else flag('ok')}catch(e){if(deadCode(e)){DB=null;flag('off')}else flag('err')}}
+function useCap(n){try{return Promise.resolve(window.claude&&window.claude.use?window.claude.use(n):null).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
+function cloud(){
+  useCap('sample').then(function(x){AI=x;document.body.classList.toggle('has-ai',!!AI)});
+  useCap('downloads').then(function(x){DL=x;$('csv').hidden=!DL});
+  Promise.all([useCap('db'),HUB?null:useCap('user')]).then(async function(r){var id=null,mine=false;
+    if(!HUB&&r[1]){try{id=await r[1].id();mine=await r[1].isOwner()}catch(e){}}
+    $('own').hidden=!mine;
+    if(!r[0]||(!HUB&&!id)){flag('off');return}DB=r[0];UID=id;await pullAll()})}
+function flag(s){var el=$('flag');if(!el)return;el.textContent={wait:'يحفظ…',ok:'محفوظ في حسابك',off:'محفوظ على هذا الجهاز بس',err:'ما وصل للحساب، بيعيد المحاولة'}[s]||''}
+async function askAI(prompt,el){
+  if(!AI||!el)return;el.hidden=false;el.textContent='يفكّر…';
+  try{var r=await AI(prompt,{onText:function(x){if(x&&x.text)el.textContent=x.text}});if(r&&r.text)el.textContent=r.text}
+  catch(e){el.textContent=aiErr(e)}}
+function aiErr(e){var c=e&&e.code;
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed'){AI=null;document.body.classList.remove('has-ai');return 'ما انسمح للصفحة تسأل Claude.'}
+  return c==='rate_limited'?'الطلبات كثيرة الحين، جرّب بعد شوي.':c==='session_expired'?'سجّل دخولك في Claude من جديد وجرّب.':c==='refused'?'Claude ما قبل هالطلب. غيّر الصياغة وجرّب.':c==='invalid_json'||c==='empty_completion'?'الرد ما طلع بالشكل المطلوب. جرّب مرة ثانية.':'ما قدرت أوصل لـClaude الحين. جرّب بعد شوي.'}
+
+/* ===== الفيلا: ثلاث أراضي، ونفس المعادلات ===== */
+var MODELS={
+ a:{nm:'أرض ١٥×٢٤ م',land:[15,24],nx:3,ny:5,sx:4.5,sy:4,oe:22,li:34,di:6,bt:4,pe:[55,50,25],pp:27,k:.85},
+ b:{nm:'أرض ٢٠×٢٠ م',land:[20,20],nx:4,ny:5,sx:4,sy:4,oe:28,li:46,di:8,bt:5,pe:[70,65,30],pp:33,k:1},
+ c:{nm:'أرض ٢٥×٣٠ م',land:[25,30],nx:5,ny:6,sx:4,sy:4,oe:40,li:76,di:12,bt:7,pe:[110,100,45],pp:45,k:1.3}};
+var FT=[1.2,1.5,1.8],FN=['ق١','ق٢','ق٣'];
+var m,q;
+function Q(m){var q={},i;
+  q.Lx=(m.nx-1)*m.sx;q.Ly=(m.ny-1)*m.sy;q.N=m.nx*m.ny;q.cnt=[4,2*(m.nx-2)+2*(m.ny-2),(m.nx-2)*(m.ny-2)];
+  q.A=(q.Lx+.3)*(q.Ly+.3);q.land=m.land[0]*m.land[1];q.cov=q.A/q.land*100;q.bua=q.A*2.5;
+  q.exL=q.Lx+3;q.exW=q.Ly+3;q.exV=q.exL*q.exW*1.6;q.trucks=Math.ceil(q.exV*1.25/16-1e-9);
+  q.pcc=0;q.ft=0;q.ftS=0;q.fs=[];
+  for(i=0;i<3;i++){var a=FT[i],L=a-.15,nb=Math.floor(L/.15+1e-9)+1,w=2*nb*L*256/162;q.pcc+=q.cnt[i]*(a+.2)*(a+.2)*.1;q.ft+=q.cnt[i]*a*a*.5;q.fs.push({a:a,L:L,n:nb,w:w});q.ftS+=q.cnt[i]*w}
+  q.neck=q.N*.09*.7;q.tbX=m.ny*(m.nx-1)*(m.sx-.3);q.tbY=m.nx*(m.ny-1)*(m.sy-.3);q.tbL=q.tbX+q.tbY;q.tb=q.tbL*.25*.6;
+  q.bur=q.pcc+q.ft+q.neck+q.tb/2;q.fill=q.exV-q.bur;q.inA=q.A-q.tbL*.25-q.N*.09;q.fillIn=q.inA*.2;q.sog=q.inA*.1;
+  q.col=q.N*.09*3.2;q.colL=q.N*8*4*256/162;q.colT=q.N*22*1.08*64/162;
+  q.nb=Math.round(.52*q.A/.08/10)*10;q.slab=q.A*.3-q.nb*.02;q.slabS=q.slab*120;
+  q.rcAll=q.pcc+q.ft+q.neck+q.tb+q.sog+2.5*(q.col+q.slab);q.perM=q.rcAll/q.bua;
+  q.pc=2*(m.nx+m.ny)-4;q.extLen=2*(q.Lx+q.Ly)-q.pc*.3;q.extA=q.extLen*3.2-m.oe;q.intA=m.li*3.2-m.di*1.98;
+  q.plIn=2*q.intA+q.extA;q.plOut=2*(q.Lx+q.Ly+.6)*3.5-m.oe;
+  q.pts=m.pe[0]+m.pe[1]+m.pe[2];q.wpB=m.bt*7.7;q.floor=q.A-q.extLen*.2-m.li*.15-q.N*.09;q.tile=q.floor*1.07;
+  q.paintA=(q.plIn+q.floor)*2.5;q.paintL=q.paintA*2/10;q.doors=Math.round(m.di*2.5);
+  return q}
+function refresh(){m=MODELS[aGet('m','b')]||MODELS.b;q=Q(m)}
+
+/* ===== الأسعار وبنود الجدول ===== */
+var PR={soil:3500,exc:18,pcc:200,rc:255,st:3400,bit:3000,fill:14,vap:6,sog:280,hor:2.2,lab:160,bex:8.5,bin:4.5,el:95,pl:220,pli:26,plo:32,wpb:38,wpr:65,til:90,dr:900,win:520,gyp:48,pnt:15,elf:40,san:2800};
+function price(k){var v=aGet('p~'+k,'');return v===''?PR[k]:Number(v)}
+function boqLines(){return [
+ [0,'تقرير تربة ورفع مساحي','مقطوعية',1,'soil'],
+ [1,'حفر وترحيل ناتج الحفر','م³',q.exV,'exc'],
+ [2,'خرسانة نظافة','م³',q.pcc,'pcc'],
+ [3,'خرسانة مسلحة للقواعد، توريد وصب','م³',q.ft,'rc'],[3,'حديد تسليح القواعد','طن',q.ftS/1000,'st'],
+ [4,'خرسانة مسلحة للرقاب والميدات','م³',q.neck+q.tb,'rc'],[4,'حديد الرقاب والميدات، تقديري ١١٠ كجم/م³','طن',(q.neck+q.tb)*.11,'st'],[4,'عزل بيتوميني للأساسات','مقطوعية',1,'bit'],
+ [5,'ردم ودك على طبقات','م³',q.fill+q.fillIn,'fill'],[5,'مبيد نمل أبيض وحاجز رطوبة','م²',q.inA,'vap'],[5,'صبة أرضية ١٠ سم مع شبك','م³',q.sog,'sog'],
+ [6,'خرسانة مسلحة لأعمدة الأرضي','م³',q.col,'rc'],[6,'حديد أعمدة الأرضي، طولي وكانات','طن',(q.colL+q.colT)/1000,'st'],
+ [7,'خرسانة مسلحة لسقف الأرضي','م³',q.slab,'rc'],[7,'بلك هوردي لسقف الأرضي','عدد',q.nb,'hor'],[7,'حديد سقف الأرضي، تقديري ١٢٠ كجم/م³','طن',q.slabS/1000,'st'],
+ [8,'خرسانة أعمدة وأسقف الأول والملحق','م³',1.5*(q.col+q.slab),'rc'],[8,'بلك هوردي للأول والملحق','عدد',1.5*q.nb,'hor'],[8,'حديد الأول والملحق','طن',1.5*(q.colL+q.colT+q.slabS)/1000,'st'],[8,'مصنعيات العظم: نجارة وحدادة وصب','م²',q.bua,'lab'],
+ [9,'بلك خارجي معزول ٢٠ سم، توريد وبناء','عدد',q.extA*12.5*2.5,'bex'],[9,'بلك داخلي ١٥ سم، توريد وبناء','عدد',q.intA*12.5*2.5,'bin'],
+ [10,'تأسيس كهرباء','نقطة',q.pts,'el'],[10,'تأسيس سباكة','نقطة',m.pp,'pl'],
+ [11,'لياسة داخلية','م²',q.plIn*2.5,'pli'],[11,'لياسة خارجية','م²',q.plOut*2.5,'plo'],
+ [12,'عزل مائي للحمامات','م²',q.wpB,'wpb'],[12,'عزل مائي وحراري للسطح','م²',q.A,'wpr'],
+ [13,'بورسلان أرضيات، توريد وتركيب','م²',q.tile*2.5,'til'],
+ [14,'أبواب داخلية، توريد وتركيب','عدد',q.doors,'dr'],[14,'شبابيك ألمنيوم بزجاج مزدوج','م²',m.oe*2.5,'win'],[14,'أسقف جبس بورد','م²',q.floor*2.5,'gyp'],[14,'دهان داخلي','م²',q.paintA,'pnt'],
+ [15,'مفاتيح وأفياش وإنارة','نقطة',q.pts,'elf'],[15,'أطقم حمامات وخلاطات','حمام',m.bt,'san']]}
+function qd(u){return u==='طن'?2:(u==='عدد'||u==='نقطة'||u==='حمام'||u==='مقطوعية')?0:1}
+function directAll(){var t=0;boqLines().forEach(function(l){t+=l[3]*price(l[4])});return t}
+
+/* ===== المراحل: [السؤال، الخيارات، رقم الصحيح، السبب، المصدر، أيام التأخير، بدون خلط] ===== */
+var ST=[
+{n:"التجهيز قبل الحفر",dy:7,in:"استلمت موقع فيلا جديدة. قبل ما تدخل أي معدة، جهّز أوراقك وثبّت محاورك.",
+ D:[
+ ["العميل مستعجل ويبي الحفّار بكرة، وتقرير التربة ما وصل. وش تسوي؟",["أحفر على عمق فيلا الجار، نفس الحي","أوقف الحفر لين يوصل تقرير تربة من مختبر معتمد","أحفر مترين احتياط وأكبّر القواعد"],1,"عمق التأسيس ونوع الأساسات وقدرة تحمل التربة تطلع من تقرير التربة، والمصمم يبني عليه. تربة الجار ما تضمن تربتك.","SBC 303: استكشاف الموقع",5],
+ ["كيف تثبّت مكان المبنى في الأرض؟",["أقيس بالمتر من سور الجار","مسّاح يوقّع حدود الأرض والمحاور بالجهاز، وتتثبت على خنزيرة برا حدود الحفر","أحط علامات بخاخ على التراب مكان القواعد"],1,"المحاور لازم تبقى موجودة بعد الحفر، فتتثبت على خنزيرة (دكة خشب) برا منطقة الحفر. وتراجع الارتدادات على الرخصة قبل ما تبدأ.","ممارسة هندسية ورخصة البناء",3],
+ ["وش لازم يكون جاهز نظاميًا قبل أول يوم شغل؟",["عقد المقاول يكفي","موافقة الجيران","رخصة بناء سارية، مخططات معتمدة، ومكتب هندسي مشرف"],2,"نظام تطبيق كود البناء السعودي يلزم برخصة ومخططات معتمدة وإشراف هندسي. وزيارات الفحص من أول مرحلة هي اللي تطلع لك شهادة الإشغال في الآخر.","نظام تطبيق كود البناء السعودي ولائحته التنفيذية",7]],
+ C:[
+ {q:function(){return "نسبة البناء: كم نسبة مسطح الدور الأرضي من مساحة الأرض؟ الأرض "+N(m.land[0])+" × "+N(m.land[1])+" م."},u:"٪",tol:.02,a:function(){return q.cov},
+  h:"مسطح الدور = (طول المحاور + ٠٫٣٠) × (عرض المحاور + ٠٫٣٠)، لأن العمود ٣٠ سم ونصه برا المحور من كل جهة.",
+  s:function(){return ["مسطح الدور = ("+N(q.Lx)+" + ٠٫٣٠) × ("+N(q.Ly)+" + ٠٫٣٠) = "+N(q.A)+" م²","مساحة الأرض = "+N(m.land[0])+" × "+N(m.land[1])+" = "+N(q.land)+" م²","النسبة = "+N(q.A)+" ÷ "+N(q.land)+" × ١٠٠ = "+N(q.cov,1)+"٪"]}},
+ {q:"مسطحات البناء كلها: أرضي + أول + ملحق على نص الدور. كم م²؟",u:"م²",a:function(){return q.bua},
+  h:"الملحق نص دور، فالمجموع = مسطح الدور × ٢٫٥.",
+  s:function(){return ["مسطح الدور = "+N(q.A)+" م²","المجموع = "+N(q.A)+" × ٢٫٥ = "+N(q.bua)+" م²"]}}]},
+
+{n:"الحفر",dy:4,in:"الحفّار في الموقع. الحفر شامل تحت المبنى كله، ويزيد متر ونص عن المحاور الخارجية من كل جهة، وعمقه ١٫٦٠ م.",
+ D:[
+ ["جدار الجار على حد أرضك، وحفرك قريب منه. وش الصح؟",["أحفر عمودي لين الحد عشان أكسب مساحة","أحفر بميل آمن أو أسند جوانب الحفر، وما أنزل تحت أساس الجار بدون دراسة وتدعيم","أحفر بسرعة وأردم قبل لا يصير شي"],1,"ممنوع تشيل السند الجانبي عن أساس مجاور بدون تدعيم أو حماية. وجوانب الحفر تتأمّن بميل يناسب التربة أو بسند.","SBC 303: الحفر والتسوية والردم",6],
+ ["وصلت منسوب التأسيس، ولقيت بقعة ردم قديم رخوة في القاع. وش تسوي؟",["أصب النظافة عليها وأمشي","أرشها موية وأدكها بسطل الحفّار وخلاص","أوقف وأبلّغ الاستشاري، وتنشال التربة الضعيفة ويصير إحلال مدكوك حسب توصية تقرير التربة"],2,"القواعد تتحمل على تربة التأسيس الموصوفة في التقرير. أي تربة تختلف عنها قرارها عند مهندس التربة والاستشاري، مو عندك.","SBC 303: استكشاف الموقع والردم المدكوك",4],
+ ["ناتج الحفر وين تحطه؟",["على حافة الحفر عشان يكون قريب للردم","الصالح للردم يتشوّن بعيد عن الحافة، والباقي يترحّل لمردم نظامي","في الشارع قدام الأرض"],1,"التشوين على الحافة يحمّل جوانب الحفر وممكن ينهار على العمال. وتشوين الشارع مخالفة بلدية.","ممارسة هندسية واشتراطات السلامة",2]],
+ C:[
+ {q:"حجم الحفر كم م³؟",u:"م³",a:function(){return q.exV},
+  h:"أبعاد الحفر = أبعاد المحاور + ٣ م (متر ونص من كل جهة). شوف بيانات فيلتك تحت.",
+  s:function(){return ["طول الحفر = "+N(q.Lx)+" + ٣ = "+N(q.exL)+" م، وعرضه = "+N(q.Ly)+" + ٣ = "+N(q.exW)+" م","الحجم = "+N(q.exL)+" × "+N(q.exW)+" × ١٫٦٠ = "+N(q.exV)+" م³"]}},
+ {q:"كم رد قلاب تحتاج لترحيل كل ناتج الحفر؟ معامل الانتفاش ١٫٢٥ وسعة القلاب ١٦ م³.",u:"رد",int:1,a:function(){return q.trucks},
+  h:"التربة تنتفش بعد الحفر: اضرب الحجم في ١٫٢٥، اقسم على ١٦، وقرّب لفوق.",
+  s:function(){return ["الحجم بعد الانتفاش = "+N(q.exV)+" × ١٫٢٥ = "+N(q.exV*1.25)+" م³","عدد الردود = "+N(q.exV*1.25)+" ÷ ١٦ = "+N(q.exV*1.25/16)+"، ونقرّب لفوق = "+N(q.trucks,0)]}}]},
+
+{n:"خرسانة النظافة",dy:2,in:"قاع الحفر مستلم. صبة النظافة تحت كل قاعدة: سماكتها ١٠ سم وتبرز ١٠ سم عن القاعدة من كل جهة.",
+ D:[
+ ["وش فايدة خرسانة النظافة؟",["تزيد قدرة تحمل القاعدة","سطح مستوي ونظيف للنجارة والحدادة، ويفصل حديد القاعدة عن التربة","بديل عن العزل"],1,"النظافة خرسانة عادية بدون حديد وما تنحسب إنشائيًا. دورها تضبط المنسوب وتعطيك سطح شغل نظيف.","ممارسة هندسية (مواصفات المشروع)",1],
+ ["قبل صب النظافة على تربة ناشفة؟",["أصب مباشرة، الخرسانة فيها موية","أفرش رمل ناعم بدل الدك","أرش التربة وأدكها وأراجع المنسوب، وأرش مبيد النمل الأبيض لو المواصفات تطلبه"],2,"التربة الناشفة تسحب موية الخرسانة، والقاع المفكوك يهبط. والمنسوب لو غلط هنا يمشي معك لين السقف.","ممارسة هندسية (مواصفات المشروع)",1]],
+ C:[
+ {q:"حجم خرسانة النظافة تحت كل القواعد كم م³؟",u:"م³",a:function(){return q.pcc},
+  h:"عدد كل نوع ما هو مكتوب: عدّه من مسقط القواعد في «بيانات فيلتك»، كل لون نوع. ضلع النظافة = ضلع القاعدة + ٠٫٢٠، ولكل نوع: العدد × الضلع × الضلع × ٠٫١٠، ثم اجمع.",
+  s:function(){var r=q.cnt.map(function(c,i){return FN[i]+": "+N(c,0)+" × "+N(FT[i]+.2)+" × "+N(FT[i]+.2)+" × ٠٫١٠ = "+N(c*(FT[i]+.2)*(FT[i]+.2)*.1,3)+" م³"});r.push("المجموع = "+N(q.pcc,3)+" م³");return r}}]},
+
+{n:"القواعد",dy:8,in:"نجارة وحدادة القواعد، ثم الصب. هنا أول طلب فحص حقيقي ترفعه للاستشاري.",
+ D:[
+ ["معك مخططين للقواعد: الإنشائي فيه قاعدة زايدة عن اللي في المعماري. على أي واحد تحصر وتنفّذ؟",["على الإنشائي، هو الأساس دايمًا","على اللي قواعده أقل عشان أوفّر","أسأل أول: أي إصدار من الرسم معتمد للتنفيذ؟ وأرفع طلب استيضاح للاستشاري قبل الحصر والتنفيذ"],2,"تعارض المخططات ما ينحل بالاجتهاد. تتأكد إنك شغال على آخر إصدار مختوم «للتنفيذ»، وترفع طلب استيضاح (RFI) مكتوب، وتحصر وتنفّذ على الرد المكتوب.","ممارسة هندسية (ضبط المستندات وطلبات الاستيضاح)",4],
+ ["كم الغطاء الخرساني لحديد القاعدة من جهة التربة؟",["٢٫٥ سم","٥ سم","٧٫٥ سم"],2,"الخرسانة اللي تنصب على التربة وتبقى ملامسة لها غطاها ٧٥ مم. الغطاء هو اللي يحمي الحديد من الصدأ.","SBC 304: الغطاء الخرساني للتسليح",3,1],
+ ["الحداد فرش الشبكة على النظافة مباشرة وقال: نرفعها وقت الصب. تقبل؟",["أقبل، العادة كذا","لا: تتركب على بسكوت خرساني يثبّت الغطاء قبل الاستلام","أقبل لو زاد قطر الحديد"],1,"رفع الحديد وقت الصب ما يضمن الغطاء. التسليح يتثبت في مكانه قبل الصب على كراسي وبسكوت.","SBC 304: تثبيت التسليح في مكانه",2],
+ ["الخلاطة تأخرت في الزحمة، والسواق يبي يزيدها موية عشان تمشي. وش تقول؟",["عادي، بس شوي","أزيد معها إسمنت وتتعادل","لا: الموية الزايدة تنزّل المقاومة. أراجع وقت الخروج والهبوط، ولو تعدّت الحد أرفضها"],2,"نسبة الموية للإسمنت هي اللي تحكم المقاومة، وأي إضافة في الموقع ما تصير إلا ضمن حدود الخلطة المعتمدة وبموافقة المهندس. والخرسانة الجاهزة لها وقت تفريغ، والمعتاد ٩٠ دقيقة من الخلط إلا لو المواصفات تقول غير.","SBC 304 ومواصفة الخرسانة الجاهزة ASTM C94",3],
+ ["قبل ما تعطي إشارة الصب، وش آخر شي تتأكد منه؟",["إن المضخة وصلت","طلب الفحص معتمد من الاستشاري للحديد والنجارة، والأشاير في مكانها، والقاعدة نظيفة","إن العمال متغدين"],1,"ما فيه صب بدون استلام. وأشاير الأعمدة تتثبت وتتراجع بالمساحة قبل الصب، لأن ترحيلها بعده مشكلة كبيرة.","SBC 304: الفحص قبل الصب",4]],
+ C:[
+ {q:"خرسانة القواعد كلها كم م³؟ سماكة كل القواعد ٠٫٥٠ م.",u:"م³",a:function(){return q.ft},
+  h:"العدد تعدّه من المسقط، مثل ما سويت في النظافة. لكل نوع: العدد × الضلع × الضلع × ٠٫٥٠، ثم اجمع الأنواع الثلاثة.",
+  s:function(){var r=q.cnt.map(function(c,i){return FN[i]+": "+N(c,0)+" × "+N(FT[i])+" × "+N(FT[i])+" × ٠٫٥٠ = "+N(c*FT[i]*FT[i]*.5)+" م³"});r.push("المجموع = "+N(q.ft)+" م³");return r}},
+ {q:"وزن حديد قاعدة وسطية وحدة (ق٣، ضلعها ١٫٨٠ م) كم كجم؟ شبكة سفلية Ø١٦ كل ١٥ سم بالاتجاهين، والغطاء ٧٫٥ سم من كل طرف.",u:"كجم",tol:.02,a:function(){return q.fs[2].w},
+  h:"وزن متر الحديد = القطر² ÷ ١٦٢. وعدد الأسياخ = (طول السيخ ÷ التباعد) + ١.",
+  s:function(){var f=q.fs[2];return ["طول السيخ = ١٫٨٠ − ٠٫١٥ = "+N(f.L)+" م","عدد الأسياخ في كل اتجاه = ("+N(f.L)+" ÷ ٠٫١٥) + ١ = "+N(f.n,0),"الطول الكلي = ٢ × "+N(f.n,0)+" × "+N(f.L)+" = "+N(2*f.n*f.L)+" م","وزن المتر = ١٦² ÷ ١٦٢ = ١٫٥٨ كجم","الوزن = "+N(2*f.n*f.L)+" × ١٫٥٨ = "+N(f.w,1)+" كجم. وباقي القواعد حسبناها لك بنفس الطريقة في الجدول."]}}]},
+
+{n:"الرقاب والميدات",dy:10,in:"طلعنا من القواعد: رقاب الأعمدة لين الميدات، ثم الميدات تربط الأعمدة ببعض.",
+ D:[
+ ["طول تراكب أسياخ الرقبة مع أشاير القاعدة تاخذه من وين؟",["٤٠ مرة القطر دايمًا","من المخططات الإنشائية وجدول الوصلات اللي حسبه المصمم","على تقدير الحداد"],1,"طول الوصلة يتغير مع القطر ومقاومة الخرسانة ومكان الوصلة، والكود يحسبه من طول التماسك. المهندس ينفّذ المخطط وما يألّف رقم.","SBC 304: تفاصيل التسليح والوصلات",2],
+ ["صبيت الرقاب والميدات. كم يوم تعالجها بالرش؟",["يوم واحد","٣ أيام","٧ أيام على الأقل"],2,"الخرسانة العادية تبقى رطبة ٧ أيام على الأقل بعد الصب. وفي حر مكة تبدأ الرش بدري وتغطيها بخيش مبلول.","SBC 304: معالجة الخرسانة",2,1],
+ ["قبل الردم، وش تسوي لأسطح القواعد والرقاب والميدات اللي بتندفن؟",["ولا شي، الخرسانة ما يضرها التراب","دهان بلاستيك أبيض","عزل بيتوميني وجهين بعد ما تخلص المعالجة وينشف السطح"],2,"الرطوبة والأملاح في التربة تهاجم الخرسانة والحديد. العزل يتركب على سطح نظيف وجاف، وينفحص قبل الردم لأنه بيختفي.","ممارسة هندسية (مواصفات المشروع وتوصيات تقرير التربة)",3]],
+ C:[
+ {q:"خرسانة رقاب الأعمدة كم م³؟ كل الرقاب ٣٠×٣٠ سم وارتفاعها ٠٫٧٠ م.",u:"م³",a:function(){return q.neck},
+  h:"عدد الأعمدة = عدد تقاطعات المحاور في المسقط. والحجم = العدد × ٠٫٣٠ × ٠٫٣٠ × ٠٫٧٠.",
+  s:function(){return ["الحجم = "+N(q.N,0)+" × ٠٫٣٠ × ٠٫٣٠ × ٠٫٧٠ = "+N(q.neck)+" م³"]}},
+ {q:"خرسانة الميدات كم م³؟ القطاع ٢٥×٦٠ سم، وتنحسب بالطول الصافي بين الأعمدة.",u:"م³",a:function(){return q.tb},
+  h:"البحر الصافي = المسافة بين المحاور − عرض العمود (٠٫٣٠). احسب الاتجاهين، ثم اضرب مجموع الأطوال في ٠٫٢٥ × ٠٫٦٠.",
+  s:function(){return ["باتجاه العرض: "+N(m.ny,0)+" خطوط × "+spanW(m.nx-1)+" × ("+N(m.sx)+" − ٠٫٣٠) = "+N(q.tbX)+" م","باتجاه الطول: "+N(m.nx,0)+" خطوط × "+spanW(m.ny-1)+" × ("+N(m.sy)+" − ٠٫٣٠) = "+N(q.tbY)+" م","مجموع الأطوال = "+N(q.tbL)+" م","الحجم = "+N(q.tbL)+" × ٠٫٢٥ × ٠٫٦٠ = "+N(q.tb)+" م³"]}}]},
+
+{n:"الردم وصبة الأرضية",dy:8,in:"الأساسات معزولة ومستلمة. نردم حولها، ثم داخل الميدات لين منسوب صبة الأرضية.",
+ D:[
+ ["المقاول يبي يردم الحفرة كلها مرة وحدة باللودر ويدكها من فوق. تقبل؟",["أقبل، أسرع","لا: الردم على طبقات (٢٠ إلى ٢٥ سم) مع الرش والدك، واختبار دمك لكل طبقة حسب المواصفة","أقبل لو غرّقها موية"],1,"الدك من فوق ما يوصل للطبقات اللي تحت، وبعدين تهبط صبة الأرضية وتتشقق. سماكة الطبقة ونسبة الدمك تاخذها من تقرير التربة والمواصفات.","SBC 303: الردم المدكوك",5],
+ ["تربة الردم اللي جابها المقاول فيها خشب ومخلفات بناء. تقبلها؟",["لا: مواد الردم نظيفة وخالية من المواد العضوية والمخلفات","أقبلها تحت وأحط النظيفة فوق","أقبلها لو رخيصة"],0,"المواد العضوية تتحلل وتترك فراغات، والمخلفات ما تندك. الهبوط يطلع بعد سنة والمسؤولية عليك.","SBC 303: مواد الردم",3],
+ ["مواسير الصرف تحت صبة الأرضية مركّبة. وش الإجراء قبل الصب؟",["أصب، ولو فيه تسريب يبان بعدين","أغلّفها خرسانة وخلاص","اختبار المواسير واستلامها قبل التغطية، ثم حاجز رطوبة وشبك حسب المخطط"],2,"أي شبكة بتتغطى تنفحص قبل ما تتغطى. وحاجز الرطوبة تحت البلاطة يمنع صعود الرطوبة للأرضيات.","SBC 701 (اختبار الشبكات) و SBC 1101 (بلاطة الأرضية)",4]],
+ C:[
+ {q:function(){return "حجم الردم حول الأساسات لين منسوب الأرض الطبيعية كم م³؟ الحفر "+N(q.exV)+"، النظافة "+N(q.pcc)+"، القواعد "+N(q.ft)+"، الرقاب "+N(q.neck)+"، الميدات "+N(q.tb)+" ونصها تحت الأرض."},u:"م³",a:function(){return q.fill},
+  h:"الردم = حجم الحفر − حجم الخرسانات المدفونة (النظافة + القواعد + الرقاب + نص الميدات).",
+  s:function(){return ["الخرسانات المدفونة = "+N(q.pcc)+" + "+N(q.ft)+" + "+N(q.neck)+" + ("+N(q.tb)+" ÷ ٢) = "+N(q.bur)+" م³","الردم = "+N(q.exV)+" − "+N(q.bur)+" = "+N(q.fill)+" م³"]}},
+ {q:function(){return "خرسانة صبة الأرضية كم م³؟ سماكتها ١٠ سم على المساحة الصافية داخل الميدات، وهي "+N(q.inA)+" م²."},u:"م³",a:function(){return q.sog},
+  h:"المساحة × ٠٫١٠.",
+  s:function(){return ["الحجم = "+N(q.inA)+" × ٠٫١٠ = "+N(q.sog)+" م³"]}}]},
+
+{n:"أعمدة الدور الأرضي",dy:6,in:"أول عنصر يطلع فوق الأرض. الأعمدة ٣٠×٣٠ سم وارتفاعها ٣٫٢٠ م من وجه الميدة لبطنية السقف.",
+ D:[
+ ["الاستشاري جاي يستلم حديد الأعمدة. وش يراجع؟",["عدد الأسياخ بس","عدد وأقطار الأسياخ، الكانات وتباعدها، أطوال الوصلات، البسكوت، والشاقولية بعد تقفيل النجارة","لون الحديد"],1,"الكانات تمنع انبعاج الأسياخ وتتكثف عند أطراف العمود حسب المخطط. والغطاء والشاقولية ما يتصلحون بعد الصب.","SBC 304: تسليح الأعمدة والكانات",2],
+ ["نسبة الحديد الطولي في العمود حسب الكود، بين كم وكم من مساحة قطاعه؟",["٠٫٥٪ إلى ٤٪","١٪ إلى ٨٪","٢٪ إلى ١٠٪"],1,"أقل من ١٪ يضعف العمود، وأكثر من ٨٪ يزدحم الحديد وما تنزل الخرسانة بينه.","SBC 304: حدود تسليح الأعمدة",1,1],
+ ["كيف تصب عمود ارتفاعه ٣٫٢٠ م؟",["دفعة وحدة من فوق وبدون هزاز عشان النجارة ما تفتح","أزيد موية الخرسانة عشان تنزل لحالها","على طبقات مع الهزاز لكل طبقة، وأمنع انفصال الخرسانة"],2,"الدمك بالهزاز يطلّع الهوا ويمنع التعشيش. والهزاز ينحط في الخرسانة مو على الحديد، وما يطوّل في مكان واحد.","SBC 304: صب الخرسانة ودمكها",3]],
+ C:[
+ {q:"خرسانة أعمدة الدور الأرضي كم م³؟",u:"م³",a:function(){return q.col},
+  h:"عدد الأعمدة × ٠٫٣٠ × ٠٫٣٠ × ٣٫٢٠.",
+  s:function(){return ["الحجم = "+N(q.N,0)+" × ٠٫٣٠ × ٠٫٣٠ × ٣٫٢٠ = "+N(q.col)+" م³"]}},
+ {q:"وزن الحديد الطولي لأعمدة الدور كم كجم؟ كل عمود ٨ أسياخ Ø١٦، وطول السيخ ٤٫٠٠ م شامل الوصلة.",u:"كجم",tol:.02,a:function(){return q.colL},
+  h:"وزن المتر = ١٦² ÷ ١٦٢ = ١٫٥٨ كجم. والوزن = عدد الأعمدة × ٨ × ٤ × وزن المتر.",
+  s:function(){return ["أطوال الحديد = "+N(q.N,0)+" × ٨ × ٤٫٠٠ = "+N(q.N*32)+" م","الوزن = "+N(q.N*32)+" × ١٫٥٨ = "+N(q.colL,0)+" كجم. والكانات حسبناها لك في الجدول."]}}]},
+
+{n:"سقف الدور الأرضي",dy:18,in:"سقف هوردي سماكته ٣٠ سم بجسور مخفية: شدة، بلك، حديد، تمديدات، ثم أكبر صبة في المشروع.",
+ D:[
+ ["متى تتركب مواسير الكهرباء وفتحات السباكة والتكييف في السقف؟",["بعد الصب نكسّر ونمدد","قبل الصب، وتنستلم مع الحديد، وما تمر في الجسور والأعمدة إلا بتفصيلة معتمدة","وقت الصب"],1,"التكسير بعد الصب يقطع الحديد ويضعف القطاع. وأي ماسورة داخل عنصر إنشائي لها شروط في الكود ولازم يوافق عليها المصمم.","SBC 304: المدفونات في الخرسانة",4],
+ [function(){return "صبة السقف حوالي "+N(q.slab,0)+" م³ في يوم واحد. كم عينة مقاومة تاخذ على الأقل؟"},["ما يحتاج، المحطة عندها شهادة","عينة من كل خلاطة","عينة وحدة على الأقل لكل يوم صب، وتزيد عينة لكل ١١٠ م³ أو لكل ٤٦٠ م² من البلاطات"],2,"الكود يحدد أقل عدد: مرة في اليوم لكل نوع خرسانة، ومرة لكل ١١٠ م³، ومرة لكل ٤٦٠ م² من سطح البلاطات والجدران. والمواصفات ممكن تطلب أكثر.","SBC 304: تكرار اختبارات المقاومة",2],
+ ["خلصت تسوية السقف الظهر، والجو حار وفيه هوا. وش تسوي؟",["أتركه ينشف وأرشه بكرة","أبدأ المعالجة بدري: رش وتغطية بخيش مبلول أو نايلون، ٧ أيام على الأقل","أرش إسمنت ناشف على الوجه"],1,"الحر والهوا يسحبون موية السطح بسرعة فتطلع شروخ انكماش. والأحسن من الأساس تصب آخر الليل أو الفجر.","SBC 304: المعالجة والصب في الجو الحار",3],
+ ["المقاول يبي يفك شدة السقف بعد ٣ أيام عشان يلحق الدور الثاني. توافق؟",["أوافق لو شكل الخرسانة قوي","أوافق لو خفّف الأحمال فوق","لا: الفك لما توصل الخرسانة المقاومة المطلوبة وبخطة يعتمدها المهندس، ومع إعادة تدعيم"],2,"الكود ما يعطي عدد أيام ثابت. يربط الفك بمقاومة الخرسانة الفعلية وتحمّل المنشأ، والدور اللي فوق يحمّل على هالسقف وهو لسا صغير.","SBC 304: إزالة الشدات وإعادة التدعيم",6]],
+ C:[
+ {q:function(){return "خرسانة السقف الهوردي كم م³؟ عدد البلك "+N(q.nb,0)+" بلكة، ومقاس البلكة ٤٠×٢٠×٢٥ سم."},u:"م³",a:function(){return q.slab},
+  h:"الخرسانة = مساحة السقف × ٠٫٣٠ − حجم البلك. ومساحة السقف هي مسطح الدور.",
+  s:function(){return ["الحجم الكلي = "+N(q.A)+" × ٠٫٣٠ = "+N(q.A*.3)+" م³","حجم البلك = "+N(q.nb,0)+" × ٠٫٤٠ × ٠٫٢٠ × ٠٫٢٥ = "+N(q.nb*.02)+" م³","الخرسانة = "+N(q.A*.3)+" − "+N(q.nb*.02)+" = "+N(q.slab)+" م³"]}},
+ {q:"قدّر حديد السقف بالطن بمعدل ١٢٠ كجم لكل م³ من خرسانته الصافية.",u:"طن",tol:.02,a:function(){return q.slabS/1000},
+  h:"خرسانة السقف × ١٢٠ ÷ ١٠٠٠.",
+  s:function(){return ["الوزن = "+N(q.slab)+" × ١٢٠ = "+N(q.slabS,0)+" كجم = "+N(q.slabS/1000)+" طن","هذا تقدير مبدئي بالمعدلات، والمعدل نفسه يتغير من مخطط لمخطط. الحصر الدقيق يطلع من جداول التسليح."]}}]},
+
+{n:"الدور الأول والملحق",dy:38,in:"نكرر الأعمدة والسقف للدور الأول، ثم ملحق على نص المسطح. والتكرار فرصتك تراجع نتائج الخرسانة اللي صبيتها.",
+ D:[
+ ["وصلتك نتائج ثلاث اختبارات متتالية عمر ٢٨ يوم لخرسانة مقاومتها المطلوبة ٣٠ ميجا: ٣١ و٢٩ و٣٣. مقبولة؟",["مرفوضة، فيها نتيجة أقل من ٣٠","مقبولة: متوسط الثلاثة ما يقل عن ٣٠، ولا نتيجة نزلت عن ٣٠ بأكثر من ٣٫٥ ميجا","مقبولة لأن أعلى نتيجة ٣٣"],1,"شرطين مع بعض: متوسط أي ثلاث اختبارات متتالية ما يقل عن المقاومة المطلوبة، وما فيه اختبار أقل منها بأكثر من ٣٫٥ ميجاباسكال (للخرسانة لين ٣٥ ميجا). والاختبار الواحد متوسط أسطوانتين على الأقل من نفس العينة.","SBC 304: معايير قبول مقاومة الخرسانة",2],
+ ["أشاير عمود في الدور الأول طالعة مرحّلة ٥ سم عن مكانها. وش تسوي؟",["أثنيها بالماسورة لين ترجع","أسخّنها وأعدلها","أوقف وأرفعها للمصمم: ما تنثني أسياخ مدفونة في الخرسانة إلا بموافقته وبحل معتمد"],2,"ثني السيخ المدفون جزئيًا يضعفه ويكسّر الخرسانة حوله. الحل يقرره المصمم.","SBC 304: ثني التسليح في الموقع",4],
+ ["المضخة تعطلت ونص سقف الدور الأول مصبوب. وين توقف الصب؟",["وين ما وقفت الخرسانة","فاصل صب عمودي في الثلث الأوسط من بحر البلاطة أو الجسر، بتوجيه المهندس","عند وجه العمود"],1,"القص أقل ما يكون في الثلث الأوسط من البحر، فالفاصل هناك أرحم على المنشأ. وسطح الفاصل يتنظف ويتخشّن قبل ما تكمل الصب.","SBC 304: فواصل الصب",3]],
+ C:[
+ {q:function(){return "إجمالي خرسانة العظم كم م³؟ نظافة "+N(q.pcc)+"، قواعد "+N(q.ft)+"، رقاب "+N(q.neck)+"، ميدات "+N(q.tb)+"، صبة أرضية "+N(q.sog)+"، وأعمدة الدور "+N(q.col)+" وسقفه "+N(q.slab)+". الأول مثل الأرضي والملحق نصه."},u:"م³",a:function(){return q.rcAll},
+  h:"الأساسات وصبة الأرضية مرة وحدة، و(أعمدة + سقف) × ٢٫٥.",
+  s:function(){return ["الأساسات وصبة الأرضية = "+N(q.pcc+q.ft+q.neck+q.tb+q.sog)+" م³","الأدوار = ("+N(q.col)+" + "+N(q.slab)+") × ٢٫٥ = "+N(2.5*(q.col+q.slab))+" م³","الإجمالي = "+N(q.rcAll)+" م³"]}},
+ {q:function(){return "فحص منطقية: كم م³ خرسانة لكل م² من مسطحات البناء ("+N(q.bua)+" م²)؟"},u:"م³/م²",tol:.03,a:function(){return q.perM},
+  h:"إجمالي الخرسانة ÷ مسطحات البناء.",
+  s:function(){return ["المعدل = "+N(q.rcAll)+" ÷ "+N(q.bua)+" = "+N(q.perM)+" م³/م²","المعدلات المتداولة بين المقاولين للفلل تدور حول ٠٫٣ إلى ٠٫٤٥، وهي للمقارنة بس ومو من الكود. رقمنا في أسفل المدى لأن اللعبة ما فيها درج ولا خزانات ولا دروة سطح. ولو طلع رقمك بعيد عن المدى، راجع حصرك قبل ما تسلّمه."]}}]},
+
+{n:"المباني",dy:25,in:"الهيكل واقف. الحين البلك: ٢٠ سم معزول للخارجي و١٥ سم للداخلي، والمتر المربع ١٢٫٥ بلكة.",
+ D:[
+ ["ليش البلك الخارجي معزول؟",["شكله أحلى","أرخص من العادي","العزل الحراري إلزامي للمباني السكنية، وبدونه ما يتحقق كود الطاقة"],2,"كود ترشيد الطاقة للمباني السكنية يحدد عزل الجدران والأسقف والزجاج. جدار خارجي بدون عزل يعني فاتورة تكييف عالية ومخالفة.","SBC 602: ترشيد الطاقة للمباني السكنية",5],
+ ["البنّاء يبي يرفع الجدار ٣٫٢٠ م في يوم واحد. تسمح؟",["أسمح، أسرع","لا: ارتفاع اليوم الواحد محدود، والمعتاد حوالي متر ونص، عشان المونة تمسك","أسمح لو زاد الإسمنت في المونة"],1,"المونة الطرية تحت وزن مداميك كثيرة تنضغط ويميل الجدار. وآخر مدماك تحت السقف يتقفل بعدين.","ممارسة هندسية (مواصفات أعمال المباني)",2],
+ ["فوق فتحة الباب والشباك وش تحط؟",["بلك عادي على خشبة","عتب خرساني مسلح يرتكز على الجدار من الجهتين، والمعتاد ٢٠ سم","زاوية حديد صغيرة"],1,"العتب يشيل وزن الجدار فوق الفتحة وينقله للجوانب. بدونه تطلع شروخ مايلة من زوايا الفتحة.","SBC 305 والممارسة الهندسية",2],
+ ["كيف تربط جدار البلك بالعمود الخرساني؟",["المونة تكفي","أترك فراغ ٥ سم","أشاير أو كانات ربط كل كم مدماك حسب التفصيلة، وشبك على خط الالتقاء قبل اللياسة"],2,"البلك والخرسانة يتمددون بشكل مختلف، فخط الالتقاء أول مكان يشرخ. الربط يثبت الجدار والشبك يمنع شرخ اللياسة.","SBC 305 والممارسة الهندسية",2]],
+ C:[
+ {q:function(){return "كم بلكة تحتاج للجدران الخارجية في الدور الأرضي؟ الطول الصافي بعد خصم الأعمدة "+N(q.extLen)+" م، الارتفاع ٣٫٢٠ م، والفتحات "+N(m.oe)+" م²."},u:"بلكة",d:0,tol:.01,a:function(){return q.extA*12.5},
+  h:"المساحة الصافية = الطول × الارتفاع − الفتحات، ثم × ١٢٫٥.",
+  s:function(){return ["المساحة = "+N(q.extLen)+" × ٣٫٢٠ − "+N(m.oe)+" = "+N(q.extA)+" م²","العدد = "+N(q.extA)+" × ١٢٫٥ = "+N(q.extA*12.5,0)+" بلكة"]}},
+ {q:function(){return "وكم بلكة للجدران الداخلية في الدور؟ أطوالها "+N(m.li)+" م، الارتفاع ٣٫٢٠ م، وفيها "+cntW(m.di,"باب","أبواب")+" مقاس ٠٫٩٠×٢٫٢٠ م."},u:"بلكة",d:0,tol:.01,a:function(){return q.intA*12.5},
+  h:"اخصم مساحة الأبواب من مساحة الجدران، ثم × ١٢٫٥.",
+  s:function(){return ["مساحة الأبواب = "+N(m.di,0)+" × ٠٫٩٠ × ٢٫٢٠ = "+N(m.di*1.98)+" م²","المساحة الصافية = "+N(m.li)+" × ٣٫٢٠ − "+N(m.di*1.98)+" = "+N(q.intA)+" م²","العدد = "+N(q.intA)+" × ١٢٫٥ = "+N(q.intA*12.5,0)+" بلكة"]}}]},
+
+{n:"تأسيس الكهرباء والسباكة",dy:20,in:"قبل ما تتغطى الجدران: مواسير وعلب الكهرباء، وخطوط التغذية والصرف.",
+ D:[
+ ["متى يشتغل الكهربائي والسباك على الجدران؟",["بعد اللياسة عشان الجدار يكون مستوي","بعد المباني وقبل اللياسة: تكسير وتمديد وتثبيت علب، ثم اختبار","بعد الدهان"],1,"اللياسة تغطي التمديدات وتقفل عليها. والتكسير بعد اللياسة شغل مرتين وشروخ.","تسلسل التنفيذ (ممارسة هندسية)",4],
+ ["السباك خلّص مواسير التغذية داخل الجدران ويبي يقفل عليها. وش تطلب؟",["صورة للتمديدات تكفي","تشغيل الموية خمس دقايق","اختبار ضغط للشبكة واستلامها قبل التغطية"],2,"التسريب داخل الجدار ما يبان إلا بعد التشطيب، وإصلاحه وقتها تكسير بلاط ودهان.","SBC 701: اختبار شبكات السباكة",4],
+ ["ماسورة صرف أفقية ٤ بوصة. كم أقل ميل لها تقريبًا؟",["بدون ميل","١٪","١٠٪"],1,"الميل القليل يوقّف المخلفات، والميل الكبير مرة يسحب الموية ويترك الصلب. والأقطار الصغيرة لين ٢٫٥ بوصة تحتاج ٢٪.","SBC 701: ميول مواسير الصرف",2,1],
+ ["أفياش الحمامات والمطبخ: وش الحماية المطلوبة؟",["قاطع عادي يكفي","قاطع تسريب أرضي حساسيته ٣٠ مللي أمبير، مع تأريض كامل","فيوز أكبر"],1,"القاطع العادي يحمي السلك من الحمل الزايد، مو الإنسان من الصعق. قاطع التسريب يفصل في جزء من الثانية.","SBC 401: الحماية من الصدمة الكهربائية",3]],
+ C:[
+ {q:function(){return "كم نقطة كهرباء في الفيلا كلها؟ الأرضي "+N(m.pe[0],0)+"، الأول "+N(m.pe[1],0)+"، الملحق "+N(m.pe[2],0)+"."},u:"نقطة",int:1,a:function(){return q.pts},
+  h:"حصر بالعدد: اجمع الأدوار الثلاثة.",
+  s:function(){return ["المجموع = "+N(m.pe[0],0)+" + "+N(m.pe[1],0)+" + "+N(m.pe[2],0)+" = "+N(q.pts,0)+" نقطة","في المشروع الحقيقي تعدّها من مخطط الكهرباء: إنارة، أفياش، مفاتيح، تكييف."]}}]},
+
+{n:"اللياسة",dy:25,in:"التمديدات مستلمة. اللياسة تغطي كل شي تحتها، فأي غلط قبلها يندفن معها.",
+ D:[
+ ["وش ترتيب اللياسة الصح على جدار فيه بلك وأعمدة؟",["بطانة سميكة مرة وحدة","تنظيف ورش، طرطشة، شبك على التقاء البلك بالخرسانة، ودع وأوتار، ثم بطانة وظهارة","ظهارة ناعمة مباشرة"],1,"الطرطشة تمسّك اللياسة بالجدار، والودع والأوتار تضبط الاستقامة والسماكة، والشبك يمنع الشرخ على خط الالتقاء.","ممارسة هندسية (مواصفات أعمال اللياسة)",3],
+ ["جدار مايل، وعشان تعدله اللياسة لازم تصير ٥ سم. وش الحل؟",["ألَيّسها ٥ سم طبقة وحدة","أزيد الإسمنت في الخلطة","ما أقبل الجدار من الأساس. ولو لازم، على طبقات مع شبك، والسماكة المعتادة ١٫٥ إلى ٢ سم"],2,"الطبقة السميكة تنفصل وتتشقق من وزنها. واللياسة تشطيب، مو علاج لغلط المباني.","ممارسة هندسية (مواصفات أعمال اللياسة)",3],
+ ["خلصت اللياسة. وش بعدها؟",["أدهن ثاني يوم","رش بالموية كم يوم، وأنتظر تجف تمامًا قبل المعجون والدهان","أشغّل المكيف عشان تنشف"],1,"اللياسة تحتاج موية عشان تقوى مثل الخرسانة. والدهان على لياسة رطبة يقشر وينتفخ.","ممارسة هندسية (مواصفات أعمال اللياسة)",2]],
+ C:[
+ {q:function(){return "مساحة اللياسة الداخلية للدور الأرضي كم م²؟ صافي الجدران الداخلية "+N(q.intA)+" م² وتتليّس من الوجهين، وصافي الخارجية "+N(q.extA)+" م² من وجهها الداخلي."},u:"م²",a:function(){return q.plIn},
+  h:"الداخلية × ٢ + الخارجية × ١.",
+  s:function(){return ["المساحة = ٢ × "+N(q.intA)+" + "+N(q.extA)+" = "+N(q.plIn)+" م²"]}}]},
+
+{n:"العزل",dy:7,in:"قبل البلاط: عزل الحمامات والسطح. شغل ما ينشاف بعدين، وغلطته تطلع في سقف الجيران.",
+ D:[
+ ["عزل أرضية الحمام يوصل لوين؟",["الأرضية بس","الأرضية كاملة ويطلع على الجدران ٢٠ إلى ٣٠ سم، ومنطقة الدش أعلى، مع تدوير الزوايا","حول الصفاية بس"],1,"الموية تتسرب من التقاء الأرضية بالجدار أول شي. الرفعة على الجدار وتدوير الزوايا يقفلون هالخط.","ممارسة هندسية (مواصفات أعمال العزل)",3],
+ ["خلص العزل. تبلّط على طول؟",["إيه، كل يوم تأخير خسارة","أرش موية خمس دقايق وأشوف","اختبار غمر بالموية ٤٨ ساعة وأفحص السقف اللي تحته، ثم طبقة حماية"],2,"التسريب الصغير يحتاج وقت عشان يبان. وبعد البلاط إصلاحه يعني تكسير كل شي فوقه.","ممارسة هندسية (اختبار الغمر)",4],
+ ["سطح الفيلا المكشوف: وش لازم يتحقق؟",["عزل مائي بس، الحرارة ما تهم","ميول لنقاط الصرف، عزل مائي مختبر، وعزل حراري حسب كود الطاقة","بلاط فاتح يكفي"],1,"السطح أكثر عنصر تدخل منه الحرارة والموية. الميول تمنع تجمع الموية، والعزل الحراري للسقف مطلوب في كود الطاقة السكني.","SBC 602 (عزل الأسقف) والممارسة الهندسية",4]],
+ C:[
+ {q:function(){return "مساحة عزل الحمامات كم م²؟ عندك "+N(m.bt,0)+" حمامات، كل حمام ٢٫٠×٢٫٥ م، والعزل يطلع ٣٠ سم على الجدران."},u:"م²",a:function(){return q.wpB},
+  h:"للحمام الواحد: مساحة الأرضية + (المحيط × ٠٫٣٠).",
+  s:function(){return ["الأرضية = ٢٫٠ × ٢٫٥ = ٥ م²","الرفعة = محيط ٩ م × ٠٫٣٠ = ٢٫٧ م²","للحمام = ٧٫٧ م²، وللكل = "+N(m.bt,0)+" × ٧٫٧ = "+N(q.wpB)+" م²"]}}]},
+
+{n:"البلاط",dy:25,in:"العزل مختبر ومحمي. البلاط أول شي يشوفه العميل، وأغلى بند تشطيب عندك.",
+ D:[
+ ["متى يدخل البلّاط؟",["قبل اللياسة","بعد اللياسة والعزل وأسقف الجبس ووجه الدهان الأول، وقبل الوجه النهائي","آخر شي بعد الأبواب والدهان النهائي"],1,"الأعمال اللي توسّخ تخلص قبل البلاط، والوجه النهائي والأبواب بعده عشان ما تتضرر.","تسلسل التنفيذ (ممارسة هندسية)",3],
+ ["بورسلان ٦٠×١٢٠ على الأرضية: وش طريقة التركيب الصح؟",["خلطة إسمنت ورمل سميكة","نقط غراء في الزوايا","غراء بلاط مناسب بتغطية كاملة لظهر البلاطة، وفواصل منتظمة"],2,"البورسلان امتصاصه شبه صفر فما يمسك في خلطة الإسمنت العادية. والفراغ تحت البلاطة يكسرها ويطبّلها.","ممارسة هندسية (نشرات المصنّع)",3],
+ ["أرضية الحمام: كيف تتأكد من الميول؟",["بالنظر","ميل ١ إلى ٢٪ نحو الصفاية، وأجرّبه بالموية وقت الشغل","ميزان الموية يكون صفر"],1,"أرضية حمام بدون ميل يعني موية واقفة. والتجربة بالموية وقت الشغل أرخص من فك البلاط.","ممارسة هندسية",2]],
+ C:[
+ {q:function(){return "كم م² بلاط تطلب لأرضيات الدور الأرضي مع ٧٪ هالك؟ المساحة الصافية "+N(q.floor)+" م²."},u:"م²",a:function(){return q.tile},
+  h:"المساحة × ١٫٠٧.",
+  s:function(){return ["الكمية = "+N(q.floor)+" × ١٫٠٧ = "+N(q.tile)+" م²","الهالك يغطي القص والكسر، ويزيد مع المقاسات الكبيرة والتركيب المايل."]}}]},
+
+{n:"الأبواب والشبابيك والدهان",dy:30,in:"آخر مرحلة شغل: فتحات الواجهة، قواطع الجبس، ثم الدهان اللي يقفّل كل شي.",
+ D:[
+ ["شبابيك الواجهة: وش تختار؟",["زجاج مفرد، أرخص","زجاج مزدوج بقطاعات معزولة تحقق كود الطاقة","زجاج مفرد مع ستارة ثقيلة"],1,"الزجاج أضعف نقطة في عزل الواجهة. كود الطاقة السكني يحدد أداء النوافذ، والمزدوج يقلل الحرارة والصوت.","SBC 602: النوافذ والزجاج",3],
+ ["جدار جبس بورد بين غرفتين والعميل يبي عزل صوت. وش التفصيلة؟",["لوح واحد من كل جهة وفراغ فاضي","لوح أسمك بس","هيكل معدني، صوف صخري داخل الفراغ، ألواح مزدوجة، وتقفيل المحيط والفواصل"],2,"الصوت يمر من الفراغ الفاضي ومن أي فتحة في المحيط. اللي يعزل: كتلة (ألواح مزدوجة) مع مادة ماصة (صوف صخري) مع إحكام.","ممارسة هندسية (نشرات المصنّع)",2],
+ ["ترتيب الدهان الصح؟",["وجهين نهائي مباشرة على اللياسة","أساس، معجون وصنفرة، وجه أول، ثم الوجه النهائي بعد البلاط والأبواب","معجون ثم وجه واحد سميك"],1,"الأساس يقفل مسام اللياسة، والمعجون يسوّي السطح. والوجه النهائي آخر شي عشان ما يتوسخ من باقي الأعمال.","ممارسة هندسية (نشرات المصنّع)",2]],
+ C:[
+ {q:function(){return "كم لتر دهان نهائي تحتاج؟ المساحة "+N(q.paintA)+" م²، وجهين، واللتر يغطي ١٠ م² للوجه الواحد."},u:"لتر",tol:.02,a:function(){return q.paintL},
+  h:"المساحة × عدد الأوجه ÷ معدل التغطية.",
+  s:function(){return ["الكمية = "+N(q.paintA)+" × ٢ ÷ ١٠ = "+N(q.paintL,0)+" لتر","معدل التغطية تاخذه من نشرة المنتج، ويتغير مع نوع الدهان وخشونة السطح."]}}]},
+
+{n:"الاختبارات والتسليم",dy:10,in:"الفيلا واقفة ومشطبة. باقي تثبت إنها شغالة، وتقفّل تسعيرك، وتسلّم المفتاح.",
+ D:[
+ ["قبل ما تسلّم العميل، وش تجهّز؟",["المفاتيح","قائمة ملاحظات غرفة غرفة وتقفيلها، اختبارات تشغيل الكهرباء والسباكة، ومخططات كما نُفّذ مع الضمانات","تنظيف بس"],1,"التسليم الابتدائي ينبني على قائمة الملاحظات. والمخططات كما نُفّذ هي مرجع الصيانة بعدين.","ممارسة هندسية (إجراءات التسليم)",3],
+ ["عشان العميل يسكن ويوصّل الخدمات نظاميًا، وش يحتاج؟",["فاتورة المقاول","صور للفيلا","شهادة إشغال تصدر بعد تقارير الفحص حسب كود البناء"],2,"شهادة الإشغال تثبت إن المبنى تنفّذ حسب الكود والرخصة. وهي نتيجة زيارات الفحص اللي بدأت من أول مرحلة.","اللائحة التنفيذية لنظام تطبيق كود البناء السعودي: شهادة الإشغال",5],
+ ["حصرك طلّع التكلفة المباشرة. وش تضيف عشان يصير سعر مقاول؟",["ولا شي، التكلفة هي السعر","مصاريف عامة وربح، واحتياطي للبنود غير المتوقعة","الضريبة بس"],1,"التكلفة المباشرة مواد ومصنعيات. المقاول يحمّل عليها مصاريف الموقع والإدارة والربح واحتياطي المخاطر، ونسبها تختلف من شركة لشركة.","مبادئ تسعير المشاريع (ممارسة مهنية)",0]],
+ C:[
+ {q:function(){return "سعر المقاول: تكلفتك المباشرة لكل البنود، ومعها بنود هالمرحلة، "+N(directAll(),0)+" ريال. أضف ١٠٪ احتياطي، ثم ١٥٪ مصاريف عامة وربح. كم السعر؟"},u:"ريال",d:0,tol:.005,a:function(){return directAll()*1.1*1.15},
+  h:"التكلفة × ١٫١٠ × ١٫١٥.",
+  s:function(){var d=directAll();return ["بعد الاحتياطي = "+N(d,0)+" × ١٫١٠ = "+N(d*1.1,0)+" ريال","بعد المصاريف والربح = "+N(d*1.1,0)+" × ١٫١٥ = "+N(d*1.265,0)+" ريال"]}},
+ {q:function(){return "وكم يطلع سعر المتر المربع؟ مسطحات البناء "+N(q.bua)+" م²."},u:"ريال/م²",d:0,tol:.01,a:function(){return directAll()*1.265/q.bua},
+  h:"سعر المقاول ÷ مسطحات البناء.",
+  s:function(){var p=directAll()*1.265;return ["سعر المتر = "+N(p,0)+" ÷ "+N(q.bua)+" = "+N(p/q.bua,0)+" ريال/م²","الرقم لبنود اللعبة بس. الفيلا الكاملة فيها بنود ثانية ما حصرناها."]}}]}
+];
+
+/* ===== حالة اللعبة ===== */
+var OPEN=-1,HINT={};
+function dKey(s,i){return 'd~'+s+'~'+i}
+function cKey(s,i){return 'c~'+s+'~'+i}
+function stDone(s){return aNum('s~'+s)>0}
+function unlocked(s){return s===0||stDone(s-1)}
+function curStage(){for(var i=0;i<ST.length;i++)if(!stDone(i))return i;return ST.length}
+function totalStars(){var n=0;for(var i=0;i<ST.length;i++)n+=aNum('s~'+i);return n}
+function rankName(n){return n>=40?'مدير مشروع':n>=28?'مهندس تنفيذ':n>=12?'مهندس موقع':'مهندس متدرب'}
+function txt(x){return typeof x==='function'?x():x}
+function days(s){return Math.max(1,Math.round(ST[s].dy*m.k))}
+function isCode(s){return /^(SBC|نظام|اللائحة)/.test(s)}
+function stageReady(s){var S=ST[s],i;for(i=0;i<S.D.length;i++)if(!aHas(dKey(s,i)))return false;for(i=0;i<S.C.length;i++)if(!aNum(cKey(s,i)))return false;return true}
+function stageScore(s){var S=ST[s],p=0,late=0;
+  S.D.forEach(function(d,i){if(Number(aGet(dKey(s,i),-1))===d[2])p++;else late+=d[5]||0});
+  S.C.forEach(function(c,i){var v=aNum(cKey(s,i));p+=v===1?1:v===2?.5:0});
+  var r=p/(S.D.length+S.C.length);return{stars:r>=.85?3:r>=.55?2:1,late:late}}
+function lateAll(){var n=0;for(var i=0;i<ST.length;i++)if(stDone(i))n+=stageScore(i).late;return n}
+
+/* ===== العرض ===== */
+function boqRows(lines,head){var h=head?'<tr><th>البند</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr>':'';
+  lines.forEach(function(l){h+='<tr><td>'+esc(l[1])+'<small>'+esc(l[2])+'</small></td><td class="num">'+N(l[3],qd(l[2]))+'</td><td><input class="num" inputmode="decimal" data-p="'+l[4]+'" value="'+price(l[4])+'" aria-label="سعر '+esc(l[1])+'"></td><td class="num">'+N(l[3]*price(l[4]),0)+'</td></tr>'});return h}
+function saveNote(){var el=$('note');if(el&&el.dataset.s!=null){var v=el.value;aSet('n~'+el.dataset.s,v.trim()?v:'')}}
+function renderStage(){
+  if(OPEN<0)return;var s=OPEN,S=ST[s],h='',keep={},ae=document.activeElement,aid=ae&&ae.id,old=$('note');
+  if(old&&old.dataset.s===String(s)){saveNote();var ins=document.querySelectorAll('#stage input[data-ci]');for(var z=0;z<ins.length;z++)keep[ins[z].id]=ins[z].value}
+  h+='<div class="sheet"><div class="sh"><h2>'+dg(s+1)+'. '+esc(S.n)+'</h2><small>'+dayW(days(s))+' شغل</small></div><p class="intro">'+esc(S.in)+'</p><p class="links">'+(COMPASS?'<a href="'+COMPASS+'"'+ext(COMPASS)+'>افتح حلقات الدورة في البوصلة</a>':'')+'<a href="https://claude.ai/new?q='+encodeURIComponent('سوّ لي مقابلة قصيرة عن مرحلة «'+S.n+'» في تنفيذ الفلل: القرارات والاستلام والحصر. خمسة أسئلة، سؤال سؤال، وانتظر جوابي. أنا مهندس مدني حديث الخبرة. قيّم كل جواب من ٥ وصحح باختصار وباللهجة السعودية.')+'" target="_blank" rel="noopener">تمرّن عليها مقابلة</a></p></div>';
+  h+='<div class="sheet"><h2>قرارات الموقع</h2>';
+  S.D.forEach(function(d,i){var ch=aGet(dKey(s,i),''),done=ch!=='',ord=d[6]?d[1].map(function(_,j){return j}):perm(d[1].length,s*31+i+7);
+    h+='<div class="dq"><p class="q">'+esc(txt(d[0]))+'</p><div class="opts">';
+    ord.forEach(function(j){var cl='opt';if(done){if(j===d[2])cl+=' ok';else if(j===Number(ch))cl+=' no'}h+='<button type="button" class="'+cl+'" data-d="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'>'+esc(d[1][j])+'</button>'});
+    h+='</div>';
+    if(done){var ok=Number(ch)===d[2];h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'صح. ':'مو هذا. ')+'</b>'+esc(d[3])+(ok||!d[5]?'':' <i>تأخير '+dayW(d[5])+' على الجدول.</i>')+'<br><span class="src'+(isCode(d[4])?'':' pr')+'">'+esc(d[4])+'</span><br><button type="button" class="mini ai-b" data-xd="'+i+'">اشرح لي أكثر</button><div class="ai" id="xd'+i+'" hidden></div></div>'}
+    h+='</div>'});
+  h+='</div><div class="sheet"><h2>الحصر</h2>';
+  S.C.forEach(function(c,i){var v=aNum(cKey(s,i));h+='<div class="dq"><p class="q">'+esc(txt(c.q))+'</p>';
+    if(v)h+='<div class="fb ok"><b>'+(v===3?'الحل: ':'صح: ')+'</b><span class="num">'+N(c.a(),c.int?0:(c.d!=null?c.d:2))+' '+esc(c.u)+'</span><ol class="steps">'+c.s().map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><button type="button" class="mini ai-b" data-xc="'+i+'">اشرح لي الحل</button><div class="ai" id="xc'+i+'" hidden></div></div>';
+    else h+='<div class="ans"><input id="ci'+i+'" data-ci="'+i+'" inputmode="text" autocomplete="off" placeholder="الناتج أو العملية: \u206615*19*1.6\u2069" aria-label="جوابك"><button type="button" class="btn" data-c="'+i+'">تحقق</button></div><div class="live" id="cl'+i+'"></div><button type="button" class="mini" data-h="'+i+'">تلميح</button><button type="button" class="mini" data-r="'+i+'">ورّني الحل</button><div class="fb" id="ch'+i+'" hidden></div>';
+    h+='</div>'});
+  h+='</div><div class="sheet"><h2>ملاحظاتي من م. جمعة</h2><p class="intro">اكتب اللي قاله م. جمعة عن هالمرحلة، ولو خالف اللي هنا اكتبه بعد.</p><textarea class="note" id="note" data-s="'+s+'" maxlength="4000" aria-label="ملاحظاتي من الدورة"></textarea><div class="row ai-r"><button type="button" class="btn ghost" id="nqBtn">اختبرني من ملاحظاتي</button></div><div id="nq"></div></div>';
+  h+='<div class="sheet irbox" id="ir">';
+  if(stDone(s)){var sc=stageScore(s);h+='<div class="stamp">معتمد '+'★'.repeat(aNum('s~'+s))+'</div><p>'+(sc.late?'الاستشاري اعتمدها بملاحظات. أخطاء القرارات أخّرت الجدول '+dayW(sc.late)+'.':'الاستشاري اعتمد المرحلة بدون ملاحظات.')+'</p><div class="tw"><table class="bq">'+boqRows(boqLines().filter(function(l){return l[0]===s}),1)+'</table></div><div class="row">'+(s+1<ST.length?'<a class="go" href="#marhala-'+(s+1)+'">المرحلة الجاية</a>':'<a class="go" href="#boq">شوف ملف الفيلا</a>')+'<button type="button" class="btn ghost" id="redo">أعد المرحلة</button></div>'}
+  else{var rd=stageReady(s);h+='<h2>طلب الفحص</h2><p class="intro">'+(rd?'كل شي جاهز. ارفع الطلب للاستشاري.':'جاوب على القرارات وخلّص الحصر، وبعدها ارفع طلب الفحص للاستشاري.')+'</p><div class="row"><button type="button" class="btn act" id="irBtn"'+(rd?'':' disabled')+'>ارفع طلب الفحص</button></div>'}
+  h+='</div>';
+  $('stage').innerHTML=h;$('note').value=aGet('n~'+s,'');renderNQ();
+  for(var id in keep){var ke=$(id);if(ke)ke.value=keep[id]}
+  if(aid&&(aid==='note'||/^ci\d+$/.test(aid))&&$(aid)){try{$(aid).focus()}catch(e){}}}
+/* أسئلة من ملاحظاته هو: تنحفظ مع الملاحظات */
+var NQA={},nqBusy=false;
+function cleanNQ(a){var out=[];if(!Array.isArray(a))return out;a.forEach(function(x){if(out.length>=5||!x||typeof x.q!=='string'||!x.q.trim()||!Array.isArray(x.o)||x.o.length<2||x.o.length>4)return;for(var i=0;i<x.o.length;i++)if(typeof x.o[i]!=='string'||!x.o[i].trim())return;var ai=Number(x.a);if(!Number.isInteger(ai)||ai<0||ai>=x.o.length)return;out.push({q:x.q.slice(0,300),o:x.o.map(function(t){return t.slice(0,200)}),a:ai,w:typeof x.w==='string'?x.w.slice(0,400):''})});return out}
+function nqList(s){try{return cleanNQ(JSON.parse(aGet('nq~'+s,'[]')))}catch(e){return[]}}
+function renderNQ(){var el=$('nq');if(!el||OPEN<0)return;var s=OPEN,h='';
+  nqList(s).forEach(function(x,i){var ch=NQA[s+'~'+i],done=ch!=null;h+='<div class="dq"><p class="q">'+esc(x.q)+'</p><div class="opts">';
+    x.o.forEach(function(o,j){var cl='opt';if(done){if(j===x.a)cl+=' ok';else if(j===ch)cl+=' no'}h+='<button type="button" class="'+cl+'" data-nq="'+i+'" data-no="'+j+'"'+(done?' disabled':'')+'>'+esc(o)+'</button>'});
+    h+='</div>'+(done?'<div class="fb '+(ch===x.a?'ok':'no')+'"><b>'+(ch===x.a?'صح. ':'مو هذا. ')+'</b>'+esc(x.w)+'<br><span class="src pr">من ملاحظاتك عن دورة م. جمعة</span></div>':'')+'</div>'});
+  el.innerHTML=h}
+async function makeNQ(){
+  if(!AI||nqBusy||OPEN<0)return;saveNote();var s=OPEN,note=String(aGet('n~'+s,'')).trim(),b=$('nqBtn');
+  if(note.length<40){toast('اكتب ملاحظاتك من الحلقة أول، ولو كم سطر');return}
+  nqBusy=true;if(b){b.disabled=true;b.textContent='يجهّز الأسئلة…'}
+  try{var r=cleanNQ(await AI.json('أنت تساعد مهندس مدني سعودي يذاكر دورة تنفيذ فلل. هذي ملاحظاته اللي كتبها بنفسه عن مرحلة «'+ST[s].n+'». اكتب ثلاثة أسئلة اختيار من متعدد تختبره في اللي كتبه هو فقط، بدون أي معلومة من خارج الملاحظات، وباللهجة السعودية. لكل سؤال ثلاثة خيارات، واحد منها صحيح والباقي مقنعة.\nرد بمصفوفة JSON فقط بهذا الشكل: [{"q":"السؤال","o":["خيار","خيار","خيار"],"a":0,"w":"ليش الجواب صحيح حسب الملاحظات"}] حيث a رقم الخيار الصحيح بدءًا من صفر، ونوّع مكانه بين الأسئلة.\n\nالملاحظات:\n'+note.slice(0,4000),{cache:false}));
+    if(!r.length)toast('الرد ما طلع بالشكل المطلوب. جرّب مرة ثانية.');else{for(var k in NQA)if(k.indexOf(s+'~')===0)delete NQA[k];aSet('nq~'+s,JSON.stringify(r));toast('جهزت أسئلتك من ملاحظاتك')}}
+  catch(e){toast(aiErr(e))}
+  nqBusy=false;if(OPEN===s){renderNQ();b=$('nqBtn');if(b){b.disabled=false;b.textContent='اختبرني من ملاحظاتي'}}}
+function openStage(s){saveNote();if(s<0||s>=ST.length||!unlocked(s)){OPEN=-1;$('stage').hidden=true;return}OPEN=s;renderStage();$('stage').hidden=false}
+function planSvg(){var sc=13,pad=34,W=q.exL*sc+pad*2,H=q.exW*sc+pad*2,ox=pad+1.5*sc,oy=pad+1.5*sc,col=['#e9b949','#8fbfee','#f08a5d'],h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="مسقط المحاور والقواعد وحدود الحفر"><rect x="'+pad+'" y="'+pad+'" width="'+q.exL*sc+'" height="'+q.exW*sc+'" fill="none" stroke="#8fbfee" stroke-dasharray="6 4"/>';
+  for(var i=0;i<m.nx;i++)for(var j=0;j<m.ny;j++){var ex=i===0||i===m.nx-1,ey=j===0||j===m.ny-1,t=ex&&ey?0:(ex||ey?1:2),a=FT[t]*sc,x=ox+i*m.sx*sc,y=oy+j*m.sy*sc;
+    h+='<rect x="'+(x-a/2)+'" y="'+(y-a/2)+'" width="'+a+'" height="'+a+'" fill="'+col[t]+'" fill-opacity=".3" stroke="'+col[t]+'"/><rect x="'+(x-2)+'" y="'+(y-2)+'" width="4" height="4" fill="#fff"/>'}
+  h+='<g fill="#cfe3f7" font-size="11" text-anchor="middle" font-family="sans-serif"><text x="'+W/2+'" y="'+(pad-12)+'">'+esc(spanW(m.nx-1)+' × '+N(m.sx)+' م = '+N(q.Lx)+' م')+'</text><text transform="translate('+(pad-12)+' '+H/2+') rotate(-90)">'+esc(spanW(m.ny-1)+' × '+N(m.sy)+' م = '+N(q.Ly)+' م')+'</text><text x="'+W/2+'" y="'+(H-10)+'">'+esc('الخط المتقطع حدود الحفر: '+N(q.exL)+' × '+N(q.exW)+' م')+'</text></g>';
+  return h+'</svg>'}
+function renderData(){
+  var p='';for(var k in MODELS)p+='<button type="button" data-m="'+k+'" class="'+((aGet('m','b')===k)?'on':'')+'">'+esc(MODELS[k].nm)+'</button>';$('pick').innerHTML=p;
+  $('plan').innerHTML=planSvg();
+  var rows=[['الأرض',N(m.land[0])+' × '+N(m.land[1])+' م = '+N(q.land)+' م²'],['المحاور',N(q.Lx)+' × '+N(q.Ly)+' م'],['الأعمدة','٣٠×٣٠ سم، عمود على كل تقاطع محاور'],
+   ['قواعد الركن ق١','١٫٢٠ × ١٫٢٠ م'],['قواعد الطرف ق٢','١٫٥٠ × ١٫٥٠ م'],['قواعد الوسط ق٣','١٫٨٠ × ١٫٨٠ م'],['سماكة القواعد','٠٫٥٠ م'],['عدد القواعد','عدّه من المسقط فوق، كل لون نوع'],
+   ['النظافة','١٠ سم، تبرز ١٠ سم من كل جهة'],['الحفر',N(q.exL)+' × '+N(q.exW)+' م، عمق ١٫٦٠ م'],['الرقاب','٣٠×٣٠ سم، ارتفاع ٠٫٧٠ م'],['الميدات','٢٥×٦٠ سم على كل المحاور'],
+   ['الأعمدة فوق','ارتفاع ٣٫٢٠ م، ٨ أسياخ Ø١٦'],['السقف','هوردي ٣٠ سم، '+N(q.nb,0)+' بلكة للسقف'],['الجدران','خارجي ٢٠ سم، وداخلي ١٥ سم بطول '+N(m.li)+' م للدور'],
+   ['الفتحات للدور','خارجية '+N(m.oe)+' م²، و'+cntW(m.di,'باب داخلي','أبواب داخلية')],['الحمامات',N(m.bt,0)+' حمامات، ٢٫٠×٢٫٥ م']];
+  $('kv').innerHTML=rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd class="num">'+esc(r[1])+'</dd>'}).join('')}
+function doneLines(){return boqLines().filter(function(l){return stDone(l[0])})}
+function renderBoq(){
+  var L=doneLines(),t=0;L.forEach(function(l){t+=l[3]*price(l[4])});
+  $('boqT').innerHTML=L.length?boqRows(L,1):'<tr><td>ما فيه بنود للحين. أول بند ينزل لما يعتمد الاستشاري مرحلة التجهيز.</td></tr>';
+  var h='<div>التكلفة المباشرة للبنود المعتمدة: <b class="num">'+N(t,0)+' ريال</b></div>',dn=0,dd=0;
+  for(var i=0;i<ST.length;i++)if(stDone(i)){dn++;dd+=days(i)}
+  if(dn)h+='<div>مدة المراحل المعتمدة: <span class="num">'+dayW(dd)+' شغل</span>'+(lateAll()?'، وفوقها <span class="num">'+dayW(lateAll())+'</span> تأخير من أخطاء القرارات':'')+'.</div>';
+  if(dn===ST.length){var p=t*1.265;h+='<div>سعر المقاول بعد الاحتياطي والمصاريف والربح: <b class="num">'+N(p,0)+' ريال</b></div><div>سعر المتر: <span class="num">'+N(p/q.bua,0)+' ريال/م²</span> لبنود اللعبة، والمدة الكلية حوالي <span class="num">'+N((dd+lateAll())/26,0)+'</span> شهر.</div>'}
+  $('boqTot').innerHTML=h}
+function render(){
+  refresh();var ts=totalStars(),cur=curStage(),i,h='';
+  $('rk').textContent=rankName(ts);$('stars').textContent='★ '+dg(ts)+' من '+dg(ST.length*3);
+  var ls=document.querySelectorAll('.ly');for(i=0;i<ls.length;i++)ls[i].classList.toggle('on',stDone(+ls[i].getAttribute('data-l')));
+  var g=$('goBtn');
+  if(cur>=ST.length){$('sT').textContent='تم التسليم. مبروك يا مهندس';$('sP').textContent='الفيلا مسلّمة وملفها جاهز. جرّب أرض ثانية من بيانات فيلتك وحسّن نجومك.';g.textContent='ملف الفيلا';g.setAttribute('href','#boq')}
+  else{$('sT').textContent=cur?'الجاية: '+ST[cur].n:'موقع فاضي ينتظرك';$('sP').textContent=cur?'خلصت '+dg(cur)+' من '+dg(ST.length)+' مرحلة. كل مرحلة: قرارات، حصر، ثم طلب فحص.':'أنت مهندس الموقع عند المقاول. قرّر، احصر، وارفع طلب الفحص للاستشاري، مرحلة مرحلة.';g.textContent=cur?'كمّل':'ابدأ';g.setAttribute('href','#marhala-'+cur)}
+  for(i=0;i<ST.length;i++){var d=stDone(i),cl=d?'done':(i===cur?'now':(unlocked(i)?'':'lock'));h+='<li><a class="'+cl+'" href="#marhala-'+i+'"><span class="ix">'+dg(i+1)+'</span><span class="nm">'+esc(ST[i].n)+'</span><span class="st">'+(d?'★'.repeat(aNum('s~'+i)):(i===cur?'دورها الحين':'مقفلة'))+'</span></a></li>'}
+  $('plist').innerHTML=h;renderData();renderBoq();if(OPEN>=0)renderStage();
+  var dl=$('dashL'),cl=$('compL');$('hubLinks').hidden=!HUB;dl.href=DASH;dl.textContent=HUB?'ملف الهندسة':'لوحة رمضان';cl.href=COMPASS;if(!HUB){dl.target=cl.target='_blank';dl.rel=cl.rel='noopener'}}
+
+/* ===== الأحداث ===== */
+var toastT=null,mYes=null;
+function toast(t){var el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},2600)}
+function ask(msg,yes){$('mMsg').textContent=msg;mYes=yes;$('modal').hidden=false}
+function route(){var x=/^#marhala-(\d+)$/.exec(location.hash||'');if(x){openStage(+x[1]);if(OPEN>=0)$('stage').scrollIntoView({block:'start'})}}
+function clearStage(s){ST[s].D.forEach(function(_,i){aSet(dKey(s,i),'')});ST[s].C.forEach(function(_,i){aSet(cKey(s,i),'')});aSet('s~'+s,'');aSet('sd~'+s,'')}
+function checkCalc(i){var c=ST[OPEN].C[i],v=calcExpr($('ci'+i).value),lv=$('cl'+i);
+  if(!isFinite(v)){lv.textContent='اكتب رقم أو عملية حسابية مثل \u206615*19*1.6\u2069';return}
+  var ans=c.a(),ok=c.int?Math.round(v)===Math.round(ans):Math.abs(v-ans)<=Math.max(Math.abs(ans)*(c.tol||.015),.011);
+  if(ok){aSet(cKey(OPEN,i),HINT[OPEN+'~'+i]?2:1);renderStage();toast('صح عليك')}
+  else{var r=v/ans;lv.textContent=(r>.9&&r<1.1?'قريب مرة. راجع بند ناقص أو تقريب.':r>0&&r<.5?'أقل من المطلوب بكثير. يمكن ناقصك بند كامل.':r>2?'أكبر من المطلوب بكثير. راجع الوحدات.':'مو صحيح. جرّب التلميح.')+' ناتجك '+N(v)}}
+document.addEventListener('click',function(e){
+  var t=e.target,a=t.closest&&t.closest('a[href^="#marhala-"]');if(a){setTimeout(route,40);return}
+  var b=t.closest&&t.closest('button');if(!b)return;var ds=b.dataset;
+  if(b.id==='mYes'){$('modal').hidden=true;if(mYes)mYes();mYes=null;return}
+  if(b.id==='mNo'){$('modal').hidden=true;mYes=null;return}
+  if(ds.m){if(ds.m===aGet('m','b'))return;var go=function(){for(var i=0;i<ST.length;i++)clearStage(i);aSet('m',ds.m);OPEN=-1;$('stage').hidden=true;render();toast('أرض جديدة. ابدأ من التجهيز.')};if(curStage()>0||stageStarted())ask('تغيير الأرض يصفّر تقدمك في المراحل. ملاحظاتك وأسعارك تبقى. تكمل؟',go);else go();return}
+  if(b.id==='csv'){exportCsv();return}
+  if(b.id==='cp'){copyBoq();return}
+  if(OPEN<0)return;
+  if(b.id==='nqBtn'){makeNQ();return}
+  if(ds.nq!=null){NQA[OPEN+'~'+ds.nq]=+ds.no;renderNQ();return}
+  if(ds.o!=null&&ds.d!=null){saveNote();aSet(dKey(OPEN,+ds.d),+ds.o);renderStage();return}
+  if(ds.c!=null){checkCalc(+ds.c);return}
+  if(ds.h!=null){HINT[OPEN+'~'+ds.h]=1;var hb=$('ch'+ds.h);hb.textContent=ST[OPEN].C[+ds.h].h;hb.hidden=false;return}
+  if(ds.r!=null){saveNote();aSet(cKey(OPEN,+ds.r),3);renderStage();return}
+  if(ds.xd!=null){var d=ST[OPEN].D[+ds.xd];askAI('أنت مهندس موقع خبير في السعودية. اشرح لمهندس مدني حديث الخبرة باللهجة السعودية، في ستة أسطر كحد أقصى وبدون مقدمات.\nالمرحلة: '+ST[OPEN].n+'\nالسؤال: '+txt(d[0])+'\nاختياره: '+d[1][Number(aGet(dKey(OPEN,+ds.xd),d[2]))]+'\nالجواب الصحيح: '+d[1][d[2]]+'\nالسبب المختصر: '+d[3]+'\nالمصدر: '+d[4]+'\nاشرح ليش الصحيح صحيح، ووش يصير في الموقع لو مشى على الخيارات الغلط، مع مثال واحد. لا تذكر أرقام بنود من الكود من عندك.',$('xd'+ds.xd));return}
+  if(ds.xc!=null){var c=ST[OPEN].C[+ds.xc];askAI('أنت مهندس حصر كميات خبير. اشرح لمهندس مدني حديث الخبرة باللهجة السعودية، في ستة أسطر كحد أقصى وبدون مقدمات، ليش الحل يمشي بهالخطوات ووش الغلط الشائع فيه.\nالسؤال: '+txt(c.q)+'\nالخطوات: '+c.s().join(' | ')+'\nالناتج: '+c.a()+' '+c.u,$('xc'+ds.xc));return}
+  if(b.id==='irBtn'){saveNote();if(!stageReady(OPEN))return;var sc=stageScore(OPEN);aSet('s~'+OPEN,sc.stars);aSet('sd~'+OPEN,today());render();toast(OPEN+1<ST.length?'اعتمد الاستشاري المرحلة':'تم تسليم الفيلا');$('ir').scrollIntoView({block:'center'});return}
+  if(b.id==='redo'){var s=OPEN;ask('تعيد هالمرحلة من أولها؟ نجومها تنحسب من جديد.',function(){clearStage(s);render();$('stage').scrollIntoView({block:'start'})})}
+});
+function stageStarted(){for(var k in A)if(/^[dc]~/.test(k)&&aHas(k))return true;return false}
+document.addEventListener('input',function(e){var t=e.target;
+  if(t.dataset&&t.dataset.ci!=null){var v=calcExpr(t.value);$('cl'+t.dataset.ci).textContent=isFinite(v)&&/[+\-*\/×÷xX]/.test(t.value)?'= '+N(v,3):''}
+  if(t.id==='note'){clearTimeout(t._t);t._t=setTimeout(saveNote,700)}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ci!=null)checkCalc(+e.target.dataset.ci)});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.p){var v=calcExpr(t.value);aSet('p~'+t.dataset.p,isFinite(v)&&v>=0&&v!==PR[t.dataset.p]?v:'');render()}});
+document.addEventListener('focusout',function(e){if(e.target.id==='note')saveNote()});
+function boqText(sep){var L=doneLines(),t=0,out=['البند','الوحدة','الكمية','سعر الوحدة','الإجمالي'].join(sep)+'\n';
+  L.forEach(function(l){var x=l[3]*price(l[4]);t+=x;out+=[l[1].replace(/،/g,' -'),l[2],l[3].toFixed(qd(l[2])),price(l[4]),Math.round(x)].join(sep)+'\n'});
+  return out+['التكلفة المباشرة','','','',Math.round(t)].join(sep)+'\n'}
+async function exportCsv(){if(!DL)return;if(!doneLines().length){toast('ما فيه بنود معتمدة للحين');return}try{await DL.save({filename:'villa-boq.csv',data:'\ufeff'+boqText(',')});toast('نزل الملف')}catch(e){toast('ما نزل الملف. جرّب «انسخ الجدول».')}}
+function copyBoq(){if(!doneLines().length){toast('ما فيه بنود معتمدة للحين');return}try{navigator.clipboard.writeText(boqText('\t')).then(function(){toast('انتسخ الجدول، الصقه في Excel')}).catch(function(){toast('ما قدرت أنسخ من هنا')})}catch(e){toast('ما قدرت أنسخ من هنا')}}
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pullAll();else{saveNote();if(Object.keys(PEND).length)push()}});
+
+function start(d){loadLocal();render();route();if(OPEN<0&&d&&typeof d.open==='number'&&d.open>=0)openStage(d.open);cloud()}
+if(typeof __TEST==='undefined'){
+  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return{open:OPEN}})}catch(e){}
+  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{})}
+</script>
+</body>
+</html>
